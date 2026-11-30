@@ -7,7 +7,7 @@
     {
       "name": "ui-kit-prototype",
       "source": "./",
-      "description": "Generuje proklikávací HTML prototypy nad CareCloud UI kitem (packages/ui). Výstupem je jediný soubor prototyp.html s živým Reactem, komponentami UI kitu, mock daty bez API a Tailwind styly."
+      "description": "Jakub Pexa stručně provede tvorbou HTML prototypů, UI kitu a živé dokumentace. Sekvenčně řídí specialisty a kontroluje výsledky; používá projektový nebo společný CareCloud guide."
     }
   ]
 }

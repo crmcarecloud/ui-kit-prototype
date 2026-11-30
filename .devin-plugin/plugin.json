@@ -1,0 +1,16 @@
+{
+  "name": "ui-kit-prototype",
+  "version": "0.1.0",
+  "description": "Generuje proklikávací HTML prototypy nad CareCloud UI kitem a postaví podklad UI kitu (guide, tokeny, React komponenty, dokumentace) z dodaných materiálů.",
+  "author": {
+    "name": "CareCloud"
+  },
+  "repository": "https://github.com/crmcarecloud/ui-kit-prototype",
+  "logo": "./assets/icon.png",
+  "keywords": [
+    "ui-kit",
+    "prototyping",
+    "design-system",
+    "carecloud"
+  ]
+}
