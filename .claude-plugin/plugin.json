@@ -1,6 +1,6 @@
 {
   "name": "ui-kit-prototype",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generuje proklikávací HTML prototypy nad CareCloud UI kitem (packages/ui). Výstupem je jediný soubor prototyp.html s živým Reactem, komponentami UI kitu, mock daty bez API a Tailwind styly.",
   "author": {
     "name": "CareCloud"
