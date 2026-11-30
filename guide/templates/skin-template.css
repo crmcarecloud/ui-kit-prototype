@@ -1,0 +1,133 @@
+/* ==========================================================================
+   skin.css — podklad UI kitu (template)
+   --------------------------------------------------------------------------
+   Vyplň hodnoty podle dodaných materiálů. Strukturu a NÁZVY tokenů neměň —
+   komponenty kitu na ně navazují. Odstraň komentáře "<< …" a doplněné hodnoty
+   nech bez označení; nejisté odhady piš do protokolu rozhodnutí, ne sem.
+
+   Použití:
+   a) jako override — vlož tento soubor až PO @import 'ui/theme.css'
+      (pozdější :root/.dark vyhrává ve stejné specificitě), nebo
+   b) jako nový skin přímo v packages/ui/theme.css.
+
+   Pravidlo dark skinu: v .dark se mění jen plátno, povrchy, texty, bordery
+   a stíny. Výrazné barvy (--primary, brand, grafy, ring, gradient) zůstávají
+   stejné jako ve světlém skinu.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand barvy (zdroj pravdy pro výrazné prvky) ---------------------- */
+  --cc-brand-blue: #3478f6;    /* << primární barva značky */
+  --cc-brand-violet: #7c3fe4;  /* << druhý konec gradientu, sidebar akcent */
+  --cc-brand-cyan: #38c8da;    /* << doplňková brand barva (grafy, akcenty) */
+  --cc-brand-green: #38bd8b;   /* << doplňková brand barva (grafy, success) */
+
+  /* ---- Povrchy a text ---------------------------------------------------- */
+  --cc-canvas: #f7f9fd;        /* << pozadí stránky */
+  --cc-surface: #ffffff;       /* << karty, panely, popovery */
+  --cc-text: #10254a;          /* << hlavní text */
+  --cc-text-muted: #667797;    /* << sekundární text, popisky */
+  --cc-border: #e1e7f1;        /* << linky, rámečky */
+
+  /* ---- Sidebar / hluboké plochy ----------------------------------------- */
+  --cc-sidebar: #061b39;       /* << pozadí sidebaru */
+  --cc-sidebar-deep: #04152e;  /* << nejtmavší varianta (vnořené plochy) */
+
+  /* ---- Tvar, hloubka, rytmus, pohyb -------------------------------------- */
+  --cc-radius-control: 0.72rem; /* << zaoblení ovládacích prvků */
+  --cc-radius-card: 0.85rem;    /* << zaoblení karet */
+  --cc-shadow-card: 0 7px 24px rgb(17 37 75 / 7%);    /* << klidový stín */
+  --cc-shadow-hover: 0 14px 36px rgb(17 37 75 / 12%); /* << hover stín */
+  --cc-space-page: clamp(1.25rem, 2.6vw, 2.5rem);     /* << stránková mezera */
+  --cc-motion-fast: 210ms;
+  --cc-motion-base: 360ms;
+  --cc-motion-slow: 620ms;
+  --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- Sémantické tokeny (co komponenty skutečně čtou) ------------------- */
+  --primary: var(--cc-brand-blue);  /* << nech mapované na brand, nebo literal */
+  --primary-foreground: #fff;       /* << text/ikona na --primary pozadí */
+  --secondary: #eff3fb;             /* << pozadí sekundárních tlačítek/prvků */
+  --secondary-foreground: var(--cc-text);
+  --muted: #f1f4f9;                 /* << utlumené pozadí (hover, disabled) */
+  --muted-foreground: var(--cc-text-muted);
+  --accent: #edf3ff;                /* << akcent pozadí (aktivní/hover tint) */
+  --accent-foreground: var(--cc-text);
+  --destructive: oklch(0.577 0.245 27.325); /* << chybové/ničivé akce */
+  --border: var(--cc-border);
+  --input: #dce4f0;                 /* << ohraničení inputů (světlejší než --cc-border) */
+  --ring: var(--cc-brand-blue);     /* << focus ring */
+  --radius: var(--cc-radius-control);
+
+  /* Grafy — ve světlém skinu neutrální škála (tmavý→světlý), brand
+     barvy přijdou až v .dark. Drž pořadí od nejvýraznější po neutrální. */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+
+  /* Sidebar tokeny */
+  --sidebar: var(--cc-sidebar);
+  --sidebar-foreground: #fff;
+  --sidebar-primary: var(--cc-brand-violet);
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: rgb(255 255 255 / 8%);
+  --sidebar-accent-foreground: #fff;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #8b72ff;
+
+  /* Gradienty — NEMĚŇ. --cc-gradient se odvozuje z --primary +
+     --cc-brand-violet a přebarvuje se sám při reskinu. Hodnoty var()
+     uvnitř custom property se vyhodnocují tam, kde je proměnná
+     definovaná — proto při lokálním override pod :root předeklaruj
+     i --cc-gradient se stejnými var() odkazy. */
+  --cc-gradient: linear-gradient(
+    120deg,
+    var(--primary),
+    var(--cc-brand-violet)
+  );
+  --cc-gradient-soft: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    color-mix(in oklab, var(--cc-brand-violet) 16%, transparent)
+  );
+}
+
+.dark {
+  /* Mění se jen plátno, povrchy, texty, bordery a stíny.
+     --primary, --ring, --chart-* a brand barvy ZŮSTAVAJÍ stejné. */
+  --background: #0a1626;      /* << tmavé plátno (odvozeno od brand, ne šedá) */
+  --foreground: #e9effa;
+  --card: #101f33;
+  --card-foreground: #e9effa;
+  --popover: #101f33;
+  --popover-foreground: #e9effa;
+  --primary: var(--cc-brand-blue);   /* << stejné jako světlý skin */
+  --primary-foreground: #fff;
+  --secondary: #18293f;
+  --secondary-foreground: #e9effa;
+  --muted: #16263c;
+  --muted-foreground: #93a5c1;
+  --accent: #1b2f4b;
+  --accent-foreground: #e9effa;
+  --destructive: oklch(0.704 0.191 22.216); /* << světlejší pro kontrast na tmavém */
+  --border: #22344e;
+  --input: #2a3f5c;
+  --ring: var(--cc-brand-blue);
+  --chart-1: var(--cc-brand-blue);
+  --chart-2: var(--cc-brand-violet);
+  --chart-3: var(--cc-brand-cyan);
+  --chart-4: var(--cc-brand-green);
+  --chart-5: #93a5c1;
+  --cc-shadow-card: 0 7px 24px rgb(0 0 0 / 35%);
+  --cc-shadow-hover: 0 14px 36px rgb(0 0 0 / 45%);
+  --sidebar: var(--cc-sidebar-deep);
+  --sidebar-foreground: #e9effa;
+  --sidebar-primary: var(--cc-brand-violet);
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: rgb(255 255 255 / 8%);
+  --sidebar-accent-foreground: #fff;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #8b72ff;
+}

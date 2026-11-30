@@ -1,0 +1,13 @@
+{
+  "name": "carecloud-plugins",
+  "owner": {
+    "name": "CareCloud"
+  },
+  "plugins": [
+    {
+      "name": "ui-kit-prototype",
+      "source": "./",
+      "description": "Generuje proklikávací HTML prototypy nad CareCloud UI kitem (packages/ui). Výstupem je jediný soubor prototyp.html s živým Reactem, komponentami UI kitu, mock daty bez API a Tailwind styly."
+    }
+  ]
+}
