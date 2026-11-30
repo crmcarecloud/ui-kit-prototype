@@ -1,7 +1,92 @@
-# CareCloud UI Prototypes
+# ui-kit-prototype
 
-Plugin generuje jediný proklikávací `prototyp.html` nad přibaleným
-CareCloud UI kitem, Reactem a mock daty. Soubor vyžaduje internet pro CDN.
+ChatGPT plugin a nástroje pro generování **jediného HTML souboru** –
+proklikávacího prototypu nad CareCloud nebo vlastním projektovým UI kitem. Prototyp se otevře dvojklikem
+(`file://`), uvnitř běží React přes Babel standalone, skutečné komponenty
+UI kitu a Tailwind Play CDN pro styly. Vyžaduje internet (CDN: esm.sh,
+jsdelivr, unpkg); offline není cílem.
+
+## Hlavní průvodce: Jakub Pexa
+
+Skill `jakub-pexa` (zobrazovaný název **Jakub Pexa**) stručně vysvětlí
+možnosti pluginu a zeptá se, co chceš vytvořit. Pokud už zadání má,
+rovnou pokračuje. Podle cíle sekvenčně zadává práci skillům `prototypuj`,
+`postav-ui-kit`, `postav-ui-kit-docs` nebo `postav-komponentu`, čeká,
+kontroluje skutečný výsledek a vrací případné chyby stejnému subagentovi.
+
+Například: „Jakube Pexo, vytvoř prototyp správy zákazníků podle guide
+v projektu.“ Specializované skilly lze dál spouštět přímo. Orchestrátor
+vyžaduje nástroje subagentů; jejich nedostupnost oznámí, nesimuluje je.
+Vnitřní fáze řídí příslušný specialista, takže se práce nezadává dvakrát.
+
+## Dva způsoby použití
+
+- **CareCloud bez přípravy:** `/prototypuj` použije přibalenou HTML kostru,
+  exporty a `guide/carecloud/`. Není potřeba zdrojové monorepo
+  ani npm; příjemci stačí prohlížeč s internetem.
+- **Vlastní projekt:** nejprve načte nalezený brandbook, design guidelines,
+  tokeny a katalog skutečného UI kitu. Projektové guide mají přednost před
+  výchozími CareCloud pravidly. `/postav-ui-kit` může chybějící podklady,
+  komponenty, spustitelné docs a browserové artefakty vytvořit z materiálů.
+  Příprava vlastního kitu vyžaduje jeho build nástroje; hotové HTML již ne.
+
+Výstup `/prototypuj` je například `prototyp-uvodni-stranky.html`; jméno se
+odvozuje od zadání, při úpravě se zachová jméno dodaného souboru. React JSX
+zůstává čitelné přímo v HTML a Babel ho kompiluje až v prohlížeči.
+`prototyp.html` je název distribuované kostry, nikoli povinný název výstupu.
+
+## Komponenty a předání
+
+Návrhy z obrázků se převádějí podle účelu: různé vzhledy záložek používají
+jedny `Tabs`. Nejprve se použije existující API, potom se rozšíří varianta
+(např. `Button size="sm"`), teprve poté vzniká nová komponenta. API se vždy
+ověřuje v katalogu nebo zdrojích, nepředpokládá se podle tohoto příkladu.
+Chybějící komponentu či variantu zadá orchestrátor subagentovi se skillem
+`postav-komponentu`, počká, zkontroluje výsledek a teprve pak pokračuje.
+Delegace je sekvenční; při nedostupnosti subagentů se uvede konkrétní omezení.
+
+Nové lokální komponenty v prototypu nesou komentář přímo nad definicí:
+
+```jsx
+/* @prototype-component
+ * Vytvořeno pro tento prototyp. Před produkčním použitím zkontrolovat
+ * a případně převést do UI kitu.
+ */
+function CustomerSummaryCard({ children }) { /* implementace */ }
+```
+
+Značka nemá ID, stav ani datum. Existující komponenty kitu ji nedostávají;
+při převzetí lokální komponenty do kitu se odstraní. Výstup uvádí nové
+komponenty i rozšířené varianty a simulované chování bez produkčního API.
+
+## Dokumentace vytvořeného UI kitu
+
+`postav-ui-kit` deleguje dokumentaci sekvenčně na samostatný skill
+`postav-ui-kit-docs` a čeká na výsledek. Tento skill lze spustit i samostatně:
+„Aktualizuj dokumentaci existujícího UI kitu, zachovej její stack a doplň
+ukázky nových variant.“
+
+Docs zachovávají technologii projektu; nový základ odpovídá referenčnímu
+`ui-kit-docs`: React + TypeScript + Vite + Tailwind 4. Mají kategoriální
+navigaci, hledání, odkazy na jednotlivé komponenty a detail s živým demem,
+kódem, použitím a popisem props. Nevyžadují přechod na jiný docs framework.
+
+`postav-ui-kit` dodává guide, tokeny, React komponenty, katalog jejich API,
+variant a stavů, spustitelnou dokumentaci s živými ukázkami a playgroundem
+včetně přehledu tokenů. Dokumentace používá stejné komponenty a tokeny jako
+prototypy. Součástí jsou konkrétní příkazy pro spuštění, typecheck a build
+zvoleného stacku a browserové artefakty pro vložení do jediného HTML.
+Referencí rozvržení je `ui-kit-docs`, pokud je dostupné; plugin jeho lokální
+kopii nepotřebuje. Samotný `exports.json` se jmény exportů nenahrazuje API katalog.
+
+## Společný guide
+
+Výchozí podklady patří do kořenového `guide/`, vedle `skills/`:
+`guide/carecloud/` obsahuje pravidla a `guide/templates/` kostru brandbooku
+s tokenovou šablonou. Všech pět skillů používají `guide/README.md`.
+Projektový guide zůstává v projektu a má přednost; nepřesouvá se do pluginu.
+HTML runtime a exporty zůstávají u `prototypuj`, protože jsou specifické
+pro jeho výstup. Distribuce musí zahrnout i kořenové `guide/`.
 
 ## Instalace do ChatGPT workspace
 
@@ -17,21 +102,146 @@ Jde o skill bez MCP serveru a bez připojení k API. Instalace sama
 nezaručuje spuštění HTML uvnitř chatu: výsledkem je soubor ke stažení.
 
 Ukázka zadání: „Vytvoř správu zákazníků s vyhledáváním, filtrem segmentu,
-dialogem přidání zákazníka a českými mock daty. Vrať prototyp.html.“
+dialogem přidání zákazníka a českými mock daty. Vrať prototyp-spravy-zakazniku.html.“
 Otevři stažený soubor v prohlížeči s internetem. Ověř formulář,
 záložky, dialogy, konzoli a mobilní šířku. Data se po obnovení zahodí.
 
-## Obsah a údržba
+## Příkazy
 
-- `plugin.json`: Agent Plugins 1.0 manifest a metadata pro ChatGPT.
-- `.agents/plugins/marketplace.json`: vstup pro GitHub import.
-- `skills/_prototypuj/`: instrukce, HTML bundle, katalog exportů a průvodce.
+```bash
+npm install        # jednorázově
+npm run sync-ui    # přegeneruje browserový kit po změnách packages/ui
+npm run verify     # headless ověření runtime/prototyp.html přes file://
+```
 
-Toto je distribuční kopie. Neobsahuje npm projekt ani generátor.
-Zdrojový projekt je `ui-carecloud-prototypes/ui-kit-prototype`;
-správce v něm po změně UI kitu spustí `npm run sync-ui` a `npm run verify`.
-Poté sem přenese aktualizované `skills/`, `plugin.json` a marketplace manifest,
-zkontroluje diff a publikuje změny na GitHub. README ponechá distribuční.
-Průvodce jsou ručně upravené pro samostatné HTML; nekopíruj sem nezměněnou
-dokumentaci monorepa. Odkaz na sync skript v HTML je informace pro správce,
-nikoli závislost potřebná k otevření souboru nebo použití skillu.
+`verify` používá puppeteer-core + lokální Google Chrome
+(přepis přes `CHROME_PATH`).
+
+`sync-ui` čte zdrojový kit z `../packages/ui` (layout monorepa) nebo
+z `UI_KIT_DIR` — např. `UI_KIT_DIR=/cesta/k/packages/ui npm run sync-ui`.
+Balíček nemá `file:` závislost, takže jde klonovat i jako samostatný
+repozitář; `npm install` projde všude.
+
+## Struktura
+
+```
+plugin.json                  – manifest pluginu (Agent Plugins schema)
+skills/jakub-pexa/SKILL.md   – stručný průvodce a hlavní orchestrátor
+skills/prototypuj/SKILL.md   – hlavní workflow pro ChatGPT
+skills/prototypuj/assets/    – generovaná HTML kostra a exporty
+skills/postav-ui-kit/SKILL.md – orchestrátor: guide (brandbook, design zásady)
+                                + tokeny + komponenty + docs a browserové podklady
+guide/                      – společné CareCloud guide a šablony pro všechny skilly
+skills/postav-ui-kit-docs/SKILL.md – samostatná tvorba a aktualizace dokumentace
+skills/postav-komponentu/SKILL.md – jedna doména React komponent pro kit
+                                (sekvenční delegace z postav-ui-kit i prototypuj)
+templates/prototyp.html      – šablona výstupního HTML
+scripts/sync-ui.mjs          – generátor browserových artefaktů
+scripts/verify.mjs           – ověřovací skript (file:// + interakce)
+scripts/shims/               – ESM shimy (use-sync-external-store)
+runtime/                     – vygenerované artefakty (gitignorované)
+```
+
+## Jak to funguje
+
+`sync-ui` z `packages/ui` vyrobí:
+
+- `runtime/ui.mjs` — ESM bundle všech exportů kitu. `react`, `react-dom`
+  a `react/jsx-runtime` zůstávají externí a řeší je import mapa
+  prototypu → jediná instance Reactu. Modul vystavuje `globalThis.CCUI`.
+- `runtime/kit.css` — zkompilované Tailwind CSS tříd uvnitř kitu
+  a šablony.
+- `runtime/theme.runtime.css` — téma bez `@import` řádků **a bez
+  komentářů**. Komentáře musí pryč: browser build Play CDN skenuje
+  `@import` i uvnitř `/* */` a jinak si rozbije registraci utility.
+- `runtime/exports.json` — katalog exportů `window.CCUI` pro agenta.
+- `runtime/prototyp.html` — šablona s vloženými artefakty; v této podobě
+  jde i do `skills/prototypuj/assets/` jako kostra pro ChatGPT.
+- `runtime/manifest.json` — verze a zdroje generování.
+
+V běžném prototypování se připravený runtime nepřepisuje. Pro vlastní kit
+se nejprve připraví odpovídající browserový modul, CSS, téma a katalog;
+CareCloud bundle se nepoužije jako náhrada jiného brandu.
+Výsledné HTML upravuje jen označené bloky: `MOCK DATA`, JSX aplikace
+v `text/babel` a `== NOVÉ STYLY PROTOTYPU ==` v `text/tailwindcss`.
+
+## Aktualizace po změně `packages/ui`
+
+```bash
+npm run sync-ui && npm run verify
+```
+
+Nové exporty, tokeny i styly se dostanou do `runtime/` a do assets
+skillu automaticky. Externí URL v šabloně (verze Reactu, Babelu,
+Tailwind Play CDN, fontu) se mění v `templates/prototyp.html`.
+
+## Plugin
+
+Kořen obsahuje `plugin.json` (Agent Plugins schema) a
+`skills/prototypuj/SKILL.md`. Podklady skillu (kostra HTML, katalog
+exportů) generuje `sync-ui` do
+`skills/prototypuj/assets/` a **commitují se** — distribuce jde přes
+GitHub repozitář, takže plugin musí fungovat rovnou po checkoutu bez
+spuštění `sync-ui`. Po změně `packages/ui` tedy:
+
+```bash
+npm run sync-ui && npm run verify
+git add skills/prototypuj/assets/  # runtime je gitignorovaný
+```
+
+Postup instalace a ověření v ChatGPT popisuje `docs/ROADMAP.md`, fáze 4.
+
+Průvodce `guide/carecloud/` se udržují ručně pro HTML režim;
+`sync-ui` je nepřepisuje dokumentací monorepa. Při změně API komponent
+aktualizuj také jejich příklady. Do distribučního repozitáře přenes
+`plugin.json`, `.agents/plugins/marketplace.json`, celé složky `skills/` a `guide/`
+a distribuční README. Generátor a node_modules nejsou pro používání potřeba.
+
+## Claude Desktop: Cowork a Claude Code
+
+Stejný balíček podporuje Cowork i Claude Code. Skilly a UI kit jsou sdílené
+s verzí pro ChatGPT/Codex; Claude metadata jsou v `.claude-plugin/plugin.json`.
+`.claude-plugin/marketplace.json` slouží jako katalog pro instalaci z Gitu.
+
+### Instalace v desktopové aplikaci
+
+V Claude otevři **Customize → Plugins** a možnost nahrání vlastního pluginu.
+Nahraj ZIP obsahující `.claude-plugin/`, `skills/`, `guide/` a `assets/` přímo v kořeni.
+V Cowork nejprve vyber záložku Cowork. Dostupnost může omezit správce účtu.
+Vyber skill v nabídce `/` nebo `+` a zadej například:
+„Vytvoř celou stránku s přehledem zákazníků podle CareCloud UI kitu.“
+
+### Instalace přes Git v Claude Code
+
+Až budou soubory `.claude-plugin/` publikované na GitHubu, spusť v relaci:
+
+```text
+/plugin marketplace add crmcarecloud/ui-kit-prototype
+/plugin install ui-kit-prototype@carecloud-plugins
+```
+
+Skill vyvolej jako `/ui-kit-prototype:prototypuj` a připoj zadání.
+Pro lokální ověření balíčku v terminálu s nainstalovaným Claude Code:
+
+```bash
+claude plugin validate /cesta/k/ui-kit-prototype
+claude --plugin-dir /cesta/k/ui-kit-prototype
+```
+
+### Aktualizace a ověření
+
+Při vydání změň verzi v kořenovém `plugin.json` i `.claude-plugin/plugin.json`.
+Při publikování přenes také `.claude-plugin/`, `guide/` a `assets/` do distribučního
+repozitáře. Ručně nahraný ZIP se nesynchronizuje s Git repozitářem.
+Nastavení aktualizací Git marketplace zkontroluj ve správě pluginů daného klienta.
+
+V obou režimech ověř v nové relaci vytvoření pojmenovaného `prototyp-<nazev>.html`, otevření souboru
+v prohlížeči, hledání, filtry, formulář a ovládání dialogů klávesnicí.
+Claude musí mít dostupné nástroje pro práci se soubory; v Cowork vyber výstupní
+složku, v Code použij pracovní projekt. Náhled uvnitř chatu není zaručen.
+Výsledné HTML vyžaduje internet pro CDN, ale nepotřebuje npm ani API server.
+
+Dokumentace:
+- https://support.claude.com/en/articles/13837440-use-plugins-in-claude
+- https://code.claude.com/docs/en/plugins/manifest-reference
+- https://code.claude.com/docs/en/plugins/create-marketplace
