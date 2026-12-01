@@ -6,15 +6,15 @@ proklikávacího prototypu nad CareCloud nebo vlastním projektovým UI kitem. P
 UI kitu a Tailwind Play CDN pro styly. Vyžaduje internet (CDN: esm.sh,
 jsdelivr, unpkg); offline není cílem.
 
-## Hlavní průvodce: Jakub Pexa
+## Hlavní průvodce: UI Design Lead
 
-Skill `jakub-pexa` (zobrazovaný název **Jakub Pexa**) stručně vysvětlí
+Skill `ui-design-lead` (zobrazovaný název **UI Design Lead**) stručně vysvětlí
 možnosti pluginu a zeptá se, co chceš vytvořit. Pokud už zadání má,
 rovnou pokračuje. Podle cíle sekvenčně zadává práci skillům `prototypuj`,
 `postav-ui-kit`, `postav-ui-kit-docs` nebo `postav-komponentu`, čeká,
 kontroluje skutečný výsledek a vrací případné chyby stejnému subagentovi.
 
-Například: „Jakube Pexo, vytvoř prototyp správy zákazníků podle guide
+Například: „/ui-design-lead vytvoř prototyp správy zákazníků podle guide
 v projektu.“ Specializované skilly lze dál spouštět přímo. Orchestrátor
 vyžaduje nástroje subagentů; jejich nedostupnost oznámí, nesimuluje je.
 Vnitřní fáze řídí příslušný specialista, takže se práce nezadává dvakrát.
@@ -126,7 +126,8 @@ repozitář; `npm install` projde všude.
 
 ```
 plugin.json                  – manifest pluginu (Agent Plugins schema)
-skills/jakub-pexa/SKILL.md   – stručný průvodce a hlavní orchestrátor
+.devin-plugin/plugin.json    – manifest pluginu pro Devin
+skills/ui-design-lead/SKILL.md  – stručný průvodce a hlavní orchestrátor
 skills/prototypuj/SKILL.md   – hlavní workflow pro ChatGPT
 skills/prototypuj/assets/    – generovaná HTML kostra a exporty
 skills/postav-ui-kit/SKILL.md – orchestrátor: guide (brandbook, design zásady)
@@ -194,8 +195,9 @@ Postup instalace a ověření v ChatGPT popisuje `docs/ROADMAP.md`, fáze 4.
 Průvodce `guide/carecloud/` se udržují ručně pro HTML režim;
 `sync-ui` je nepřepisuje dokumentací monorepa. Při změně API komponent
 aktualizuj také jejich příklady. Do distribučního repozitáře přenes
-`plugin.json`, `.agents/plugins/marketplace.json`, celé složky `skills/` a `guide/`
-a distribuční README. Generátor a node_modules nejsou pro používání potřeba.
+`plugin.json`, `.devin-plugin/`, `.agents/plugins/marketplace.json`,
+celé složky `skills/` a `guide/` a distribuční README. Generátor
+a node_modules nejsou pro používání potřeba.
 
 ## Claude Desktop: Cowork a Claude Code
 
@@ -245,3 +247,39 @@ Dokumentace:
 - https://support.claude.com/en/articles/13837440-use-plugins-in-claude
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/create-marketplace
+
+## Devin CLI a Devin Desktop
+
+Devin manifest je `.devin-plugin/plugin.json` (má přednost před
+`.claude-plugin/` a kořenovým `plugin.json`). Skilly se objeví jako
+`/ui-kit-prototype:<skill>`, např. `/ui-kit-prototype:postav-ui-kit`.
+
+### Instalace
+
+```bash
+# Lokálně z tohoto checkoutu — živé editace, jen tento stroj
+devin plugins install --local ./ui-kit-prototype
+
+# Z GitHubu po publikování na main
+devin plugins install crmcarecloud/ui-kit-prototype
+
+# Plugin ve složce monorepa
+devin plugins install crmcarecloud/<repo>#ui-kit-prototype
+```
+
+Ověření a správa:
+
+```bash
+devin plugins list                    # nainstalované pluginy
+devin plugins info ui-kit-prototype   # skilly, pravidla, závislosti
+devin plugins update ui-kit-prototype # načte novou verzi z Gitu
+```
+
+Instalace bez `--local` se zapisuje do osobního manifestu a načte se
+i v cloudových Devin sessions. Lokální instalace zůstává na stroji
+a nemusí se při změnách aktualizovat — editace se projeví v další relaci.
+Do distribučního repozitáře přenes i `.devin-plugin/`; plugin musí
+fungovat rovnou po checkoutu (commitnuté `skills/`, `guide/` a generované
+`assets/`), stejně jako u Claude instalace přes Git.
+Při vydání změň verzi ve všech třech manifestech: `plugin.json`,
+`.claude-plugin/plugin.json` a `.devin-plugin/plugin.json`.

@@ -11,10 +11,10 @@ React JSX se kompiluje a vykresluje až v prohlížeči přes Babel standalone.
 Soubor se otevře dvojklikem (`file://`); internet pro CDN je potřeba,
 instalace npm ani API server u příjemce nikoli.
 
-## Při delegaci od Jakuba Pexy
+## Při delegaci od UI Design Leada
 
 Řiď svěřenou fázi podle tohoto skillu a vrať výsledek nadřazenému
-orchestrátorovi; `jakub-pexa` znovu nevolej. Pokud není dostupná vnořená
+orchestrátorovi; `ui-design-lead` znovu nevolej. Pokud není dostupná vnořená
 delegace, předej orchestrátorovi přesný brief chybějícího kroku a přeruš
 úpravy jeho souborů. Předej bod obnovení a ukonči aktuální tah,
 nečekej aktivně na dalšího pracovníka. Po kontrole dílčí práce tě
@@ -135,6 +135,8 @@ komponenty; nepřegenerovávej sdílený runtime kvůli běžné úpravě obrazo
 - [ ] Všechny interakce fungují, včetně Escape/Tab/Enter a formulářů.
 - [ ] Relevantní prázdný/chybový stav, mobilní šířka okolo 375 px, konzole bez chyb.
 - [ ] Mock data jsou oddělená, bez API; nové styly v označeném bloku.
+- [ ] Vestavěné animace kitu jsou vidět (vstup obsahu, karty, překryvky);
+  vlastní keyframes jen se zdůvodněným účelem a tokeny kitu.
 
 Internet pro CDN je požadován. Mock změny se po obnovení zahodí,
 pokud zadání výslovně nepožaduje jiné chování.

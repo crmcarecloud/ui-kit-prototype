@@ -10,10 +10,10 @@ spustitelná dokumentace a browserový artefakt pro skill `prototypuj`.
 Samotné prototypy stále obsahují živé React JSX přímo v pojmenovaném HTML;
 dokumentační aplikace tento výstup nenahrazuje.
 
-## Při delegaci od Jakuba Pexy
+## Při delegaci od UI Design Leada
 
 Řiď svěřenou fázi podle tohoto skillu a vrať výsledek nadřazenému
-orchestrátorovi; `jakub-pexa` znovu nevolej. Pokud není dostupná vnořená
+orchestrátorovi; `ui-design-lead` znovu nevolej. Pokud není dostupná vnořená
 delegace, předej orchestrátorovi přesný brief chybějícího kroku a přeruš
 úpravy jeho souborů. Předej bod obnovení a ukonči aktuální tah,
 nečekej aktivně na dalšího pracovníka. Po kontrole dílčí práce tě
@@ -54,6 +54,8 @@ Přizpůsob existujícímu projektu. Nový samostatný kit má nejméně:
 ui-kit/
   guide/brandbook.md
   guide/design-zasady.md
+  guide/*.md              # tematické soubory — systém, layout, formuláře,
+                          # data a stavy, překryvky, pohyb, pravidla
   theme.css
   src/components/*.tsx
   src/index.ts
@@ -92,9 +94,17 @@ necommitnuté změny a upravuj pouze rozsah potřebný pro zadání.
 
 Doplň brandbook (barvy, typografie, tón, ikonografie a doložená pravidla
 loga) a design zásady (účel komponent, varianty, formuláře, překryvky,
-layout, hustota, pohyb). Nepřepisuj hotový guide novou odhadovanou verzí.
-Zaznamenej zdroje, odhady a rozhodnutí. Nevynucuj CareCloud hodnoty
-ve vlastním projektu.
+layout, hustota, pohyb). Brandbook a design zásady nestačí jako jediný
+obsah — guide rozlož do tematických souborů podle vzoru
+`../../guide/carecloud/`: systém a tokeny, layout a stavba stránek,
+formuláře a vstupy, data/seznamy/stavy, překryvky a zpětná vazba,
+pohyb a pravidla s checklistem pro novou obrazovku. Strukturu a pokrytí
+témat přebírej, hodnoty a rozhodnutí odvoď z projektu — nepřenášej
+CareCloud hodnoty do vlastního brandu. U velmi malého kitu lze oblasti
+sloučit, každá ale musí být pokrytá.
+
+Nepřepisuj hotový guide novou odhadovanou verzí. Zaznamenej zdroje,
+odhady a rozhodnutí. Nevynucuj CareCloud hodnoty ve vlastním projektu.
 
 ## Fáze 2 — tokeny
 
@@ -102,6 +112,14 @@ Vytvoř nebo doplň skutečné `theme.css`: brand paleta a sémantické role,
 layout/spacing, typografie, radius, stíny a pohyb podle stacku. Odvozené
 hodnoty važ přes `var()` na zdrojové tokeny. Při změně custom properties
 v tematickém selektoru pamatuj na místo vyhodnocení odvozených proměnných.
+
+Pohyb není jen sada tokenů délek. Kit má nést i vestavěné animace —
+vstupní animaci obsahu stránky a karet (včetně odstupňovaného zpoždění
+řady karet), nástup překryvek a indikátory běhu — plus globální
+`prefers-reduced-motion`. Vzor drží `../../guide/templates/skin-template.css`
+(blok Pohyb) a přibalený CareCloud `theme.css` (`cc-rise`, `cc-scale-in`);
+názvy a chování přizpůsob konvencím kitu. Bez vestavěných animací vznikají
+statické prototypy i při správných tokenech.
 
 Dark režim vytvoř jen pokud je součástí cíle. CareCloud drží výrazné
 brand/primary/ring/grafové barvy stejné a mění povrchy, texty, bordery a
@@ -155,8 +173,9 @@ pro `prototypuj` a browserové exporty, nezakládej druhý ručně udržovaný.
 ## Fáze 6 — browserový kontrakt a ověření
 
 Vytvoř opakovatelný `build:browser` pro skutečný stack kitu. Připrav
-browserový ESM, zkompilované CSS a téma; React/React DOM ponech externí
-na jedné kompatibilní verzi v import mapě. Vlož artefakty do HTML kostry,
+browserový ESM, zkompilované CSS a téma včetně pohybových tokenů,
+vestavěných animací a `prefers-reduced-motion`; React/React DOM ponech
+externí na jedné kompatibilní verzi v import mapě. Vlož artefakty do HTML kostry,
 aby další lokální soubory nebyly potřeba. Veřejné browser API zaznamenej
 v `browser/exports.json` a mapuj je na komponentový katalog. Nemusí se
 jmenovat `CCUI`; rozhodující je doložené API a jediná instance Reactu.
@@ -187,6 +206,10 @@ proklikávací stránky skládá `../prototypuj/SKILL.md`.
 ## Kontrolní checklist
 
 - [ ] Guide a tokeny odpovídají zvolenému projektu; odhady jsou přiznané.
+- [ ] Guide pokrývá systém a tokeny, layout, formuláře, data a stavy,
+  překryvky, pohyb a pravidla/checklist — ne jen brandbook a design zásady.
+- [ ] Pohyb je součástí kitu i browserového CSS: tokeny délek a křivek,
+  vestavěné vstupní animace a `prefers-reduced-motion`.
 - [ ] Varianty rozšiřují stejné komponenty, nevznikají grafické duplicity.
 - [ ] Sekvenční dávky doběhly a prošly review a integrací.
 - [ ] Docs lze spustit a sestavit uvedenými příkazy; živé ukázky fungují.

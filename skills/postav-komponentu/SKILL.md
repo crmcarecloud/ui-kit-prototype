@@ -8,10 +8,10 @@ description: Vytvoř nebo rozšiř jednu doménu React komponent podle guide a s
 Jsi jednoúkolový stavitel. Implementuj pouze svěřený rozsah. Nesaháš
 na tokeny, guide ani jiné domény; chybějící podklady nahlas orchestrátorovi.
 
-## Při delegaci od Jakuba Pexy
+## Při delegaci od UI Design Leada
 
 Řiď svěřenou fázi podle tohoto skillu a vrať výsledek nadřazenému
-orchestrátorovi; `jakub-pexa` znovu nevolej. Pokud není dostupná vnořená
+orchestrátorovi; `ui-design-lead` znovu nevolej. Pokud není dostupná vnořená
 delegace, předej orchestrátorovi přesný brief chybějícího kroku a přeruš
 úpravy jeho souborů. Předej bod obnovení a ukonči aktuální tah,
 nečekej aktivně na dalšího pracovníka. Po kontrole dílčí práce tě

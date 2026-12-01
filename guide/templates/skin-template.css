@@ -131,3 +131,64 @@
   --sidebar-border: rgb(255 255 255 / 10%);
   --sidebar-ring: #8b72ff;
 }
+
+/* ==========================================================================
+   Pohyb — vestavěné animace (povinná součást skinu, názvy NEMĚŇ)
+   --------------------------------------------------------------------------
+   Délky a křivky drží tokeny --cc-motion-* a --cc-ease výše: fast pro
+   hover/focus, base pro přechody panelů a překryvek, slow pro vstupní
+   animace. Vstupní animace níže nech v každém skinu — prototypy díky nim
+   „žijí" bez další práce. prefers-reduced-motion je povinný.
+   ========================================================================== */
+
+@keyframes cc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cc-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Vstupní animace obsahu stránky a karet; řada karet dostává
+   odstupňované zpoždění. Selektory přizpůsob konvencím kitu. */
+main > * {
+  animation: cc-rise var(--cc-motion-slow) var(--cc-ease) both;
+}
+
+[data-slot='card'] {
+  animation: cc-scale-in var(--cc-motion-base) var(--cc-ease) both;
+}
+[data-slot='card']:nth-child(2) {
+  animation-delay: 45ms;
+}
+[data-slot='card']:nth-child(3) {
+  animation-delay: 90ms;
+}
+[data-slot='card']:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

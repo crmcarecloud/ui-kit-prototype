@@ -11,10 +11,10 @@ popis i použitelný kód. Nejde o statické obrázky ani o nové implementace
 zdokumentovaných komponent. Výstup HTML prototypů stále řeší
 `../prototypuj/SKILL.md`; docs jeho živé JSX v HTML nenahrazují.
 
-## Při delegaci od Jakuba Pexy
+## Při delegaci od UI Design Leada
 
 Řiď svěřenou fázi podle tohoto skillu a vrať výsledek nadřazenému
-orchestrátorovi; `jakub-pexa` znovu nevolej. Pokud není dostupná vnořená
+orchestrátorovi; `ui-design-lead` znovu nevolej. Pokud není dostupná vnořená
 delegace, předej orchestrátorovi přesný brief chybějícího kroku a přeruš
 úpravy jeho souborů. Předej bod obnovení a ukonči aktuální tah,
 nečekej aktivně na dalšího pracovníka. Po kontrole dílčí práce tě
@@ -88,9 +88,11 @@ existujícího rozhraní místo vytváření paralelního systému.
    spacingu, radiusů, stínů a pohybu podle tématu. Hodnoty čti ze stejného
    zdroje jako kit, při přepnutí skinu přepočítej náhled. Neudržuj ruční
    druhou paletu vydávanou za skutečné tokeny.
-5. **Guide:** zobraz zvolený brandbook a design guidelines včetně
-   navigace na jednotlivá pravidla. Načítej projektové zdrojové soubory
-   při buildu; nekopíruj jejich text do komponent. U CareCloud fallbacku
+5. **Guide:** zobraz zvolený brandbook, design guidelines i tematické
+   soubory guide (systém, layout, formuláře, data a stavy, překryvky,
+   pohyb, pravidla) včetně navigace na jednotlivá pravidla. Načítej
+   projektové zdrojové soubory při buildu; nekopíruj jejich text do
+   komponent. U CareCloud fallbacku
    přenes potřebné společné guide do cílového projektu s uvedením zdroje,
    aby docs fungovaly bez instalovaného pluginu. Udržuj jedinou projektovou
    kopii používanou docs i dalšími skilly.

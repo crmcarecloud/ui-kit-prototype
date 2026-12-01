@@ -1,6 +1,6 @@
 # Společné podklady pluginu
 
-Tuto složku sdílejí `jakub-pexa`, `prototypuj`, `postav-ui-kit`, `postav-komponentu`
+Tuto složku sdílejí `ui-design-lead`, `prototypuj`, `postav-ui-kit`, `postav-komponentu`
 a `postav-ui-kit-docs`. Cesty v tomto dokumentu jsou relativní k `guide/`;
 cesty ve skillech se vyhodnocují vůči adresáři daného `SKILL.md`, nikoli
 vůči pracovnímu adresáři zákaznického projektu.
@@ -25,8 +25,9 @@ vůči pracovnímu adresáři zákaznického projektu.
   příklady platí pro `window.CCUI`; docs aplikace importuje skutečný kit
   podle jeho package exportů, nikoli tento globální objekt.
 - `templates/brandbook.md` — prázdná kostra k vyplnění, ne hotový brandbook.
-- `templates/skin-template.css` — CareCloud tokenová struktura; pro jiný
-  brand respektuj jeho tokeny a hodnoty.
+- `templates/skin-template.css` — CareCloud tokenová struktura včetně
+  povinného bloku vestavěných animací; pro jiný brand respektuj jeho
+  tokeny a hodnoty.
 
 Čti jen soubory relevantní pro konkrétní práci. Projektové guide vznikají
 v projektu; tato složka je výchozí součást pluginu a při zákaznickém zadání
