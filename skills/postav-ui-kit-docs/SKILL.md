@@ -1,6 +1,6 @@
 ---
 name: postav-ui-kit-docs
-description: Vytvoř nebo aktualizuj procházetelnou dokumentaci UI kitu s živými React ukázkami, kódem, popisem API, katalogem komponent, tokeny, guide a playgroundem. Zachovej technologii a podobu existujících docs; lze spustit samostatně i jako fázi postav-ui-kit.
+description: Vytvoř nebo aktualizuj procházetelnou dokumentaci UI kitu s živými React ukázkami, kódem, popisem API, katalogem komponent, tokeny, guide a playgroundem. Zachovej technologii a podobu existujících docs; spouští se samostatně na vyžádání, není součástí pipeline postav-ui-kit.
 ---
 
 # /postav-ui-kit-docs — živá dokumentace UI kitu
@@ -52,7 +52,7 @@ kontrakt a připojení CSS; docs nemají vyvolat migraci samotného kitu.
 
 - Samostatně vytvoř nebo aktualizuj docs nad dostupným kitem; stavbu
   celého kitu nevyvolávej jen proto, že chybí dokumentace.
-- Při delegaci z `postav-ui-kit` převezmi dokončené komponenty, guide,
+- Při delegaci od orchestrátora převezmi dokončené komponenty, guide,
   katalogové záznamy a vlastnictví docs souborů. Orchestrátor čeká na
   výsledek; neprobíhá souběžná úprava registru a katalogu.
 - Chybějící komponentu či variantu kitu nepřepisuj falešným demem.

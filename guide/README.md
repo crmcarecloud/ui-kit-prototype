@@ -1,7 +1,7 @@
 # Společné podklady pluginu
 
-Tuto složku sdílejí `ui-design-lead`, `prototypuj`, `postav-ui-kit`, `postav-komponentu`
-a `postav-ui-kit-docs`. Cesty v tomto dokumentu jsou relativní k `guide/`;
+Tuto složku sdílejí `ui-design-lead`, `prototypuj`, `postav-ui-kit`, `priprav-guidelines-styly`,
+`postav-komponentu` a `postav-ui-kit-docs`. Cesty v tomto dokumentu jsou relativní k `guide/`;
 cesty ve skillech se vyhodnocují vůči adresáři daného `SKILL.md`, nikoli
 vůči pracovnímu adresáři zákaznického projektu.
 

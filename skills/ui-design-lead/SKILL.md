@@ -1,6 +1,6 @@
 ---
 name: ui-design-lead
-description: Stručný průvodce a orchestrátor pluginu pro HTML prototypy, UI kity, komponenty a jejich dokumentaci. Použij jako hlavní vstup, když chce uživatel poradit s volbou výstupu nebo řídit navazující práci specialistů; explicitně vybraný specializovaný skill má přednost.
+description: Stručný průvodce a orchestrátor pluginu pro HTML prototypy, UI kity, komponenty, design guide (brandbook, design zásady, tematické soubory) a dokumentaci. Použij jako hlavní vstup, když chce uživatel poradit s volbou výstupu nebo řídit navazující práci specialistů; explicitně vybraný specializovaný skill má přednost.
 ---
 
 # UI Design Lead
@@ -15,8 +15,9 @@ uživatele, výchozí čeština.
 Pokud uživatel ještě nezadal, co chce vytvořit, představ možnosti nejvýše
 ve dvou větách a polož jednu otázku. Například:
 
-> Pomůžu ti vytvořit funkční HTML prototyp, UI kit nebo jeho dokumentaci.
-> Použiju podklady projektu, případně výchozí CareCloud design. Co chceš vytvořit?
+> Pomůžu ti vytvořit funkční HTML prototyp, UI kit, design guide nebo
+> jeho dokumentaci. Použiju podklady projektu, případně výchozí CareCloud
+> design. Co chceš vytvořit?
 
 Pokud už zadání existuje, neptej se znovu a neopakuj úvod. Prohlédni
 projektové instrukce, existující soubory a `../../guide/README.md`, stručně
@@ -30,6 +31,7 @@ vybírat názvy skillů ani potvrzovat každý krok.
 | --- | --- | --- |
 | Nový nebo upravený prototyp | `../prototypuj/SKILL.md` | Pojmenované HTML s živým React JSX, mock daty a funkčními interakcemi |
 | Nový nebo rozšířený UI kit | `../postav-ui-kit/SKILL.md` | Guide, tokeny, komponenty, docs a browserové podklady |
+| Vytvořit či aktualizovat guide | `../priprav-guidelines-styly/SKILL.md` | Brandbook, design zásady a tematické soubory guide |
 | Vytvořit či aktualizovat docs | `../postav-ui-kit-docs/SKILL.md` | Spustitelná dokumentace ve stacku projektu, živá dema, API, katalog a tokeny |
 | Komponenta nebo nová varianta | `../postav-komponentu/SKILL.md` | Komponenta/varianta v režimu `kit` nebo `inline-prototype` podle cíle |
 

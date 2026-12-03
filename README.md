@@ -11,7 +11,8 @@ jsdelivr, unpkg); offline není cílem.
 Skill `ui-design-lead` (zobrazovaný název **UI Design Lead**) stručně vysvětlí
 možnosti pluginu a zeptá se, co chceš vytvořit. Pokud už zadání má,
 rovnou pokračuje. Podle cíle sekvenčně zadává práci skillům `prototypuj`,
-`postav-ui-kit`, `postav-ui-kit-docs` nebo `postav-komponentu`, čeká,
+`postav-ui-kit`, `priprav-guidelines-styly`, `postav-ui-kit-docs` nebo
+`postav-komponentu`, čeká,
 kontroluje skutečný výsledek a vrací případné chyby stejnému subagentovi.
 
 Například: „/ui-design-lead vytvoř prototyp správy zákazníků podle guide
@@ -130,10 +131,13 @@ plugin.json                  – manifest pluginu (Agent Plugins schema)
 skills/ui-design-lead/SKILL.md  – stručný průvodce a hlavní orchestrátor
 skills/prototypuj/SKILL.md   – hlavní workflow pro ChatGPT
 skills/prototypuj/assets/    – generovaná HTML kostra a exporty
-skills/postav-ui-kit/SKILL.md – orchestrátor: guide (brandbook, design zásady)
-                                + tokeny + komponenty + docs a browserové podklady
+skills/postav-ui-kit/SKILL.md – orchestrátor: guide + tokeny + komponenty
+                                + browserové podklady
+skills/priprav-guidelines-styly/SKILL.md – tvorba detailního guide (brandbook, design
+                                zásady, tematické soubory); delegace z postav-ui-kit
 guide/                      – společné CareCloud guide a šablony pro všechny skilly
-skills/postav-ui-kit-docs/SKILL.md – samostatná tvorba a aktualizace dokumentace
+skills/postav-ui-kit-docs/SKILL.md – samostatná tvorba a aktualizace
+                                dokumentace na vyžádání
 skills/postav-komponentu/SKILL.md – jedna doména React komponent pro kit
                                 (sekvenční delegace z postav-ui-kit i prototypuj)
 templates/prototyp.html      – šablona výstupního HTML
