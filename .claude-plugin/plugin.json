@@ -1,6 +1,6 @@
 {
   "name": "ui-kit-prototype",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Jakub Pexa stručně provede tvorbou HTML prototypů, UI kitu a živé dokumentace. Sekvenčně řídí specialisty a kontroluje výsledky; používá projektový nebo společný CareCloud guide.",
   "author": {
     "name": "CareCloud"
