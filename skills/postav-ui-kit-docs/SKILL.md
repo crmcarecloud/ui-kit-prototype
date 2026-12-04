@@ -48,6 +48,22 @@ závislostí reference. UI stav na props a v demech zůstává v Reactu.
 Pokud existující kit potřebuje jiný stylový systém, zachovej jeho
 kontrakt a připojení CSS; docs nemají vyvolat migraci samotného kitu.
 
+## Spustitelná kostra pro nové docs
+
+`assets/docs-template/` obsahuje funkční React + TypeScript + Vite +
+Tailwind 4 aplikaci. Pokud cílový projekt docs ještě nemá, zkopíruj tuto
+kostru do zvoleného adresáře a postupuj podle jejího `README.md`.
+Obsahuje navigaci, hledání, detail s náhledem/kódem/použitím/API,
+playground, computed tokeny, skiny a guide načtené při buildu.
+
+Ukázkový `sample-kit.tsx` a jeho téma slouží pouze k ověření kostry.
+Před předáním napoj `kit-adapter.ts`, registry a katalog na skutečný kit,
+odstraň sample implementace a označení přepni až po integraci. Katalog
+má jediný zdroj metadat; renderery nejsou druhou evidencí API. Kostra
+nenahrazuje chybějící skutečné komponenty. Existující docs touto kostrou
+nepřepisuj a zachovej jejich stack. Spusť `npm run typecheck`,
+`npm run build` a proveď browserové kontroly uvedené v README.
+
 ## Samostatné spuštění a delegace
 
 - Samostatně vytvoř nebo aktualizuj docs nad dostupným kitem; stavbu

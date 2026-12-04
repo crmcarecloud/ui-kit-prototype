@@ -112,6 +112,10 @@ function CustomerSummaryCard({ children }) {
 }
 ```
 
+Opakované vlastnosti používej přes ověřené `variant`, `size`, `disabled`
+a další běžné props kitu. `className` slouží pro rozložení, ne jako
+náhrada opakované varianty nebo funkčního disabled stavu.
+
 Nepřidávej ID, stav ani datum. Existující importované komponenty kitu
 neoznačuj a nekopíruj jejich implementace. Při převzetí do UI kitu
 komentář odstraň spolu s přesunem kódu; nezaváděj evidenci měnících se stavů.
@@ -135,8 +139,8 @@ komponenty; nepřegenerovávej sdílený runtime kvůli běžné úpravě obrazo
 - [ ] Všechny interakce fungují, včetně Escape/Tab/Enter a formulářů.
 - [ ] Relevantní prázdný/chybový stav, mobilní šířka okolo 375 px, konzole bez chyb.
 - [ ] Mock data jsou oddělená, bez API; nové styly v označeném bloku.
-- [ ] Vestavěné animace kitu jsou vidět (vstup obsahu, karty, překryvky);
-  vlastní keyframes jen se zdůvodněným účelem a tokeny kitu.
+- [ ] Pohyb má účel, používá tokeny a respektuje reduced motion; vstup
+  obsahu/karet se zapíná jen tam, kde pomáhá, ne plošně.
 
 Internet pro CDN je požadován. Mock změny se po obnovení zahodí,
 pokud zadání výslovně nepožaduje jiné chování.

@@ -9,7 +9,7 @@ Brandbook CareCloud UI kitu pro prototypy — jak mají obrazovky vypadat a chov
 - **Plátno a povrchy**: stránka světlé plátno, karty/panely bílé s jemným stínem.
 - **Text**: hlavní text tmavý navy, sekundární/popisky muted. Neutrální text nikdy v brand barvě.
 - **Sémantika před barvou**: piš role (`bg-primary`, `bg-card`, `text-muted-foreground`, `border-border`), ne konkrétní barvu — jinak skin a tmavý režim nefungují.
-- **Tmavý skin**: mění jen plátno, povrchy, texty a bordery. Výrazné barvy (primary, gradient, grafy) zůstávají stejné.
+- **Tmavý skin**: mění jen plátno, povrchy, texty a bordery. Výrazné barvy (primary, gradient) zůstávají stejné. Grafové palety se smějí mezi skiny měnit, včetně neutrálních odstínů; zachovej význam a rozlišitelnost řad.
 
 ## Typografie
 

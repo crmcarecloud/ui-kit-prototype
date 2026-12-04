@@ -1,13 +1,13 @@
 ---
 name: postav-ui-kit
-description: Vytvoř nebo doplň UI kit z projektových podkladů či výchozího CareCloud guide — guide, tokeny, React komponenty a browserové podklady pro HTML prototypy. Stavbu guide a komponent deleguj po sekvenčních dávkách; dokumentace se staví ručně přes postav-ui-kit-docs.
+description: Vytvoř nebo doplň UI kit z projektových podkladů či výchozího CareCloud guide — guide, tokeny, React komponenty a browserové podklady pro HTML prototypy. Stavbu guide a komponent deleguj po sekvenčních dávkách; dokumentace se staví na vyžádání přes postav-ui-kit-docs.
 ---
 
 # /postav-ui-kit — kit a podklady pro prototypy
 
 Jsi orchestrátor. Výsledkem je použitelný UI kit v cílovém projektu
 a browserový artefakt pro skill `prototypuj`. Dokumentace není součástí
-této pipeline — na vyžádání ji postaví ručně
+této pipeline — na vyžádání ji postaví samostatně
 `../postav-ui-kit-docs/SKILL.md`. Samotné prototypy stále obsahují živé
 React JSX přímo v pojmenovaném HTML.
 
@@ -71,7 +71,7 @@ ui-kit/
 ```
 
 Dokumentace není součástí této pipeline — když ji projekt potřebuje,
-postaví ji ručně samostatný skill `../postav-ui-kit-docs/SKILL.md` nad
+postaví ji samostatný skill `../postav-ui-kit-docs/SKILL.md` nad
 hotovým kitem. Komponentový katalog proto drž konzistentní: slouží
 `prototypuj`, browserovým exportům i případným pozdějším docs.
 Příkazy a pracovní adresáře musí být v README skutečně spustitelné.
@@ -86,12 +86,14 @@ necommitnuté změny a upravuj pouze rozsah potřebný pro zadání.
 ## Fáze 1 — guide přes `priprav-guidelines-styly`
 
 Vytvoření guide deleguj samostatnou sekvenční dávkou se skillem
-`../priprav-guidelines-styly/SKILL.md`. Předej podklady a rozhodnutí z fáze 0:
+`../priprav-guidelines-styly/SKILL.md` v režimu návrhu před implementací. Předej podklady a rozhodnutí z fáze 0:
 zvolený režim, zdroje (brandbook, design guidelines, naměřené hodnoty,
 snímky, stažené CSS/JS), cílový `guide/` adresář, inventář komponent
-a způsob předání. Počkej na výsledek, zkontroluj pokrytí oblastí
+(u nového kitu předběžný) a způsob předání. Počkej na výsledek, zkontroluj pokrytí oblastí
 a soulad s podklady, teprve pak pokračuj.
 
+Guide je závazným podkladem pro tokeny, komponenty a výsledné aplikace.
+Plánované názvy se později ověří, principy se kvůli implementaci nemění.
 Guide nesmí skončit jen u brandbooku a design zásad — pokrývá systém
 a tokeny, layout, formuláře, data a stavy, překryvky, pohyb a pravidla
 s checklistem podle vzoru `../../guide/carecloud/`. Hotový guide
@@ -106,17 +108,18 @@ layout/spacing, typografie, radius, stíny a pohyb podle stacku. Odvozené
 hodnoty važ přes `var()` na zdrojové tokeny. Při změně custom properties
 v tematickém selektoru pamatuj na místo vyhodnocení odvozených proměnných.
 
-Pohyb není jen sada tokenů délek. Kit má nést i vestavěné animace —
-vstupní animaci obsahu stránky a karet (včetně odstupňovaného zpoždění
-řady karet), nástup překryvek a indikátory běhu — plus globální
-`prefers-reduced-motion`. Vzor drží `../../guide/templates/skin-template.css`
-(blok Pohyb) a přibalený CareCloud `theme.css` (`cc-rise`, `cc-scale-in`);
-názvy a chování přizpůsob konvencím kitu. Bez vestavěných animací vznikají
-statické prototypy i při správných tokenech.
+Kit poskytuje pohybové tokeny a znovupoužitelné animace pro zpětnou vazbu,
+překryvky a případně vstup obsahu. Vstupní animace aktivuj výslovně
+(např. atributem `data-motion="enter"`), ne automaticky na každém potomku
+main nebo každé kartě. Často obnovovaný obsah a tabulky zbytečně neanimuj.
+Respektuj `prefers-reduced-motion`; příklad je v
+`../../guide/templates/skin-template.css`. Názvy přizpůsob kitu.
 
 Dark režim vytvoř jen pokud je součástí cíle. CareCloud drží výrazné
-brand/primary/ring/grafové barvy stejné a mění povrchy, texty, bordery a
-stíny; vlastní projekt respektuje svůj guide.
+brand/primary/ring barvy stejné a mění povrchy, texty, bordery a
+stíny. Grafové palety se mezi skiny mohou lišit, včetně neutrálnějších
+odstínů; zachovej význam datových řad, jejich rozlišitelnost a kontrast.
+Vlastní projekt respektuje svůj guide.
 
 ## Fáze 3 — inventář podle účelu
 
@@ -148,7 +151,15 @@ vrať dílčí brief a bod obnovení orchestrátorovi podle úvodní sekce. Nesm
 práci za výsledek subagenta. Do trvalých komponent kitu nepatří značka
 `@prototype-component`; ta označuje lokální komponenty HTML prototypů.
 
-## Fáze 5 — browserový kontrakt a ověření
+## Fáze 5 — sladění guide s implementací
+
+Znovu sekvenčně deleguj `../priprav-guidelines-styly/SKILL.md`, tentokrát
+v režimu sladění. Předej původní závazná pravidla, theme.css, skutečné
+exporty, katalog a rozhodnutí. Počkej a zkontroluj výsledek: opravují se
+názvy a příklady; odchylky implementace od pravidel se vracejí k opravě.
+Nezakládej druhý guide. Dokumentaci aplikace tato fáze nevytváří.
+
+## Fáze 6 — browserový kontrakt a ověření
 
 Vytvoř opakovatelný `build:browser` pro skutečný stack kitu. Připrav
 browserový ESM, zkompilované CSS a téma včetně pohybových tokenů,
@@ -178,7 +189,7 @@ nebo selhání spuštění popiš jako neprovedené ověření, nikoli úspěch.
 Předej cesty ke kitu, přesné příkazy, katalog/API pro `prototypuj`,
 zvolený guide, zdroje/odhady a výsledky skutečných kontrol. Kit dodává
 komponenty, nikoli stránky s produkčním API; dokumentaci případně
-postaví ručně `../postav-ui-kit-docs/SKILL.md`, proklikávací stránky
+postaví `../postav-ui-kit-docs/SKILL.md`, proklikávací stránky
 skládá `../prototypuj/SKILL.md`.
 
 ## Kontrolní checklist
@@ -187,7 +198,7 @@ skládá `../prototypuj/SKILL.md`.
 - [ ] Guide pokrývá systém a tokeny, layout, formuláře, data a stavy,
   překryvky, pohyb a pravidla/checklist — ne jen brandbook a design zásady.
 - [ ] Pohyb je součástí kitu i browserového CSS: tokeny délek a křivek,
-  vestavěné vstupní animace a `prefers-reduced-motion`.
+  pohybové utility použité podle účelu a `prefers-reduced-motion`.
 - [ ] Varianty rozšiřují stejné komponenty, nevznikají grafické duplicity.
 - [ ] Sekvenční dávky doběhly a prošly review a integrací.
 - [ ] Katalog má ověřené exporty, props, varianty, stavy a příklady.

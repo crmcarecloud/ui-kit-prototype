@@ -44,6 +44,18 @@ Nepředpokládej `window.CCUI` ani CareCloud tokeny u vlastního kitu.
    focus a otevření/zavření, pokud dávají smysl. Dark režim ověř jen
    pokud patří do rozsahu; respektuj jeho projektový kontrakt.
 
+## Konvence props
+
+Běžné vlastnosti modeluj přes standardní props: `variant` pro vzhledovou
+roli, `size` pro velikost, `disabled` pro zákaz interakce; podle potřeby
+`required`, `readOnly`, `value`/`defaultValue`, `checked`/`defaultChecked`
+a `onChange` v konvencích stacku. `disabled` musí řídit i chování a
+sémantiku, ne jen barvu. Stavové boolean props jsou vhodné; vyhni se
+kombinacím jako `small`, `large`, `primary`, `secondary` pro stejnou osu.
+Existující API respektuj, neslibuj stejné props ve všech frameworcích.
+`className` nech pro kompozici a jednorázové rozložení; opakovaný vzhled
+nebo stav patří do variant/props, ne do duplikované komponenty.
+
 ## Režim `kit`
 
 - Pracuj v určených `src/components/*.tsx`; typuj props, drž variantní

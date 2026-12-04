@@ -38,7 +38,7 @@ Pravidla:
 ## Komponenty
 
 - Každá komponenta má `data-slot` atribut (např. `data-slot="card"`) — slouží pro cílený polish v `theme.css` a pro testy.
-- Všechny komponenty přijímají `className` a skládají ho přes `cn` — doladění dělej přes `className`, ne přes nové varianty.
+- Pro opakovaný vzhled a chování preferuj props `variant`, `size`, `disabled` podle skutečného API. Novou velikost doplň do existující komponenty, nevytvářej grafickou kopii. `className` a `cn` slouží hlavně pro kompozici a jednorázové rozložení.
 - Složené komponenty (Dialog, Select, Table …) se montují z pojmenovaných částí (`DialogContent`, `TableRow` …) — drž se exportovaných částí, nepřepisuj jejich vnitřní strukturu.
 - Base UI `render` prop slouží k výměně elementu (např. `CollapsibleTrigger render={<Button />}`).
 

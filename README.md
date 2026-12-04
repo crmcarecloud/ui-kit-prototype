@@ -28,7 +28,8 @@ Vnitřní fáze řídí příslušný specialista, takže se práce nezadává d
 - **Vlastní projekt:** nejprve načte nalezený brandbook, design guidelines,
   tokeny a katalog skutečného UI kitu. Projektové guide mají přednost před
   výchozími CareCloud pravidly. `/postav-ui-kit` může chybějící podklady,
-  komponenty, spustitelné docs a browserové artefakty vytvořit z materiálů.
+  komponenty a browserové artefakty vytvořit z materiálů. Docs se vytvářejí
+  samostatně na vyžádání, případně kdykoli později.
   Příprava vlastního kitu vyžaduje jeho build nástroje; hotové HTML již ne.
 
 Výstup `/prototypuj` je například `prototyp-uvodni-stranky.html`; jméno se
@@ -62,29 +63,38 @@ komponenty i rozšířené varianty a simulované chování bez produkčního AP
 
 ## Dokumentace vytvořeného UI kitu
 
-`postav-ui-kit` deleguje dokumentaci sekvenčně na samostatný skill
-`postav-ui-kit-docs` a čeká na výsledek. Tento skill lze spustit i samostatně:
-„Aktualizuj dokumentaci existujícího UI kitu, zachovej její stack a doplň
-ukázky nových variant.“
+Kit se vytváří **bez dokumentace**. Pokud uživatel požaduje také docs,
+UI Design Lead po dokončení kitu samostatně deleguje `postav-ui-kit-docs`.
+Tento skill lze spustit i později: „Vytvoř dokumentaci existujícího kitu“
+nebo „Doplň ukázky nových variant a zachovej stávající stack docs“.
 
-Docs zachovávají technologii projektu; nový základ odpovídá referenčnímu
-`ui-kit-docs`: React + TypeScript + Vite + Tailwind 4. Mají kategoriální
-navigaci, hledání, odkazy na jednotlivé komponenty a detail s živým demem,
-kódem, použitím a popisem props. Nevyžadují přechod na jiný docs framework.
+Pro nové docs je přibalená spustitelná kostra
+`skills/postav-ui-kit-docs/assets/docs-template/`: React + TypeScript +
+Vite + Tailwind 4, navigace, hledání, detail s živým demem, kódem, použitím
+a API, tokeny, guide, skinování a playground. Ukázkový adaptér se při
+napojení nahradí importy skutečného kitu. Metadata katalogu jsou společná
+pro API a navigaci. Existující docs se kvůli kostře nepřepisují.
 
-`postav-ui-kit` dodává guide, tokeny, React komponenty, katalog jejich API,
-variant a stavů, spustitelnou dokumentaci s živými ukázkami a playgroundem
-včetně přehledu tokenů. Dokumentace používá stejné komponenty a tokeny jako
-prototypy. Součástí jsou konkrétní příkazy pro spuštění, typecheck a build
-zvoleného stacku a browserové artefakty pro vložení do jediného HTML.
-Referencí rozvržení je `ui-kit-docs`, pokud je dostupné; plugin jeho lokální
-kopii nepotřebuje. Samotný `exports.json` se jmény exportů nenahrazuje API katalog.
+## Závazná pravidla a API
+
+Guide vzniká před implementací a určuje pravidla pro aplikaci: layout,
+hierarchii, role tokenů, komponenty, stavy a přístupnost. U nového kitu
+rozlišuje plánované API od existujících exportů. Po implementaci se guide
+sladí se skutečnými názvy a příklady; chybná implementace se opraví podle
+pravidel, pravidla se jí zpětně nepřizpůsobují.
+
+Opakované vlastnosti patří do běžných props: `variant`, `size`, `disabled`,
+případně `required`, `readOnly`, `value`/`defaultValue` nebo `checked`.
+Používá se skutečné API stacku. `className` zůstává pro kompozici a
+jednorázové rozložení. Grafové palety se mohou mezi skiny měnit i na
+neutrálnější odstíny při zachování významu dat a kontrastu. Pohyb má účel;
+nové skiny nevynucují vstupní animaci každého prvku stránky.
 
 ## Společný guide
 
 Výchozí podklady patří do kořenového `guide/`, vedle `skills/`:
 `guide/carecloud/` obsahuje pravidla a `guide/templates/` kostru brandbooku
-s tokenovou šablonou. Všech pět skillů používají `guide/README.md`.
+s tokenovou šablonou. Všech šest skillů používá `guide/README.md`.
 Projektový guide zůstává v projektu a má přednost; nepřesouvá se do pluginu.
 HTML runtime a exporty zůstávají u `prototypuj`, protože jsou specifické
 pro jeho výstup. Distribuce musí zahrnout i kořenové `guide/`.
@@ -112,8 +122,14 @@ záložky, dialogy, konzoli a mobilní šířku. Data se po obnovení zahodí.
 ```bash
 npm install        # jednorázově
 npm run sync-ui    # přegeneruje browserový kit po změnách packages/ui
-npm run verify     # headless ověření runtime/prototyp.html přes file://
+npm run verify     # distribuovaná HTML kostra + runtime kopie, pokud existuje
+npm run validate-plugin  # manifesty, ikony, odkazy, runtime a docs kostra
+npm run test:package     # testy vadného balíčku a bezpečného balení
+npm run verify:docs -- http://localhost:5173  # test spuštěné docs kostry
 ```
+
+Příkazy výše jsou pro zdrojový repozitář správce, ne pro čistou
+distribuci pluginu. Docs kostra má vlastní package.json a README.
 
 `verify` používá puppeteer-core + lokální Google Chrome
 (přepis přes `CHROME_PATH`).
@@ -287,3 +303,33 @@ fungovat rovnou po checkoutu (commitnuté `skills/`, `guide/` a generované
 `assets/`), stejně jako u Claude instalace přes Git.
 Při vydání změň verzi ve všech třech manifestech: `plugin.json`,
 `.claude-plugin/plugin.json` a `.devin-plugin/plugin.json`.
+
+## Vydání a kontrola instalace (0.2.0)
+
+Ve zdrojovém repozitáři po kontrolách vytvoř kompletní distribuční složku:
+
+```bash
+npm run validate-plugin
+npm run test:package
+npm run package-plugin -- --output /cesta/mimo-repozitar/ui-kit-prototype-0.2.0
+```
+
+Výstupní adresář nesmí existovat. Balík zahrnuje kořenový `plugin.json`,
+marketplace a klientské manifesty, `assets/`, `guide/`, všechny skilly
+včetně docs kostry a README. Vynechá `.git`, `.idea`, `node_modules`,
+`dist` i generované `runtime`. Validátor kontroluje výstup znovu.
+Kořenový `plugin.json` se nesmí při přenosu do distribučního Git repozitáře
+vynechat: právě on nese OpenAI logo a composerIcon. Samotný obrázek nestačí.
+
+Publikuj obsah této složky do kořene distribučního repozitáře podle
+zvoleného procesu. Pro ZIP instalaci zabal obsah včetně skrytých manifestů.
+Verze musí odpovídat ve všech klientských manifestech. Následně obnov
+instalaci ze správného zdroje a v novém chatu ověř všech šest skillů,
+společný guide a ikonu. Nainstalovaná kopie musí obsahovat kořenový manifest,
+logo a `priprav-guidelines-styly`; cache ručně neupravuj. Zvýšení verze
+samo nenahrazuje publikování a obnovení instalace.
+
+`verify` je funkční test zákaznického dema v HTML kostře, nikoli univerzální
+test libovolného prototypu. U jiného výstupu se ověřují jeho vlastní scénáře.
+`verify:docs` kontroluje distribuci docs kostry; při přizpůsobení kitu doplň
+kontroly jeho komponent. Selhání spuštění prohlížeče není úspěšný test UI.

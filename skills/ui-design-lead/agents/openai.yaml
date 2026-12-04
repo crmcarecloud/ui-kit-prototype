@@ -1,3 +1,5 @@
 interface:
   display_name: "UI Design Lead"
   short_description: "Průvodce prototypy, UI kitem, design guide a dokumentací"
+  icon_small: "../../assets/icon.png"
+  icon_large: "../../assets/icon.png"

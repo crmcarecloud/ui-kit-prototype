@@ -11,8 +11,9 @@
    b) jako nový skin přímo v packages/ui/theme.css.
 
    Pravidlo dark skinu: v .dark se mění jen plátno, povrchy, texty, bordery
-   a stíny. Výrazné barvy (--primary, brand, grafy, ring, gradient) zůstávají
-   stejné jako ve světlém skinu.
+   a stíny. Výrazné barvy (--primary, brand, ring, gradient) zůstávají
+   stejné jako ve světlém skinu. Grafové palety mohou být pro každý skin
+   jiné, i neutrálnější; zachovej význam řad a kontrast.
    ========================================================================== */
 
 :root {
@@ -96,7 +97,8 @@
 
 .dark {
   /* Mění se jen plátno, povrchy, texty, bordery a stíny.
-     --primary, --ring, --chart-* a brand barvy ZŮSTAVAJÍ stejné. */
+     --primary, --ring a brand barvy zůstávají stejné; grafová paleta
+     se zde záměrně liší od neutrální světlé palety. */
   --background: #0a1626;      /* << tmavé plátno (odvozeno od brand, ne šedá) */
   --foreground: #e9effa;
   --card: #101f33;
@@ -133,12 +135,12 @@
 }
 
 /* ==========================================================================
-   Pohyb — vestavěné animace (povinná součást skinu, názvy NEMĚŇ)
+   Pohyb — volitelně aktivované animační utility
    --------------------------------------------------------------------------
    Délky a křivky drží tokeny --cc-motion-* a --cc-ease výše: fast pro
    hover/focus, base pro přechody panelů a překryvek, slow pro vstupní
-   animace. Vstupní animace níže nech v každém skinu — prototypy díky nim
-   „žijí" bez další práce. prefers-reduced-motion je povinný.
+   animace. Aktivuj je jen tam, kde pomáhají orientaci; nepoužívej je
+   plošně na tabulky či často aktualizovaný obsah. Reduced motion je povinný.
    ========================================================================== */
 
 @keyframes cc-rise {
@@ -165,20 +167,20 @@
 
 /* Vstupní animace obsahu stránky a karet; řada karet dostává
    odstupňované zpoždění. Selektory přizpůsob konvencím kitu. */
-main > * {
+[data-motion="enter"] {
   animation: cc-rise var(--cc-motion-slow) var(--cc-ease) both;
 }
 
-[data-slot='card'] {
+[data-motion="card-enter"] {
   animation: cc-scale-in var(--cc-motion-base) var(--cc-ease) both;
 }
-[data-slot='card']:nth-child(2) {
+[data-motion="card-enter"]:nth-child(2) {
   animation-delay: 45ms;
 }
-[data-slot='card']:nth-child(3) {
+[data-motion="card-enter"]:nth-child(3) {
   animation-delay: 90ms;
 }
-[data-slot='card']:nth-child(4) {
+[data-motion="card-enter"]:nth-child(4) {
   animation-delay: 135ms;
 }
 

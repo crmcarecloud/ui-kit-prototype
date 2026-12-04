@@ -31,7 +31,7 @@ Rychlá rozhodovací pravidla, typické chyby a kontrolní seznam pro novou obra
 ## Motion
 
 - Délky a křivka jen z tokenů: `--cc-motion-fast` (hover/focus), `--cc-motion-base` (přechody panelů), `--cc-motion-slow` (vstupní animace), `--cc-ease`.
-- Vestavěné animace: karty (`cc-scale-in`), obsah `<main>` (`cc-rise`), dialogy — nespamuj vlastními keyframes.
+- Používej vestavěné animace podle účelu; u nových skinů zapínej vstup obsahu/karet výslovně přes data-motion. Nepřenášej plošné animování každého main potomka do dalších kitů. Existující runtime kvůli běžnému prototypu nepřepisuj.
 - `prefers-reduced-motion` je vyřešené globálně — vlastní animace přidávej jen za smysluplným účelem (orientace, zpětná vazba).
 
 ## Přístupnost

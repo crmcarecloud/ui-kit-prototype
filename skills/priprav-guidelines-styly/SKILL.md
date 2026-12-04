@@ -32,6 +32,24 @@ z předchozích fází a způsob předání. Skutečné hodnoty z kódu a manuá
 mají přednost před odhadem ze snímku. Rozpor, který rozhodnutí blokuje,
 vrať orchestrátorovi; zjistitelné údaje nejdřív dohledávej.
 
+## Dva režimy stejného guide
+
+- **Návrh před implementací:** nejprve stanov závazná pravidla pro stavbu
+  aplikace podle projektových podkladů a společné struktury guide. Popiš
+  hierarchii, layout, účel komponent, běžné props, role tokenů, formuláře,
+  stavy, přístupnost a pohyb. Existující názvy převezmi; pokud kit zatím
+  neexistuje, navrhni názvy tokenů/API jako plánovaný kontrakt a označ je
+  jako návrh. Nevydávej plán za již implementované exporty. Chybějící
+  theme.css nebo katalog v tomto režimu není důvod k zastavení práce.
+- **Sladění po implementaci:** porovnej guide s theme.css, exporty a
+  katalogem. Doplň ověřené názvy, props a příklady a odstraň překonané
+  poznámky návrhu. Pravidla zůstávají závazná: pokud jim implementace
+  odporuje, vrať konkrétní vadu orchestrátorovi, nepřepisuj pravidla jen
+  proto, aby odpovídala chybné implementaci. Výjimku musí odůvodňovat
+  zadání nebo odsouhlasené rozhodnutí, ne náhodný výsledek generování.
+
+Při samostatné aktualizaci existujícího kitu použij režim sladění.
+
 ## Struktura výstupu
 
 Guide je sada tematických souborů v `guide/`. Strukturu a pokrytí témat
@@ -53,8 +71,8 @@ sloučit do sekcí `design-zasady.md`, pokrytí ale zůstává.
 ## Pravidla obsahu
 
 - Hodnoty v guide jsou ukázka — pravdivé hodnoty drží `theme.css`;
-  napiš to explicitně, jak to dělá vzor. Používej skutečné názvy tokenů
-  a API kitu, ne vymyšlené.
+  napiš to explicitně, jak to dělá vzor. Používej ověřené názvy tokenů
+  a API kitu; před jejich vytvořením jasně odliš plánovaný kontrakt.
 - Sémantika před barvou: pravidla piš přes role (primary, muted,
   destructive, tint…), ne konkrétní odstíny; dark režim popiš podle
   projektového kontraktu.
@@ -73,7 +91,8 @@ sloučit do sekcí `design-zasady.md`, pokrytí ale zůstává.
 ## Ověření a předání
 
 Před předáním zkontroluj: pokrytí všech oblastí, soulad názvů tokenů
-a API s `theme.css`/katalogem, označené odhady, zdokumentované zdroje
+a API s `theme.css`/katalogem v režimu sladění; v návrhu ověř
+konzistenci plánovaného kontraktu. Dále zkontroluj označené odhady, zdokumentované zdroje
 a rozhodnutí, odkazy mezi soubory. Vrať orchestrátorovi seznam
 vytvořených/změněných souborů, použitý vzor, rozpory a meze podkladů.
 Uprav soubory mimo `guide/` jen při výslovném předání vlastnictví pro
@@ -83,8 +102,8 @@ tuto dávku.
 
 - [ ] Brandbook, design zásady i tematické soubory pokrývají všechny
   oblasti; struktura odpovídá vzoru, hodnoty projektu.
-- [ ] Odkazy na skutečné tokeny/API; žádné vymyšlené hodnoty, odhady
-  označené.
+- [ ] Návrh rozlišuje plánované tokeny/API; sladění má ověřené názvy
+  z implementace. Odhady jsou označené, pravidla se neohýbají podle chyb.
 - [ ] Pohyb má vlastní pasáž s vestavěnými animacemi a pravidlem
   `prefers-reduced-motion`.
 - [ ] Zdroje, rozpory a rozhodnutí zdokumentované.

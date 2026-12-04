@@ -9,7 +9,7 @@ Brandbook CareCloud UI kitu pro web — jak mají produkty na kitu vypadat a cho
 - **Plátno a povrchy**: stránka `--cc-canvas`, karty/panely `--cc-surface`. Karty se od pozadí liší barvou i jemným stínem `--cc-shadow-card`.
 - **Text**: hlavní `--cc-text`, sekundární/popisky `--cc-text-muted`. Neutrální text nikdy v brand barvě.
 - **Sémantika před barvou**: v UI piš role (`primary`, `secondary`, `accent`, `muted`, `destructive`), ne konkrétní barvu — jinak reskin a tmavý režim nefungují.
-- **Tmavý skin**: mění jen plátno, povrchy, texty a bordery. Výrazné barvy (primary, gradient, grafy, ring) zůstávají stejné — netmavit je v darku.
+- **Tmavý skin**: mění jen plátno, povrchy, texty a bordery. Výrazné barvy (primary, gradient, ring) zůstávají stejné. Grafová paleta se smí mezi skiny měnit i na neutrálnější odstíny; zachovej význam a rozlišitelnost řad.
 
 ## Typografie
 
@@ -65,6 +65,6 @@ Jedna obrazovka = nejvýše **jedno primární** tlačítko (`default`, gradient
 - Ne více než jeden primární prvek v zorném poli.
 - Ne gradient na pozadí stránek, textů ani drobných prvků.
 - Ne hex/literálové barvy v komponentách — vždy sémantické tokeny.
-- Ne nové komponenty pro existující vzor — nejdřív hledej v kitu, variantu řeš props nebo `className`.
+- Ne nové komponenty pro existující vzor — nejdřív hledej v kitu, opakované varianty a stavy řeš props (`variant`, `size`, `disabled`); `className` je pro rozložení.
 - Ne animace „protože se to hejbe" — každý pohyb má účel (zpětná vazba, orientace, kontinuita).
 - Ne skrývat povinnou informaci do tooltipu nebo toasty, které zmizí.

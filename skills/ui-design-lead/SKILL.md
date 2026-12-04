@@ -30,14 +30,16 @@ vybírat názvy skillů ani potvrzovat každý krok.
 | Požadavek | Skill předaný subagentovi | Očekávaný výstup |
 | --- | --- | --- |
 | Nový nebo upravený prototyp | `../prototypuj/SKILL.md` | Pojmenované HTML s živým React JSX, mock daty a funkčními interakcemi |
-| Nový nebo rozšířený UI kit | `../postav-ui-kit/SKILL.md` | Guide, tokeny, komponenty, docs a browserové podklady |
+| Nový nebo rozšířený UI kit | `../postav-ui-kit/SKILL.md` | Guide, tokeny, komponenty a browserové podklady; docs pouze na požádání |
 | Vytvořit či aktualizovat guide | `../priprav-guidelines-styly/SKILL.md` | Brandbook, design zásady a tematické soubory guide |
 | Vytvořit či aktualizovat docs | `../postav-ui-kit-docs/SKILL.md` | Spustitelná dokumentace ve stacku projektu, živá dema, API, katalog a tokeny |
 | Komponenta nebo nová varianta | `../postav-komponentu/SKILL.md` | Komponenta/varianta v režimu `kit` nebo `inline-prototype` podle cíle |
 
 Pro kombinovaný požadavek řaď fáze podle závislostí, například vlastní kit
 před prototypem. Nevytvářej nový kit, když stačí existující nebo přibalený
-CareCloud. Specialista si přečte svůj skill a jeho relevantní podklady.
+CareCloud. Dokumentaci nezadávej automaticky: pokud ji uživatel požaduje,
+po dokončení kitu samostatně deleguj `postav-ui-kit-docs`. Lze ji vytvořit
+i dodatečně nad existujícím kitem. Specialista si přečte svůj skill a jeho relevantní podklady.
 
 ## Delegace a vlastnictví práce
 
@@ -50,7 +52,7 @@ CareCloud. Specialista si přečte svůj skill a jeho relevantní podklady.
    soubory ani nezadávej stejnou práci jinému agentovi. Další fáze začne
    až po kontrole a přijetí výsledku předchozí.
 3. Ty řídíš celek; specializovaný skill řídí vlastní vnitřní kroky.
-   `postav-ui-kit` tedy sám sekvenčně deleguje komponenty a docs;
+   `postav-ui-kit` tedy sám sekvenčně deleguje guide a komponenty;
    `prototypuj` případnou chybějící komponentu. Nespouštěj vedle něj
    dalšího stavitele těchto stejných částí. Specialisté nevolají znovu
    `ui-design-lead` a nevytvářejí cyklus orchestrátorů.
