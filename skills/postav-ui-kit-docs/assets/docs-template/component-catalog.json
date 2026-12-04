@@ -1,0 +1,162 @@
+{
+  "name": "UI Kit",
+  "description": "Spustitelná ukázka dokumentace. Nahraďte sample kit svým UI kitem.",
+  "sample": true,
+  "importPath": "./kit-adapter",
+  "components": [
+    {
+      "name": "Button",
+      "slug": "button",
+      "category": "Základy",
+      "description": "Spouští akci. Varianta vyjadřuje její význam, velikost odpovídá kontextu.",
+      "source": "src/sample-kit.tsx",
+      "demo": "Button",
+      "usage": "Primární variantu používejte pro hlavní akci. Disabled označuje dočasně nedostupnou akci. Tlačítko ovládá Enter nebo mezerník.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "options": [
+            "primary",
+            "secondary",
+            "outline"
+          ],
+          "default": "primary",
+          "required": false,
+          "description": "Vizuální význam akce."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "required": false,
+          "description": "Velikost tlačítka."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Zakáže interakci."
+        },
+        {
+          "name": "children",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "description": "Srozumitelný název akce.",
+          "initial": "Uložit změny"
+        }
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ],
+      "events": "onClick: standardní React MouseEventHandler<HTMLButtonElement>. Podporuje standardní HTML button props."
+    },
+    {
+      "name": "Input",
+      "slug": "input",
+      "category": "Formuláře",
+      "description": "Jednořádkový textový vstup s popiskem a stavy validace.",
+      "source": "src/sample-kit.tsx",
+      "demo": "Input",
+      "usage": "Vždy propojte input s viditelným label. Placeholder slouží jako nápověda, nenahrazuje popisek. Ukázka je nekontrolovaná; pro kontrolované použití předejte value a onChange.",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "Nápověda; nenahrazuje popisek.",
+          "initial": "např. Jana Nováková"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Zakáže editaci."
+        },
+        {
+          "name": "aria-invalid",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Označí neplatnou hodnotu."
+        }
+      ],
+      "states": [
+        "default",
+        "focus-visible",
+        "invalid",
+        "disabled"
+      ],
+      "events": "onChange: React ChangeEventHandler<HTMLInputElement>. Podporuje standardní HTML input props, včetně value a defaultValue."
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--background",
+      "type": "color",
+      "label": "Plátno"
+    },
+    {
+      "name": "--surface",
+      "type": "color",
+      "label": "Povrch"
+    },
+    {
+      "name": "--foreground",
+      "type": "color",
+      "label": "Text"
+    },
+    {
+      "name": "--muted",
+      "type": "color",
+      "label": "Vedlejší text"
+    },
+    {
+      "name": "--primary",
+      "type": "color",
+      "label": "Primární"
+    },
+    {
+      "name": "--primary-foreground",
+      "type": "color",
+      "label": "Text na primární"
+    },
+    {
+      "name": "--border",
+      "type": "color",
+      "label": "Ohraničení"
+    },
+    {
+      "name": "--radius",
+      "type": "radius",
+      "label": "Zaoblení"
+    },
+    {
+      "name": "--space",
+      "type": "spacing",
+      "label": "Základní rozestup"
+    },
+    {
+      "name": "--font-sans",
+      "type": "font",
+      "label": "Typografie"
+    },
+    {
+      "name": "--shadow",
+      "type": "shadow",
+      "label": "Stín"
+    }
+  ]
+}
