@@ -6,6 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { transform } from 'esbuild';
 import { packagePlugin } from './package-plugin.mjs';
 
 const exec = promisify(execFile);
@@ -35,12 +36,15 @@ test('distribuovaný projekt lze připravit bez SFTP a bez prohlížeče', async
   for (const file of files) {
     const html = await read(file);
     assert.doesNotMatch(html, /__PROJECT_TITLE__|globalThis\.CCUI/);
-    for (const [, module] of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) {
-      const moduleFile = path.join(temp, 'inline.mjs');
-      await writeFile(moduleFile, module);
-      await exec(process.execPath, ['--check', moduleFile]);
-    }
-    const imports = [...html.matchAll(/from\s+["']([^"']+)["']/g)].map(match => match[1]);
+    const babel = html.indexOf('<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>');
+    const inline = html.match(/<script type="text\/babel" data-type="module" data-presets="react">([\s\S]*?)<\/script>/);
+    assert.ok(html.indexOf('<script type="importmap">') >= 0);
+    assert.ok(babel > html.indexOf('<script type="importmap">') && babel < inline?.index, file);
+    const jsx = inline[1];
+    assert.match(jsx, /render\(<App \/>\)/);
+    assert.doesNotMatch(jsx, /\bh\(/);
+    await transform(jsx, { loader: 'jsx', format: 'esm', sourcefile: file });
+    const imports = [...jsx.matchAll(/^\s*import .+ from\s+["']([^"']+)["']/gm)].map(match => match[1]);
     assert.ok(imports.some(specifier => specifier.startsWith('.') &&
       path.resolve(dir, path.dirname(file), specifier) === commonModule), file);
     const localRefs = [...imports, ...[...html.matchAll(/(?:href|src)="([^"]+\.(?:css|mjs))"/g)].map(match => match[1])];

@@ -15,11 +15,12 @@
         }
       }
     </script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   </head>
   <body>
     <div id="root" data-project="__PROJECT_TITLE__"></div>
-    <script type="module">
-      import React, { createElement as h } from 'react';
+    <script type="text/babel" data-type="module" data-presets="react">
+      import React from 'react';
       import { createRoot } from 'react-dom/client';
       import { Button, Card, ProjectNavigation, StatusLabel } from '../ui/index.mjs';
 
@@ -30,38 +31,43 @@
       function App() {
         const [ready, setReady] = React.useState(false);
 
-        return h(React.Fragment, null,
-          h(ProjectNavigation, { root, project, section: 'docs' }),
-          h('main', { className: 'project-main' },
-            h('h1', null, 'UI kit'),
-            h('p', { className: 'project-intro' }, 'Komponenty v ukázkách používají stejné soubory jako stránky projektu.'),
-            h('div', { className: 'project-grid' },
-              h(Card, { className: 'project-panel' },
-                h('h2', null, 'Button'),
-                h('p', null, 'Tlačítko z CareCloud UI pro akce na stránce.'),
-                h('code', { className: 'project-code' }, "import { Button } from '../ui/index.mjs'"),
-                h('div', { className: 'project-actions' },
-                  h(Button, { onClick: () => setReady(!ready) }, 'Přepnout stav'),
-                  h('div', { role: 'status' }, h(StatusLabel, { ready })),
-                ),
-              ),
-              h(Card, { className: 'project-panel' },
-                h('h2', null, 'StatusLabel'),
-                h('p', null, 'Projektový stavový štítek. Prop ready přepíná oba podporované stavy.'),
-                h('code', { className: 'project-code' }, "import { StatusLabel } from '../ui/index.mjs'"),
-                h('div', { className: 'project-actions' }, h(StatusLabel), h(StatusLabel, { ready: true })),
-              ),
-              h(Card, { className: 'project-panel' },
-                h('h2', null, 'Styly'),
-                h('p', null, 'Projektový theme.css načítá styly CareCloud a přidává pravidla sdílených komponent.'),
-                h('a', { href: '../ui/theme.css' }, 'Zobrazit theme.css'),
-              ),
-            ),
-          ),
+        return (
+          <>
+            <ProjectNavigation root={root} project={project} section="docs" />
+            <main className="project-main">
+              <h1>UI kit</h1>
+              <p className="project-intro">Komponenty v ukázkách používají stejné soubory jako stránky projektu.</p>
+              <div className="project-grid">
+                <Card className="project-panel">
+                  <h2>Button</h2>
+                  <p>Tlačítko z CareCloud UI pro akce na stránce.</p>
+                  <code className="project-code">{"import { Button } from '../ui/index.mjs'"}</code>
+                  <div className="project-actions">
+                    <Button onClick={() => setReady(!ready)}>Přepnout stav</Button>
+                    <div role="status"><StatusLabel ready={ready} /></div>
+                  </div>
+                </Card>
+                <Card className="project-panel">
+                  <h2>StatusLabel</h2>
+                  <p>Projektový stavový štítek. Prop ready přepíná oba podporované stavy.</p>
+                  <code className="project-code">{"import { StatusLabel } from '../ui/index.mjs'"}</code>
+                  <div className="project-actions">
+                    <StatusLabel />
+                    <StatusLabel ready />
+                  </div>
+                </Card>
+                <Card className="project-panel">
+                  <h2>Styly</h2>
+                  <p>Projektový theme.css načítá styly CareCloud a přidává pravidla sdílených komponent.</p>
+                  <a href="../ui/theme.css">Zobrazit theme.css</a>
+                </Card>
+              </div>
+            </main>
+          </>
         );
       }
 
-      createRoot(container).render(h(App));
+      createRoot(container).render(<App />);
     </script>
   </body>
 </html>

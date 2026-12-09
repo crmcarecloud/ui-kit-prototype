@@ -1,13 +1,14 @@
 ---
 name: publikuj-web
-description: Vytvoř nebo uprav CareCloud projektový web s čitelnými HTML stránkami, společnými ESM komponentami a živou dokumentací. Podporuje jednorázové nastavení SFTP, stažení a publikování.
+description: Vytvoř nebo uprav CareCloud projektový web s čitelnými HTML stránkami, společnými ESM komponentami a živou dokumentací. Podporuje jednorázové uložení FTPS hesla, stažení a publikování.
 ---
 
 # Projektový web
 
 Použij pro více HTML stránek, které tvoří jeden projekt a mají vlastní URL.
-Každá stránka má čitelný inline React a importuje existující komponenty z
-projektového `ui/`. Živé ukázky v `ui-kit-docs/` importují stejné soubory.
+Každá stránka má čitelné inline React JSX a importuje existující komponenty
+z projektového `ui/`. Drž pořadí import mapa, Babel Standalone, potom
+aplikační skript s `type="text/babel"`, `data-type="module"` a `data-presets="react"`. Živé ukázky v `ui-kit-docs/` importují stejné soubory.
 Pro stylování použij sdílené CSS a projektový guide. Úprava sdíleného modulu
 nebo CSS se po publikování projeví ve všech konzumentech po obnovení stránky.
 
@@ -29,15 +30,14 @@ nebo CSS se po publikování projeví ve všech konzumentech po obnovení strán
 Příkazy se volají jako `node project-web.mjs` s absolutní cestou ke skriptu
 distribuovanému vedle tohoto skillu.
 
-## SFTP a prohlížení
+## FTPS a prohlížení
 
-Příkaz `configure HOST USER /REMOTE/ROOT [PORT]` jednou uloží nesekretní
-parametry. Uživatel nastaví ověřený klíč hostitele v SSH known_hosts.
-Pro přihlášení jménem a heslem uživatel spustí `password` v terminálu na
-macOS a zadá heslo přímo do skryté výzvy systémové klíčenky. Stejný příkaz
-slouží ke změně uloženého hesla. Heslo si nevyžaduj v chatu ani jako
-argument příkazu. Profil bez zadaného hesla používá SSH klíč. Veřejný web se čte přes HTTPS a přístupy ke změnám
-řídí oprávnění SFTP účtu.
+Výchozí profil používá explicitní FTPS na `tla01.vas-server.cz:21` s účtem
+`uikits` a publikuje na `https://ui-kits.jakubpexa.cz/`. Uživatel spustí
+`password` v terminálu na macOS a zadá heslo do skryté výzvy klíčenky.
+Heslo si nevyžaduj v chatu ani jako argument příkazu. Publikovaný web
+se čte přes HTTPS a přístupy ke změnám řídí oprávnění FTPS účtu.
+Pro jiný hosting lze vytvořit vlastní profil příkazem `configure`.
 
 Při požadovaném nasazení spusť `publish SLOŽKA` a vrať adresy hlavní a
 změněných stránek. Pokud přístup chybí, předej připravenou pracovní složku.

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
+import { hosting } from './ftps.mjs';
 import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
-import { keychainService, publishCatalog, publishProject, pullProject, readCatalog, validateSftpConfig, withPublishLock } from './transport.mjs';
+import { keychainService, verifyHostingRoot, publishCatalog, publishProject, pullProject, readCatalog, validateSftpConfig, withPublishLock } from './transport.mjs';
 
 const site = new URL('./assets/site/', import.meta.url);
 const kit = new URL('../prototypuj/assets/', import.meta.url);
@@ -123,12 +124,15 @@ async function requireConfig() {
     return await readJson(configPath());
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
+    if (!process.env.CARECLOUD_WEB_CONFIG) return hosting;
     throw new Error('Pro stažení pracovní kopie nebo publikování nastav SFTP příkazem configure. Publikované stránky jsou dostupné přes HTTPS.');
   }
 }
 
-async function configure(host, user, remoteRoot, port = '22') {
+async function configure(host, user, remoteRoot, port, protocol = 'sftp') {
+  port ??= protocol === 'ftps' ? '21' : '22';
   const settings = { host, user, remoteRoot, port: /^\d+$/.test(port) ? Number(port) : NaN };
+  if (protocol !== 'sftp') Object.assign(settings, { protocol, auth: 'password' });
   validateSftpConfig(settings);
   const config = configPath();
   await mkdir(path.dirname(config), { recursive: true, mode: 0o700 });
@@ -149,6 +153,8 @@ async function savePassword() {
   ], { stdio: 'inherit' });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error('Uložení hesla do klíčenky se nepodařilo.');
+
+  if (config === hosting) return 'Heslo FTPS je uložené v klíčence macOS.';
 
   const target = configPath();
   const staging = await mkdtemp(path.join(path.dirname(target), '.carecloud-config-'));
@@ -177,6 +183,7 @@ async function publish(dir) {
   const revision = await expectedRevision(dir);
   const staging = await mkdtemp(path.join(tmpdir(), 'carecloud-catalog-'));
   try {
+    if (config.publicUrl) await verifyHostingRoot(config);
     await withPublishLock(config, async () => {
       const rawCatalog = await readCatalog(config);
       const entries = rawCatalog === null ? [] : JSON.parse(rawCatalog).map(validateProject);
@@ -196,11 +203,12 @@ async function publish(dir) {
   } finally {
     await rm(staging, { recursive: true, force: true });
   }
-  return `Publikováno: /${project.slug}/index.html`;
+  const relative = `${project.slug}/index.html`;
+  return `Publikováno: ${config.publicUrl ? new URL(relative, config.publicUrl).href : '/' + relative}`;
 }
 
 const commands = {
-  configure: { args: 'HOST USER /REMOTE/ROOT [PORT]', min: 3, max: 4, run: configure },
+  configure: { args: 'HOST USER /REMOTE/ROOT [PORT] [sftp|ftps]', min: 3, max: 5, run: configure },
   password: { args: '', min: 0, max: 0, run: savePassword },
   init: { args: 'SLOŽKA SLUG "NÁZEV"', min: 3, max: 3, run: async (folder, slug, title) => {
     const dir = path.resolve(folder);

@@ -15,11 +15,12 @@
         }
       }
     </script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   </head>
   <body>
     <div id="root" data-project="__PROJECT_TITLE__"></div>
-    <script type="module">
-      import React, { createElement as h } from 'react';
+    <script type="text/babel" data-type="module" data-presets="react">
+      import React from 'react';
       import { createRoot } from 'react-dom/client';
       import { Button, Card, ProjectNavigation, StatusLabel } from '../ui/index.mjs';
 
@@ -30,25 +31,28 @@
       function App() {
         const [ready, setReady] = React.useState(false);
 
-        return h(React.Fragment, null,
-          h(ProjectNavigation, { root, project, section: 'pages' }),
-          h('main', { className: 'project-main' },
-            h('h1', null, 'Ukázková stránka'),
-            h('p', { className: 'project-intro' }, 'Změňte stav požadavku pomocí sdílených komponent projektu.'),
-            h(Card, { className: 'project-panel' },
-              h('h2', null, 'Požadavek k revizi'),
-              h('p', null, 'Po dokončení označte požadavek jako připravený.'),
-              h('div', { className: 'project-actions' },
-                h(Button, { onClick: () => setReady(!ready) },
-                  ready ? 'Vrátit k úpravám' : 'Označit za připravené'),
-                h('div', { role: 'status' }, h(StatusLabel, { ready })),
-              ),
-            ),
-          ),
+        return (
+          <>
+            <ProjectNavigation root={root} project={project} section="pages" />
+            <main className="project-main">
+              <h1>Ukázková stránka</h1>
+              <p className="project-intro">Změňte stav požadavku pomocí sdílených komponent projektu.</p>
+              <Card className="project-panel">
+                <h2>Požadavek k revizi</h2>
+                <p>Po dokončení označte požadavek jako připravený.</p>
+                <div className="project-actions">
+                  <Button onClick={() => setReady(!ready)}>
+                    {ready ? 'Vrátit k úpravám' : 'Označit za připravené'}
+                  </Button>
+                  <div role="status"><StatusLabel ready={ready} /></div>
+                </div>
+              </Card>
+            </main>
+          </>
         );
       }
 
-      createRoot(container).render(h(App));
+      createRoot(container).render(<App />);
     </script>
   </body>
 </html>

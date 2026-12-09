@@ -15,11 +15,12 @@
         }
       }
     </script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   </head>
   <body>
     <div id="root" data-project="__PROJECT_TITLE__"></div>
-    <script type="module">
-      import React, { createElement as h } from 'react';
+    <script type="text/babel" data-type="module" data-presets="react">
+      import React from 'react';
       import { createRoot } from 'react-dom/client';
       import { Card, ProjectNavigation } from './ui/index.mjs';
 
@@ -28,28 +29,30 @@
       const root = './';
 
       function App() {
-        return h(React.Fragment, null,
-          h(ProjectNavigation, { root, project, section: 'home' }),
-          h('main', { className: 'project-main' },
-            h('h1', null, project),
-            h('p', { className: 'project-intro' }, 'Stránky projektu a živá dokumentace jejich společných komponent.'),
-            h('div', { className: 'project-grid' },
-              h(Card, { className: 'project-panel' },
-                h('h2', null, 'Stránky projektu'),
-                h('p', null, 'Otevřete jednotlivé stránky ve společné navigaci projektu.'),
-                h('a', { href: './pages/index.html' }, 'Prohlédnout stránky'),
-              ),
-              h(Card, { className: 'project-panel' },
-                h('h2', null, 'UI kit'),
-                h('p', null, 'Prohlédněte si komponenty a jejich živé ukázky.'),
-                h('a', { href: './ui-kit-docs/index.html' }, 'Otevřít UI kit'),
-              ),
-            ),
-          ),
+        return (
+          <>
+            <ProjectNavigation root={root} project={project} section="home" />
+            <main className="project-main">
+              <h1>{project}</h1>
+              <p className="project-intro">Stránky projektu a živá dokumentace jejich společných komponent.</p>
+              <div className="project-grid">
+                <Card className="project-panel">
+                  <h2>Stránky projektu</h2>
+                  <p>Otevřete jednotlivé stránky ve společné navigaci projektu.</p>
+                  <a href="./pages/index.html">Prohlédnout stránky</a>
+                </Card>
+                <Card className="project-panel">
+                  <h2>UI kit</h2>
+                  <p>Prohlédněte si komponenty a jejich živé ukázky.</p>
+                  <a href="./ui-kit-docs/index.html">Otevřít UI kit</a>
+                </Card>
+              </div>
+            </main>
+          </>
         );
       }
 
-      createRoot(container).render(h(App));
+      createRoot(container).render(<App />);
     </script>
   </body>
 </html>

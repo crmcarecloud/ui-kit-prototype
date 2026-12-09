@@ -4,6 +4,7 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, rmdir, writeFi
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ftps, ftpsKeychainService } from './ftps.mjs';
 
 const manifestName = '.carecloud-files.json';
 const rootFiles = new Set(['index.html', 'project.json']);
@@ -19,18 +20,21 @@ const digest = /^[a-f0-9]{64}$/;
 const sha256 = content => createHash('sha256').update(content).digest('hex');
 
 export function validateSftpConfig(config = {}) {
-  const { host, user, remoteRoot, port = 22, auth = 'key' } = config;
+  const { host, user, remoteRoot, port = 22, auth = 'key', protocol = 'sftp' } = config;
   if (typeof host !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9.-]*$/.test(host)
     || typeof user !== 'string' || !/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(user)
     || typeof remoteRoot !== 'string' || !remoteRoot.startsWith('/')
     || (remoteRoot !== '/' && !remoteRoot.slice(1).split('/').every(part => segment.test(part)))
     || !Number.isInteger(port) || port < 1 || port > 65535
-    || !['key', 'password'].includes(auth)) {
-    throw new Error('Zadej platný SFTP host, účet, port a absolutní vzdálenou cestu bez koncového lomítka.');
+    || !['key', 'password'].includes(auth) || !['sftp', 'ftps'].includes(protocol)
+    || (protocol === 'ftps' && auth !== 'password')) {
+    throw new Error('Zadej platný host, účet, port a absolutní vzdálenou cestu bez koncového lomítka.');
   }
 }
 
-export function keychainService({ host, port = 22 }) {
+export function keychainService(config) {
+  if (config.protocol === 'ftps') return ftpsKeychainService(config);
+  const { host, port = 22 } = config;
   return `CareCloud Project Web SFTP ${host}:${port}`;
 }
 
@@ -75,6 +79,10 @@ function sftp(config, cwd, commands) {
   });
 }
 
+function transfer(config, cwd, commands) {
+  return config.protocol === 'ftps' ? ftps(config, cwd, commands) : sftp(config, cwd, commands);
+}
+
 function remotePath(config, ...parts) {
   validateSftpConfig(config);
   return path.posix.join(config.remoteRoot, ...parts);
@@ -96,10 +104,10 @@ function isPublicFile(file) {
 
 async function remoteGet(config, cwd, remoteFile, localFile, optional = false) {
   try {
-    await sftp(config, cwd, [`get ${remoteFile} ${localFile}`]);
+    await transfer(config, cwd, [`get ${remoteFile} ${localFile}`]);
   } catch (error) {
     // OpenSSH batch reports this for a missing literal path before opening it.
-    if (optional && error.message.endsWith(`File "${remoteFile}" not found.`)) return false;
+    if (optional && (error.missingRemoteFile || error.message.endsWith(`File "${remoteFile}" not found.`))) return false;
     throw error;
   }
   return true;
@@ -114,10 +122,28 @@ async function withTemporaryDirectory(callback, parent = tmpdir()) {
   }
 }
 
+export async function verifyHostingRoot(config) {
+  const name = `carecloud-hosting-test-${randomUUID()}.txt`;
+  const remote = remotePath(config, name);
+  return withTemporaryDirectory(async directory => {
+    await writeFile(path.join(directory, name), name);
+    await transfer(config, directory, [`put ${name} ${remote}`]);
+    try {
+      const url = new URL(name, config.publicUrl);
+      const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(15_000) });
+      if (!response.ok || await response.text() !== name) {
+        throw new Error(`FTPS kořen ${config.remoteRoot} neodpovídá webu ${config.publicUrl}. Nastav účet na složku této subdomény.`);
+      }
+    } finally {
+      await transfer(config, directory, [`-rm ${remote}`]);
+    }
+  });
+}
+
 export async function withPublishLock(config, callback) {
   const lock = remotePath(config, '.carecloud-publish-lock');
   try {
-    await sftp(config, undefined, [`mkdir ${lock}`]);
+    await transfer(config, undefined, [`mkdir ${lock}`]);
   } catch (error) {
     throw new Error(`Nelze získat zámek publikace (${lock}). ${error.message}`, { cause: error });
   }
@@ -129,7 +155,7 @@ export async function withPublishLock(config, callback) {
     throw error;
   } finally {
     try {
-      await sftp(config, undefined, [`rmdir ${lock}`]);
+      await transfer(config, undefined, [`rmdir ${lock}`]);
     } catch (error) {
       const cleanupError = new Error(`Nelze uvolnit zámek publikace (${lock}). ${error.message}`, { cause: error });
       if (operationError) throw new AggregateError([operationError, cleanupError], `${operationError.message}\n${cleanupError.message}`);
@@ -189,7 +215,7 @@ function readManifest(content) {
 }
 
 async function cleanupStage(config, staging, files, directories) {
-  await sftp(config, undefined, [
+  await transfer(config, undefined, [
     ...files.map(file => `-rm ${staging}/${file}`),
     ...[...directories].reverse().map(directory => `-rmdir ${staging}/${directory}`),
     `-rmdir ${staging}`,
@@ -216,24 +242,24 @@ export async function publishProject(config, directory, slug, expectedRevision) 
     const changedFiles = files.filter(file => !rootFiles.has(file));
     changedFiles.push('project.json', 'index.html', manifestName);
     // Transfer the entire snapshot before replacing any live files.
-    await sftp(config, staging, [`mkdir ${remoteStage}`]);
+    await transfer(config, staging, [`mkdir ${remoteStage}`]);
     try {
-      await sftp(config, staging, [
+      await transfer(config, staging, [
         ...directories.map(subdir => `mkdir ${remoteStage}/${subdir}`),
         ...changedFiles.map(file => `put ${file} ${remoteStage}/${file}`),
       ]);
-      if (expectedRevision === null) {
-        // Reserve the name even if an unmanaged directory already exists.
-        await sftp(config, staging, [`mkdir ${remote}`]);
+      // Reserve the name even if an unmanaged directory already exists.
+      if (expectedRevision === null) await transfer(config, staging, [`mkdir ${remote}`]);
+      if (expectedRevision === null && config.protocol !== 'ftps') {
         try {
-          await sftp(config, staging, [`rename ${remoteStage} ${remote}`]);
+          await transfer(config, staging, [`rename ${remoteStage} ${remote}`]);
         } catch (error) {
           // Remove only an empty reservation created by this publish.
-          await sftp(config, staging, [`-rmdir ${remote}`]).catch(() => {});
+          await transfer(config, staging, [`-rmdir ${remote}`]).catch(() => {});
           throw error;
         }
       } else {
-        await sftp(config, staging, [
+        await transfer(config, staging, [
           ...directories.map(subdir => `-mkdir ${remote}/${subdir}`),
           ...changedFiles.map(file => `rename ${remoteStage}/${file} ${remote}/${file}`),
         ]);
@@ -258,7 +284,7 @@ export async function pullProject(config, directory, slug) {
     for (const file of files) {
       await mkdir(path.dirname(path.join(payload, file.path)), { recursive: true });
     }
-    await sftp(config, payload, files.map(file => `get ${remote}/${file.path} ${file.path}`));
+    await transfer(config, payload, files.map(file => `get ${remote}/${file.path} ${file.path}`));
     for (const file of files) {
       if (sha256(await readFile(path.join(payload, file.path))) !== file.sha256) {
         throw new Error('Stažené soubory neodpovídají manifestu. Zopakuj stažení po dokončení publikace.');
@@ -296,9 +322,9 @@ export async function publishCatalog(config, localFile, filename = 'index.html')
   return withTemporaryDirectory(async directory => {
     await copyFile(localFile, path.join(directory, 'catalog'));
     try {
-      await sftp(config, directory, [`put catalog ${stagedFile}`, `rename ${stagedFile} ${target}`]);
+      await transfer(config, directory, [`put catalog ${stagedFile}`, `rename ${stagedFile} ${target}`]);
     } finally {
-      await sftp(config, directory, [`-rm ${stagedFile}`]).catch(() => {});
+      await transfer(config, directory, [`-rm ${stagedFile}`]).catch(() => {});
     }
   });
 }

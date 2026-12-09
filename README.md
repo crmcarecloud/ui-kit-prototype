@@ -365,7 +365,8 @@ kontroly jeho komponent. Selhání spuštění prohlížeče není úspěšný t
 ## Projektový web se sdílenými komponentami
 
 Skill [publikuj-web](skills/publikuj-web/SKILL.md) přidává režim projektového
-webu. Hlavní stránka a podstránky jsou čitelná HTML s inline Reactem.
+webu. Hlavní stránka, podstránky a živé ukázky jsou čitelná HTML s inline
+React JSX, které překládá Babel Standalone přímo v prohlížeči.
 Stránky i živé ukázky lze upravovat ve stejné pracovní kopii a používají
 společné moduly a CSS v projektové složce `ui/`. Přibalený CareCloud kit
 se při založení vybalí jako sdílený neminifikovaný ESM modul a CSS. Další
@@ -386,37 +387,36 @@ ze stejného CDN jako samostatný prototyp. Hosting musí servírovat `.mjs`
 jako JavaScript. Pro editované HTML, CSS a moduly nastav `Cache-Control: no-cache`,
 aby prohlížeč při obnovení načetl aktuální verzi.
 
-Pro nasazení připrav vyhrazený statický HTTPS webroot a SFTP účet s právy
-k tomuto prostoru. Potvrď identitu SSH hostitele a přidej jeho ověřený klíč
-do known_hosts. Pro přihlášení jménem a heslem spusť na macOS po uložení
-profilu příkaz `password`. Klíčenka se zeptá na heslo přímo v terminálu.
-Profil bez tohoto kroku používá SSH klíč.
+### Publikování na ui-kits.jakubpexa.cz
+
+Plugin má přednastavený explicitní FTPS přes TLS na
+`tla01.vas-server.cz:21` s účtem `uikits`. Kořen účtu `/` má odpovídat
+složce subdomény `ui-kits.jakubpexa.cz`. Při publikaci nástroj ověří mapování
+krátkým dočasným souborem přes HTTPS, než zapíše projekt a katalog.
 
 ```bash
-node skills/publikuj-web/project-web.mjs configure sftp.example.test editor /www/projects
 node skills/publikuj-web/project-web.mjs password
 node skills/publikuj-web/project-web.mjs publish ./main-ui
 node skills/publikuj-web/project-web.mjs pull main-ui ./main-ui-upravy
 ```
 
-Konfigurace se ukládá do `~/.config/carecloud-project-web/config.json`,
-alternativně na cestu z `CARECLOUD_WEB_CONFIG`. Obsahuje host, účet, port, vzdálenou cestu a způsob přihlášení.
-Při změně hesla spusť příkaz `password` znovu. Pro změnu uprav nesekretní profil nebo zvol jiný
-soubor. Zámek chrání společný katalog během publikace. Publikované stránky
-lze otevřít přes HTTPS bez SFTP přístupu. Sdílený kořen webu obsahuje
-generovaný `index.html` a `projects.json` a musí být vyhrazený těmto projektům.
+Příkaz `password` stačí spustit jednou v terminálu na macOS. Systémová
+klíčenka se skrytě zeptá na heslo a uloží ho pro další publikace a stahování.
+Stejným příkazem heslo později přepíšeš. Publikované stránky jsou dostupné
+přes HTTPS bez přihlašování k FTPS.
 
-SFTP server musí podporovat atomické přejmenování OpenSSH. HTTPS hosting
-má blokovat soubory a složky začínající tečkou. Aktualizace nejprve nahraje
-celý obsah do dočasného adresáře a pak vymění jednotlivé soubory.
-Úpravy vzdálených souborů prováděj přes tento postup, protože přímá změna
-přes SFTP klienta neaktualizuje kontrolní součty.
-Mazání lokálních stránek je vyřadí z rozcestníku, odpovídající staré URL
-na serveru však musí odstranit správce. Při přerušeném spojení může zůstat
-prázdný adresář `.carecloud-publish-lock`. Správce ho může odstranit po
-ověření, že publikování už neběží.
+Pro jiný hosting můžeš vytvořit vlastní profil příkazem
+`configure HOST USER /REMOTE/ROOT PORT ftps` nebo
+`configure HOST USER /REMOTE/ROOT PORT sftp`. Vlastní profil má přednost
+před přednastaveným a ukládá se do
+`~/.config/carecloud-project-web/config.json`, případně podle
+`CARECLOUD_WEB_CONFIG`. U SFTP nastav ověřený klíč hostitele v known_hosts.
+SFTP podporuje SSH klíč i heslo zadané příkazem `password`.
 
-Pro první publikaci na `https://ui-kits.jakubpexa.cz/` stačí existující
-webový kořen s právem zápisu pro SFTP účet. První publikace sama vytvoří
-katalog a adresář projektu. Pro ověření mapování může správce dočasně
-nahrát samostatný soubor `hosting-test.txt` a otevřít odpovídající HTTPS URL.
+Hosting musí blokovat přes HTTPS soubory a složky začínající tečkou.
+Aktualizace nejprve nahraje celý obsah do dočasného adresáře a pak vymění
+jednotlivé soubory. Úpravy prováděj přes plugin, protože přímé změny přes FTP
+klienta neaktualizují kontrolní součty. Mazání lokálních stránek je vyřadí
+z rozcestníku. Staré soubory na hostingu odstraňuje správce. Při přerušeném
+spojení může zůstat prázdný adresář `.carecloud-publish-lock`, který
+správce odstraní po ověření, že publikování už neběží.
