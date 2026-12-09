@@ -1,0 +1,24 @@
+{
+  "name": "ui-kit-prototype",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "UI Design Lead stručně provede tvorbou HTML prototypů, UI kitu, design guide a živé dokumentace. Sekvenčně řídí specialisty a kontroluje výsledky; používá projektový nebo společný CareCloud guide.",
+  "scripts": {
+    "sync-guide": "node scripts/sync-guide.mjs",
+    "check-guide": "node scripts/sync-guide.mjs --check",
+    "sync-ui": "node scripts/sync-ui.mjs",
+    "verify": "node scripts/verify.mjs",
+    "validate-plugin": "node scripts/validate-plugin.mjs",
+    "package-plugin": "node scripts/package-plugin.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "test:project-web": "node --test scripts/test-project-web.mjs scripts/test-project-transport.mjs",
+    "verify:docs": "node scripts/verify-docs.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.2.1",
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^25.18.1",
+    "tailwindcss": "4.2.1"
+  }
+}

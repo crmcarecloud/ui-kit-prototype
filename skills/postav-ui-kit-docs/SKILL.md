@@ -5,6 +5,10 @@ description: Vytvoř nebo aktualizuj procházetelnou dokumentaci UI kitu s živ�
 
 # /postav-ui-kit-docs — živá dokumentace UI kitu
 
+Pro publikovaný statický projekt se společným `ui/` přizpůsob jeho živé
+HTML docs podle `../publikuj-web/SKILL.md` a zachovej přímé importy ze
+stejných modulů, které používají stránky projektu.
+
 Vytváříš spustitelnou dokumentační aplikaci nad skutečným UI kitem.
 Uživatel v ní prochází komponenty, zkouší jejich chování a získá přesný
 popis i použitelný kód. Nejde o statické obrázky ani o nové implementace
@@ -53,8 +57,11 @@ kontrakt a připojení CSS; docs nemají vyvolat migraci samotného kitu.
 `assets/docs-template/` obsahuje funkční React + TypeScript + Vite +
 Tailwind 4 aplikaci. Pokud cílový projekt docs ještě nemá, zkopíruj tuto
 kostru do zvoleného adresáře a postupuj podle jejího `README.md`.
-Obsahuje navigaci, hledání, detail s náhledem/kódem/použitím/API,
-playground, computed tokeny, skiny a guide načtené při buildu.
+Obsahuje navigaci, hledání, detail s náhledem/kódem/použitím/props,
+stránku společných props s trvalými kotvami, playground, computed tokeny,
+skiny a guide načtené při buildu. Zdrojové soubory kostry jsou členěné
+a čitelné (`src/lib/`, `src/components/`, `src/pages/`, `src/styles/`);
+tento styl zachovej i v kódu, který do docs přidáš.
 
 Ukázkový `sample-kit.tsx` a jeho téma slouží pouze k ověření kostry.
 Před předáním napoj `kit-adapter.ts`, registry a katalog na skutečný kit,
@@ -91,20 +98,36 @@ existujícího rozhraní místo vytváření paralelního systému.
    historie a obnova stránky. Pro novou samostatnou docs aplikaci stačí
    hash routing jako v referenci. Na mobilu je navigace dostupná z menu.
 2. **Detail komponenty:** název a účel, kdy ji použít, přepnutí živého
-   náhledu a kódu, kopírovatelný import a příklad použití. Doplň tabulku
-   props s typy, výchozími hodnotami a povinností, varianty, velikosti,
-   relevantní stavy, kompozici podčástí, události a přístupné ovládání.
-   Rozliš kontrolované a nekontrolované použití, pokud API obojí nabízí.
-3. **Živé ukázky:** importují skutečné exporty cílového kitu. Zahrnují
+   náhledu a kódu, kopírovatelný import a příklad použití. Každá stránka
+   komponenty má povinně tabulku props zahrnující hlavní nastavitelné props
+   rootu i významných podčástí. U každé prop uveď název, dotčenou komponentu,
+   TypeScript typ, hodnoty číselníku, výchozí hodnotu, povinnost, stručný
+   český popis a relevantní události. Rozliš kontrolované a nekontrolované
+   použití, pokud API obojí nabízí. Nepiš neexistující props; hodnoty ověř
+   proti typům a implementaci kitu. Děděné HTML/Base UI props nemusíš
+   rozepisovat jednu po jedné, pokud na ně tabulka přesně odkazuje podle
+   dalšího bodu.
+3. **Společné props a číselníky:** opakované základní props a koncepty
+   sjednoť na samostatné prolinkované stránce (například `#/props`). Musí
+   mít trvalé kotvy pro deep linky a pokrývat vše z následujícího, co API
+   kitu skutečně má: `className`, `children`, `render`, předávané HTML
+   props, předávané props primitiv (např. Base UI),
+   kontrolované/nekontrolované dvojice (`value`, `checked`, `open`,
+   `pressed`), `disabled`, `variant`, `size`, `orientation` a positioning
+   překryvek (`side`, `align`, offsety). Co kit nemá, nedoplňuj. Tabulky jednotlivých komponent na
+   tyto kotvy odkazují přímo z názvu prop; stejný popis nekopíruj do každé
+   komponenty. Konkrétní povolené hodnoty `variant`, `size` a dalších
+   číselníků zůstávají v tabulce příslušné komponenty, protože se liší.
+4. **Živé ukázky:** importují skutečné exporty cílového kitu. Zahrnují
    běžné použití, varianty a relevantní stavy (disabled, invalid, loading,
    prázdná data, otevřený overlay). Interakce fungují s lokálními mock
    daty a bez produkčního API. Ukázka kódu odpovídá vykreslenému demu;
    zdroj sdílej například přes Vite `?raw` nebo jiný zavedený mechanismus.
-4. **Tokeny:** zobraz názvy, skutečné hodnoty a vzorky barev, typografie,
+5. **Tokeny:** zobraz názvy, skutečné hodnoty a vzorky barev, typografie,
    spacingu, radiusů, stínů a pohybu podle tématu. Hodnoty čti ze stejného
    zdroje jako kit, při přepnutí skinu přepočítej náhled. Neudržuj ruční
    druhou paletu vydávanou za skutečné tokeny.
-5. **Guide:** zobraz zvolený brandbook, design guidelines i tematické
+6. **Guide:** zobraz zvolený brandbook, design guidelines i tematické
    soubory guide (systém, layout, formuláře, data a stavy, překryvky,
    pohyb, pravidla) včetně navigace na jednotlivá pravidla. Načítej
    projektové zdrojové soubory při buildu; nekopíruj jejich text do
@@ -112,7 +135,7 @@ existujícího rozhraní místo vytváření paralelního systému.
    přenes potřebné společné guide do cílového projektu s uvedením zdroje,
    aby docs fungovaly bez instalovaného pluginu. Udržuj jedinou projektovou
    kopii používanou docs i dalšími skilly.
-6. **Skinování a playground:** vysvětli napojení tématu a nabídni změnu
+7. **Skinování a playground:** vysvětli napojení tématu a nabídni změnu
    dostupných skinů. Playground mění props/stav vybraných komponent a
    současně aktualizuje kopírovatelný kód. Přepínač dark režimu musí
    ovlivnit i portálované overlaye; RTL náhled přidej, podporuje-li jej kit.
@@ -130,6 +153,12 @@ seskupovat záznamy s `slug`, `title`, `description`, `usage`, `demo` a
 zdrojem ukázky; doplň metadata API a vazby na export a zdrojový soubor.
 Z jednoho registru odvozuj navigaci, index, hledání a předchozí/další
 komponentu. Nevytvářej zvlášť ručně synchronizované seznamy pro každou stránku.
+Metadata props udržuj jako strojově čitelný zdroj (typicky
+`src/lib/component-props.ts` plus sdílené definice v `src/lib/props.ts`) a
+napoj je do záznamu komponenty v registry. Pokud už props nese katalog,
+řádky tabulek z něj odvozuj, jako to dělá přibalená kostra; nezakládej
+druhou ručně udržovanou evidenci. Zajisti, aby každý katalogový
+`slug` měl props metadata; nová komponenta bez nich není hotová.
 
 Strojově čitelný `component-catalog.json` používaný skillem `prototypuj`
 obsahuje exporty, props, varianty, stavy, příklady a cesty ke zdrojům/demům.
@@ -153,9 +182,12 @@ src/main.tsx
 src/App.tsx
 src/lib/registry.tsx
 src/components/DemoCard.tsx
+src/components/PropsTable.tsx
+src/lib/props.ts
+src/lib/component-props.ts
 src/demos/*.tsx
-src/pages/{Components,Tokens,Guide,Skinning,Playground}.tsx
-src/styles/globals.css
+src/pages/{Components,Tokens,Guide,Skinning,Playground,Props}.tsx
+src/styles/globals.css       # + téma kitu
 README.md                    # instalace, spuštění, kontroly, přidání komponenty
 ```
 
@@ -176,10 +208,13 @@ Vite plugin, importuj skutečné téma a zahrň zdroje kitu i dem do skenování
 ## Ověření a předání
 
 Spusť dostupný typecheck, lint a build docs. Otevři aplikaci a ověř
-katalog → detail → náhled/kód/použití, hledání, přímý odkaz a historii,
-změnu props v playgroundu, formulář nebo overlay klávesnicí, dostupné
-skiny a mobilní navigaci. Zkontroluj shodu zobrazeného API a kódu s
-reálnými exporty; konzole nesmí skrývat chybějící importy či duplicitní React.
+katalog → detail → náhled/kód/použití/props, hledání, přímý odkaz a historii,
+deep link ze záznamu `className` nebo jiné sdílené prop na stránku společných
+props, změnu props v playgroundu, formulář nebo overlay klávesnicí, dostupné
+skiny a mobilní navigaci. Zkontroluj, že props tabulka existuje u všech
+komponent v katalogu, povinnost a číselníky odpovídají implementaci a zobrazené
+API i kód souhlasí s reálnými exporty; konzole nesmí skrývat chybějící importy
+či duplicitní React.
 
 Při aktualizaci ověř změněná dema a společnou navigaci. Nové nebo
 upravené generátory katalogu spusť a zkontroluj jejich výstup. Pokud

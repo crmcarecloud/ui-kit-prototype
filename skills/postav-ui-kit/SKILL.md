@@ -35,7 +35,7 @@ při blokující nejasnosti se zeptej. Odhady ze snímků označ.
 
 Bez vlastních podkladů použij CareCloud režim:
 
-- `../../guide/carecloud/design-zasady.md` — výchozí design manuál, také vzor struktury.
+- `../../guide/carecloud/06-design-zasady.md` — výchozí design manuál, také vzor struktury.
 - `../../guide/templates/skin-template.css` — tokenová struktura CareCloud.
 - `../../guide/templates/brandbook.md` — kostra brandbooku; značky `<<` vyplň ověřenými
   hodnotami, chybějící údaje přiznej, nevymýšlej logo nebo pravidla značky.
@@ -62,7 +62,7 @@ ui-kit/
   src/index.ts
   component-catalog.json  # exporty, props/API, varianty, stavy, příklady
   scripts/build-browser.mjs
-  browser/prototyp.html   # runtime + CSS vložené, aplikační JSX stále živé
+  browser/prototyp.html   # čitelný runtime + CSS vložené, aplikační JSX živé
   browser/exports.json
   browser/manifest.json  # verze, zdroje, příkazy pro regenerování
   package.json
@@ -164,7 +164,10 @@ Nezakládej druhý guide. Dokumentaci aplikace tato fáze nevytváří.
 Vytvoř opakovatelný `build:browser` pro skutečný stack kitu. Připrav
 browserový ESM, zkompilované CSS a téma včetně pohybových tokenů,
 vestavěných animací a `prefers-reduced-motion`; React/React DOM ponech
-externí na jedné kompatibilní verzi v import mapě. Vlož artefakty do HTML kostry,
+externí na jedné kompatibilní verzi v import mapě. Browserový JS ani CSS
+neminifikuj — jsou součástí čitelného prototypovacího výstupu. Bundler
+nakonfiguruj pro zachování názvů komponent (např. `keepNames`) a modulových
+komentářů, aby šlo implementaci v HTML dohledat. Vlož artefakty do HTML kostry,
 aby další lokální soubory nebyly potřeba. Veřejné browser API zaznamenej
 v `browser/exports.json` a mapuj je na komponentový katalog. Nemusí se
 jmenovat `CCUI`; rozhodující je doložené API a jediná instance Reactu.
@@ -203,5 +206,6 @@ skládá `../prototypuj/SKILL.md`.
 - [ ] Sekvenční dávky doběhly a prošly review a integrací.
 - [ ] Katalog má ověřené exporty, props, varianty, stavy a příklady.
 - [ ] Browser kostra používá skutečný kit, jednu instanci Reactu a živé JSX.
+- [ ] Browserový JS/CSS není minifikovaný a zachovává čitelné názvy komponent.
 - [ ] HTML se otevírá přes `file://` bez dalších lokálních souborů.
 - [ ] README rozlišuje provedené kontroly od omezení prostředí.

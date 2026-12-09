@@ -1,0 +1,33 @@
+/* SAMPLE THEME: replace with the real kit theme when integrating. */
+:root {
+  color-scheme: light;
+  --background: #f8f9fc;
+  --surface: #fff;
+  --foreground: #182235;
+  --muted: #667085;
+  --primary: #315fe9;
+  --primary-foreground: #fff;
+  --border: #e1e5ed;
+  --radius: 10px;
+  --space: 8px;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --shadow: 0 4px 20px #1623440a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #141821;
+  --surface: #1c2230;
+  --foreground: #edf1fa;
+  --muted: #a5afc2;
+  --border: #343d4f;
+  --shadow: 0 4px 20px #0002;
+}
+
+:root[data-accent="green"] {
+  --primary: #13785e;
+}
+
+:root[data-accent="purple"] {
+  --primary: #7244cb;
+}

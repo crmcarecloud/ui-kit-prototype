@@ -5,6 +5,9 @@ description: Vytvoř nebo uprav jeden proklikávací HTML prototyp s živým Rea
 
 # /prototypuj — funkční HTML prototyp
 
+Pokud má být HTML stránka součástí společného webu se sdíleným `ui/` a
+živými docs, pokračuj podle `../publikuj-web/SKILL.md`.
+
 Výstupem je **jeden pojmenovaný HTML soubor**, například
 `prototyp-prehledu-zakazniku.html`, pro klienta nebo jako zadání vývoje.
 React JSX se kompiluje a vykresluje až v prohlížeči přes Babel standalone.
@@ -33,6 +36,8 @@ existující umístění a názvy; nehledej jen jeden pevný název souboru.
    API ověř ze zdrojů nebo katalogu a živých ukázek.
 3. Bez vlastních podkladů použij přibalený CareCloud režim:
    `assets/prototyp.html`, `assets/exports.json` a `../../guide/carecloud/`.
+   Vždy přečti `../../guide/carecloud/html-prototyp.md`: guide popisuje
+   kit v aplikaci a tento soubor říká, co v HTML prototypu platí jinak.
    Zdrojové monorepo ani sync skript v tomto režimu nejsou potřeba.
 
 Při částečných vlastních podkladech doplň chybějící pravidla v duchu
@@ -54,7 +59,10 @@ stručně uveď zvolený guide a kit, aby bylo rozhodnutí dohledatelné.
    použij `postav-ui-kit` v rozsahu chybějící integrace. TSX ani zdrojový
    Tailwind CSS nelze jen připojit do browseru. Zkompiluj kit a jeho
    CSS, runtime vlož do HTML a zachovej jedinou instanci Reactu přes
-   import mapu. Aplikační JSX zůstává čitelný v `text/babel`; neřeš to
+   import mapu. Vložený kit JS ani CSS neminifikuj: výstup má zůstat
+   členěný do řádků, čitelný pro ruční ladění a má zachovat názvy
+   komponent (`keepNames` nebo odpovídající nastavení bundleru).
+   Aplikační JSX zůstává čitelný v `text/babel`; neřeš to
    exportem celé hotové aplikace bez JSX. Pokud prostředí build
    neumožňuje, uveď konkrétní blokaci a nevracej údajně funkční náhradu.
 3. **Komponenty podle účelu.** Ze screenshotů nejprve určuj sémantiku
@@ -132,6 +140,8 @@ komponenty; nepřegenerovávej sdílený runtime kvůli běžné úpravě obrazo
 
 - [ ] Jeden kompletní pojmenovaný HTML soubor bez vedlejších lokálních souborů.
 - [ ] Živé JSX a jediná instance Reactu; ověřené otevření přes `file://`.
+- [ ] Vložený kit runtime a CSS nejsou minifikované; řádky, modulové
+  komentáře a názvy komponent zůstávají čitelné.
 - [ ] Použitý guide, tokeny a kit patří ke stejnému projektu/brandu.
 - [ ] Existující komponenty a jejich varianty mají přednost před novými.
 - [ ] Delegace doběhla, její výsledek prošel kontrolou a renderem.

@@ -16,14 +16,13 @@ vůči pracovnímu adresáři zákaznického projektu.
 
 ## Obsah
 
-- `carecloud/design-zasady.md` — výchozí pravidla vzhledu a chování.
-- `carecloud/06-design-zasady.md` — adaptace design zásad pro přibalený
-  browserový runtime; při HTML prototypování čti tuto verzi. Při změně
-  společných design pravidel zkontroluj soulad s `design-zasady.md`.
-- `carecloud/00-system.md` až `05-pravidla.md` — použití browserového kitu,
-  layout, formuláře, data, překryvky a kontrola HTML prototypu. Browserové
-  příklady platí pro `window.CCUI`; docs aplikace importuje skutečný kit
-  podle jeho package exportů, nikoli tento globální objekt.
+- `carecloud/00-system.md` až `06-design-zasady.md` — CareCloud guide:
+  systém a tokeny, layout, formuláře, data, překryvky, pravidla
+  s checklistem a design zásady. Jde o doslovnou kopii guide UI kitu;
+  příklady popisují použití kitu v aplikaci.
+- `carecloud/html-prototyp.md` — čím se guide liší v samostatném HTML
+  prototypu nad `window.CCUI`. Při HTML prototypování ho čti vždy
+  a při rozporu mu dej přednost.
 - `templates/brandbook.md` — prázdná kostra k vyplnění, ne hotový brandbook.
 - `templates/skin-template.css` — CareCloud tokenová struktura včetně
   povinného bloku vestavěných animací; pro jiný brand respektuj jeho
@@ -32,8 +31,17 @@ vůči pracovnímu adresáři zákaznického projektu.
 Čti jen soubory relevantní pro konkrétní práci. Projektové guide vznikají
 v projektu; tato složka je výchozí součást pluginu a při zákaznickém zadání
 se nepřepisuje. Runtime a exporty CareCloud zůstávají v
-`../skills/prototypuj/assets/`. `sync-ui` guide negeneruje ani nepřepisuje.
+`../skills/prototypuj/assets/`.
 
 Při distribuci přibal celé `guide/` vedle `skills/`. Samotné zkopírování
 jednoho skillu bez společných podkladů a potřebných sesterských skillů
 není kompletní instalace tohoto pluginu.
+
+## Údržba (pro správce pluginu)
+
+Soubory `carecloud/0*.md` se v pluginu needitují. Zdrojem pravdy je guide
+UI kitu (`ui-kit-docs/guide/` v monorepu). Po jeho změně spusť v kořeni
+pluginu `npm run sync-guide` a výsledek commitni; `npm run validate-plugin`
+shodu hlídá, kdykoli je zdroj dostupný. Plugin tak nese vlastní kopii
+a funguje i samostatně. `carecloud/html-prototyp.md` a `templates/` patří
+pluginu a udržují se ručně.

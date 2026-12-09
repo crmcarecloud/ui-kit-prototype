@@ -9,7 +9,7 @@
       Jediný soubor prototypu. Edituj POUZE označené bloky:
         - NOVÉ STYLY PROTOTYPU (Tailwind, níže v head)
         - MOCK DATA, NOVÉ KOMPONENTY a JSX aplikace (script text/babel)
-      Ostatní obsah generuje ../scripts/sync-ui.mjs — neměň ho ručně.
+      Ostatní obsah je vygenerovaný runtime UI kitu — neměň ho ručně.
     -->
 
     <link
@@ -21,11 +21,13 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.1"></script>
 
     <!-- Předkompilované styly UI kitu (generuje sync-ui — NEEDITOVAT) -->
-    <style>/*SYNC:KIT_CSS*/</style>
+    <style>
+/*SYNC:KIT_CSS*/
+    </style>
 
     <style type="text/tailwindcss">
       /* Téma kitu pro runtime kompilátor (generuje sync-ui — NEEDITOVAT) */
-      /*SYNC:THEME*/
+/*SYNC:THEME*/
 
       :root {
         --font-geist-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
@@ -56,7 +58,9 @@
 
     <!-- Browserový build UI kitu (generuje sync-ui — NEEDITOVAT;
          vystavuje window.CCUI) -->
-    <script type="module">/*SYNC:UI_MODULE*/</script>
+    <script type="module">
+/*SYNC:UI_MODULE*/
+    </script>
   </head>
 
   <body>

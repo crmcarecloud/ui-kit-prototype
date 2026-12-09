@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI kit · __PROJECT_TITLE__</title>
+    <link rel="stylesheet" href="../ui/theme.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.2.6",
+          "react/jsx-runtime": "https://esm.sh/react@19.2.6/jsx-runtime",
+          "react-dom": "https://esm.sh/react-dom@19.2.6?external=react",
+          "react-dom/client": "https://esm.sh/react-dom@19.2.6/client?external=react"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root" data-project="__PROJECT_TITLE__"></div>
+    <script type="module">
+      import React, { createElement as h } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { Button, Card, ProjectNavigation, StatusLabel } from '../ui/index.mjs';
+
+      const container = document.getElementById('root');
+      const project = container.dataset.project;
+      const root = '../';
+
+      function App() {
+        const [ready, setReady] = React.useState(false);
+
+        return h(React.Fragment, null,
+          h(ProjectNavigation, { root, project, section: 'docs' }),
+          h('main', { className: 'project-main' },
+            h('h1', null, 'UI kit'),
+            h('p', { className: 'project-intro' }, 'Komponenty v ukázkách používají stejné soubory jako stránky projektu.'),
+            h('div', { className: 'project-grid' },
+              h(Card, { className: 'project-panel' },
+                h('h2', null, 'Button'),
+                h('p', null, 'Tlačítko z CareCloud UI pro akce na stránce.'),
+                h('code', { className: 'project-code' }, "import { Button } from '../ui/index.mjs'"),
+                h('div', { className: 'project-actions' },
+                  h(Button, { onClick: () => setReady(!ready) }, 'Přepnout stav'),
+                  h('div', { role: 'status' }, h(StatusLabel, { ready })),
+                ),
+              ),
+              h(Card, { className: 'project-panel' },
+                h('h2', null, 'StatusLabel'),
+                h('p', null, 'Projektový stavový štítek. Prop ready přepíná oba podporované stavy.'),
+                h('code', { className: 'project-code' }, "import { StatusLabel } from '../ui/index.mjs'"),
+                h('div', { className: 'project-actions' }, h(StatusLabel), h(StatusLabel, { ready: true })),
+              ),
+              h(Card, { className: 'project-panel' },
+                h('h2', null, 'Styly'),
+                h('p', null, 'Projektový theme.css načítá styly CareCloud a přidává pravidla sdílených komponent.'),
+                h('a', { href: '../ui/theme.css' }, 'Zobrazit theme.css'),
+              ),
+            ),
+          ),
+        );
+      }
+
+      createRoot(container).render(h(App));
+    </script>
+  </body>
+</html>

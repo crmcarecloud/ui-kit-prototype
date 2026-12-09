@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-09T11:19:30.281Z",
+  "sources": {
+    "ui": {
+      "path": "packages/ui",
+      "version": "0.1.0"
+    },
+    "theme": "packages/ui/theme.css",
+    "template": "scripts/templates/prototyp.html",
+    "guide": "guide/carecloud/"
+  },
+  "versions": {
+    "react": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "esbuild": "0.25.12"
+  },
+  "outputs": {
+    "ui.mjs": {
+      "bytes": 2072403,
+      "exposes": "globalThis.CCUI"
+    },
+    "kit.css": {
+      "bytes": 206466
+    },
+    "theme.runtime.css": {
+      "bytes": 6950
+    },
+    "exports.json": {
+      "count": 321,
+      "bytes": 6182
+    },
+    "prototyp.html": {
+      "bytes": 2295258
+    }
+  }
+}

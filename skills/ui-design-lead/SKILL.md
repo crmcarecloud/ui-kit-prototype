@@ -27,6 +27,11 @@ vybírat názvy skillů ani potvrzovat každý krok.
 
 ## Volba specialisty
 
+Pro nový nebo existující více-stránkový projekt na sdíleném hostingu použij
+`../publikuj-web/SKILL.md`. Při úpravě nejdřív načti existující projekt,
+potom postupuj podle jeho UI modulů, dokumentace a navigace. Tento režim má
+samostatná pravidla ověření, předání a nasazení.
+
 | Požadavek | Skill předaný subagentovi | Očekávaný výstup |
 | --- | --- | --- |
 | Nový nebo upravený prototyp | `../prototypuj/SKILL.md` | Pojmenované HTML s živým React JSX, mock daty a funkčními interakcemi |

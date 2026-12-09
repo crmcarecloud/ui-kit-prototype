@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ukázková stránka · __PROJECT_TITLE__</title>
+    <link rel="stylesheet" href="../ui/theme.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.2.6",
+          "react/jsx-runtime": "https://esm.sh/react@19.2.6/jsx-runtime",
+          "react-dom": "https://esm.sh/react-dom@19.2.6?external=react",
+          "react-dom/client": "https://esm.sh/react-dom@19.2.6/client?external=react"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root" data-project="__PROJECT_TITLE__"></div>
+    <script type="module">
+      import React, { createElement as h } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { Button, Card, ProjectNavigation, StatusLabel } from '../ui/index.mjs';
+
+      const container = document.getElementById('root');
+      const project = container.dataset.project;
+      const root = '../';
+
+      function App() {
+        const [ready, setReady] = React.useState(false);
+
+        return h(React.Fragment, null,
+          h(ProjectNavigation, { root, project, section: 'pages' }),
+          h('main', { className: 'project-main' },
+            h('h1', null, 'Ukázková stránka'),
+            h('p', { className: 'project-intro' }, 'Změňte stav požadavku pomocí sdílených komponent projektu.'),
+            h(Card, { className: 'project-panel' },
+              h('h2', null, 'Požadavek k revizi'),
+              h('p', null, 'Po dokončení označte požadavek jako připravený.'),
+              h('div', { className: 'project-actions' },
+                h(Button, { onClick: () => setReady(!ready) },
+                  ready ? 'Vrátit k úpravám' : 'Označit za připravené'),
+                h('div', { role: 'status' }, h(StatusLabel, { ready })),
+              ),
+            ),
+          ),
+        );
+      }
+
+      createRoot(container).render(h(App));
+    </script>
+  </body>
+</html>

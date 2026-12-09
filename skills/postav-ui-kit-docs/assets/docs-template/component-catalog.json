@@ -59,7 +59,11 @@
         "focus-visible",
         "disabled"
       ],
-      "events": "onClick: standardní React MouseEventHandler<HTMLButtonElement>. Podporuje standardní HTML button props."
+      "events": "onClick: standardní React MouseEventHandler<HTMLButtonElement>. Podporuje standardní HTML button props.",
+      "sharedProps": [
+        "className",
+        "html-props"
+      ]
     },
     {
       "name": "Input",
@@ -99,7 +103,12 @@
         "invalid",
         "disabled"
       ],
-      "events": "onChange: React ChangeEventHandler<HTMLInputElement>. Podporuje standardní HTML input props, včetně value a defaultValue."
+      "events": "onChange: React ChangeEventHandler<HTMLInputElement>. Podporuje standardní HTML input props, včetně value a defaultValue.",
+      "sharedProps": [
+        "value",
+        "className",
+        "html-props"
+      ]
     }
   ],
   "tokens": [
