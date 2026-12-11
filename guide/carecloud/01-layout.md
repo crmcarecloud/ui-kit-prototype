@@ -37,7 +37,7 @@ Jak je poskládaná obrazovka aplikace — od shellu po obsah stránky a její s
 | Hlavní navigace aplikace | `Sidebar` (nebo `AppShell`) |
 | Přepínání sekcí v rámci jedné stránky | `Tabs` |
 | Orientace v hierarchii (seznam → detail) | `Breadcrumb` |
-| Stránkování dlouhého seznamu/tabulky | `Pagination` |
+| Stránkování dlouhého seznamu/tabulky | `PagePagination` |
 | Top navigace s rozbalovacími panely | `NavigationMenu` |
 | Aplikační lišta menu (desktop) | `Menubar` |
 

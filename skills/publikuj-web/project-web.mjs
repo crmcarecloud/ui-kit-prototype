@@ -1,43 +1,26 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { hosting } from './ftps.mjs';
-import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { versionProjectAssets } from './asset-version.mjs';
+import { createInterface } from 'node:readline/promises';
+import { discoverProjects, slugPattern, validateProject } from './discovery.mjs';
+import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
-import { keychainService, verifyHostingRoot, publishCatalog, publishProject, pullProject, readCatalog, validateSftpConfig, withPublishLock } from './transport.mjs';
+import { compareProjectFiles, keychainService, verifyHostingRoot, publishCatalog, publishProject, pullProject, readCatalog, recoverProject, validateSftpConfig, withPublishLock } from './transport.mjs';
 
+const publicUrl = 'https://ui-kits.jakubpexa.cz/';
 const site = new URL('./assets/site/', import.meta.url);
-const kit = new URL('../prototypuj/assets/', import.meta.url);
+const kit = new URL('./assets/carecloud-ui/', import.meta.url);
 const readText = file => readFile(file, 'utf8');
 const readJson = async file => JSON.parse(await readText(file));
 const projectFile = dir => path.join(dir, 'project.json');
 const revisionFile = dir => path.join(dir, '.carecloud-revision');
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const generated = '<!-- Generuje project-web.mjs -->';
 const escape = text => text.replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
-function validateProject({ slug, title }) {
-  if (typeof slug !== 'string' || !slugPattern.test(slug) || slug.length > 64 || slug === 'index') {
-    throw new Error('Slug projektu musí mít nejvýše 64 znaků a obsahovat pouze malá písmena, číslice a oddělovací pomlčky. Slug index je vyhrazený.');
-  }
-  if (typeof title !== 'string' || !title.trim() || title.length > 120 || /[\x00-\x1f]/.test(title)) {
-    throw new Error('Zadej název projektu o délce 1 až 120 znaků bez řídicích znaků.');
-  }
-  return { slug, title };
-}
-
-function extract(html, pattern, label) {
-  const match = html.match(pattern);
-  if (!match?.[1]?.trim()) throw new Error(`Distribuovaný kit postrádá ${label}.`);
-  return match[1].trim() + '\n';
-}
-
 async function init(dir, project) {
-  const source = await readText(new URL('prototyp.html', kit));
-  const module = extract(source, /<script type="module">([\s\S]*?)<\/script>/, 'modul');
-  const css = extract(source, /<style>([\s\S]*?)<\/style>/, 'CSS');
   await mkdir(dir);
   try {
     await cp(site, dir, { recursive: true });
@@ -47,9 +30,7 @@ async function init(dir, project) {
       const html = await readText(file);
       await writeFile(file, html.replaceAll('__PROJECT_TITLE__', () => escape(project.title)));
     }
-    await writeFile(path.join(dir, 'ui/carecloud.mjs'), module.replace(/^globalThis\.CCUI = src_exports;\r?\n/m, ''));
-    await writeFile(path.join(dir, 'ui/carecloud.css'), css);
-    await cp(new URL('exports.json', kit), path.join(dir, 'ui/exports.json'));
+    await cp(kit, path.join(dir, 'ui'), { recursive: true });
     await writeFile(projectFile(dir), JSON.stringify(project, null, 2) + '\n');
     await prepare(dir);
   } catch (error) {
@@ -111,6 +92,7 @@ async function prepare(dir) {
     '<a href="../ui-kit-docs/index.html">UI kit</a>',
     '</nav>',
   ].join(' ');
+  await versionProjectAssets(dir, project.slug);
   await writeFile(index, listing(`Stránky projektu ${project.title}`, links, navigation));
   return project;
 }
@@ -121,51 +103,68 @@ function configPath() {
 
 async function requireConfig() {
   try {
-    return await readJson(configPath());
+    const config = await readJson(configPath());
+    // The local OpenSSH integration fixture is the only non-FTPS CLI profile.
+    if (process.env.NODE_TEST_CONTEXT && process.env.CARECLOUD_WEB_CONFIG && config.protocol !== 'ftps') return config;
+    if (config.protocol !== 'ftps') throw new Error('Pro veřejný web nastav FTPS příkazem setup.');
+    return { ...config, publicUrl };
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    if (!process.env.CARECLOUD_WEB_CONFIG) return hosting;
-    throw new Error('Pro stažení pracovní kopie nebo publikování nastav SFTP příkazem configure. Publikované stránky jsou dostupné přes HTTPS.');
+    throw new Error('Pro stažení nebo publikování nejdřív spusť setup v terminálu. Veřejný katalog je dostupný přes HTTPS.');
   }
 }
 
-async function configure(host, user, remoteRoot, port, protocol = 'sftp') {
-  port ??= protocol === 'ftps' ? '21' : '22';
-  const settings = { host, user, remoteRoot, port: /^\d+$/.test(port) ? Number(port) : NaN };
-  if (protocol !== 'sftp') Object.assign(settings, { protocol, auth: 'password' });
+async function saveProfile(settings) {
   validateSftpConfig(settings);
-  const config = configPath();
-  await mkdir(path.dirname(config), { recursive: true, mode: 0o700 });
-  await writeFile(config, JSON.stringify(settings, null, 2) + '\n', {
-    flag: 'wx', mode: 0o600,
-  });
-  return config;
+  const target = configPath();
+  await mkdir(path.dirname(target), { recursive: true, mode: 0o700 });
+  const staging = await mkdtemp(path.join(path.dirname(target), '.carecloud-config-'));
+  try {
+    const file = path.join(staging, 'config.json');
+    await writeFile(file, JSON.stringify(settings, null, 2) + '\n', { mode: 0o600 });
+    await rename(file, target);
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
 }
 
-async function savePassword() {
-  const config = await requireConfig();
-  validateSftpConfig(config);
+function storePassword(config) {
   if (process.platform !== 'darwin' || !process.stdin.isTTY) {
-    throw new Error('Příkaz password spusť v terminálu na macOS. Klíčenka se zeptá na heslo bez zobrazení znaků.');
+    throw new Error('Pro uložení hesla spusť příkaz v terminálu na macOS.');
   }
   const result = spawnSync('/usr/bin/security', [
     'add-generic-password', '-U', '-a', config.user, '-s', keychainService(config), '-w',
   ], { stdio: 'inherit' });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error('Uložení hesla do klíčenky se nepodařilo.');
+}
 
-  if (config === hosting) return 'Heslo FTPS je uložené v klíčence macOS.';
-
-  const target = configPath();
-  const staging = await mkdtemp(path.join(path.dirname(target), '.carecloud-config-'));
-  try {
-    const file = path.join(staging, 'config.json');
-    await writeFile(file, JSON.stringify({ ...config, auth: 'password' }, null, 2) + '\n', { mode: 0o600 });
-    await rename(file, target);
-  } finally {
-    await rm(staging, { recursive: true, force: true });
+async function setup() {
+  if (process.platform !== 'darwin' || !process.stdin.isTTY) {
+    throw new Error('Příkaz setup spusť v terminálu na macOS.');
   }
-  return 'Heslo je uložené v klíčence macOS.';
+  const terminal = createInterface({ input: process.stdin, output: process.stdout });
+  let config;
+  try {
+    config = {
+      protocol: 'ftps', auth: 'password',
+      host: (await terminal.question('FTPS host: ')).trim(),
+      user: (await terminal.question('FTPS uživatel: ')).trim(),
+      port: Number((await terminal.question('FTPS port [21]: ')).trim() || '21'),
+      remoteRoot: (await terminal.question('Vzdálený webový kořen [/]: ')).trim() || '/',
+    };
+  } finally {
+    terminal.close();
+  }
+  validateSftpConfig(config);
+  storePassword(config);
+  await saveProfile(config);
+  return 'FTPS profil je uložený a heslo je v klíčence macOS.';
+}
+
+async function savePassword() {
+  storePassword(await requireConfig());
+  return 'Heslo FTPS je uložené v klíčence macOS.';
 }
 
 async function expectedRevision(dir) {
@@ -177,28 +176,91 @@ async function expectedRevision(dir) {
   }
 }
 
+async function sync(dir) {
+  const project = validateProject(await readJson(projectFile(dir)));
+  const config = await requireConfig();
+  const baseRevision = await expectedRevision(dir);
+  const parent = path.dirname(dir);
+  const staging = await mkdtemp(path.join(parent, '.carecloud-sync-'));
+  const remoteCopy = path.join(staging, project.slug);
+  try {
+    const remoteRevision = await pullProject(config, remoteCopy, project.slug, { keepManifest: true });
+    const downloaded = validateProject(await readJson(projectFile(remoteCopy)));
+    if (downloaded.slug !== project.slug) throw new Error('Stažený manifest patří jinému projektu.');
+
+    const { revision, differences } = await compareProjectFiles(dir, remoteCopy);
+    const localChanges = revision !== (baseRevision ?? remoteRevision);
+    const currentBase = baseRevision === remoteRevision;
+    let directory = dir;
+    if (!currentBase) {
+      await writeFile(revisionFile(remoteCopy), remoteRevision + '\n', { mode: 0o600 });
+      await rm(path.join(remoteCopy, '.carecloud-files.json'));
+      directory = await mkdtemp(path.join(parent, `${path.basename(dir)}-ftps-`));
+      try {
+        await rename(remoteCopy, directory);
+      } catch (error) {
+        await rmdir(directory).catch(() => {});
+        throw error;
+      }
+    }
+    return JSON.stringify({
+      slug: project.slug,
+      remoteRevision,
+      status: currentBase ? 'current' : localChanges && differences.length ? 'merge-required' : 'use-remote-copy',
+      directory,
+      localDirectory: dir,
+      localChanges,
+      differences,
+      kitDifferences: differences.filter(file => file.startsWith('ui/')),
+    }, null, 2);
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+}
+
+async function updateCatalog(config, staging, project) {
+  const rawCatalog = await readCatalog(config);
+  const entries = rawCatalog === null ? [] : JSON.parse(rawCatalog).map(validateProject);
+  const projects = entries.filter(entry => entry.slug !== project.slug);
+  projects.push(project);
+  projects.sort((a, b) => a.title.localeCompare(b.title, 'cs') || a.slug.localeCompare(b.slug));
+
+  const json = path.join(staging, 'projects.json');
+  const index = path.join(staging, 'index.html');
+  await writeFile(json, JSON.stringify(projects, null, 2) + '\n');
+  await writeFile(index, listing('UI projekty', projects.map(({ slug, title }) => [`./${slug}/index.html`, title])));
+  await publishCatalog(config, json, 'projects.json');
+  await publishCatalog(config, index);
+}
+
+async function recover(slug) {
+  validateProject({ slug, title: slug });
+  const config = await requireConfig();
+  const staging = await mkdtemp(path.join(tmpdir(), 'carecloud-catalog-'));
+  try {
+    if (config.publicUrl) await verifyHostingRoot(config);
+    await withPublishLock(config, async () => {
+      await recoverProject(config, slug, async project => {
+        await updateCatalog(config, staging, validateProject(project));
+      });
+    });
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+  return `Obnoveno: ${slug}. Před další úpravou spusť sync.`;
+}
+
 async function publish(dir) {
   const config = await requireConfig();
-  const project = await prepare(dir);
+  const project = validateProject(await readJson(projectFile(dir)));
   const revision = await expectedRevision(dir);
   const staging = await mkdtemp(path.join(tmpdir(), 'carecloud-catalog-'));
   try {
     if (config.publicUrl) await verifyHostingRoot(config);
     await withPublishLock(config, async () => {
-      const rawCatalog = await readCatalog(config);
-      const entries = rawCatalog === null ? [] : JSON.parse(rawCatalog).map(validateProject);
-      const projects = entries.filter(entry => entry.slug !== project.slug);
-      projects.push(project);
-      projects.sort((a, b) => a.title.localeCompare(b.title, 'cs') || a.slug.localeCompare(b.slug));
-
-      const json = path.join(staging, 'projects.json');
-      const index = path.join(staging, 'index.html');
-      await writeFile(json, JSON.stringify(projects, null, 2) + '\n');
-      await writeFile(index, listing('UI projekty', projects.map(({ slug, title }) => [`./${slug}/index.html`, title])));
-      const next = await publishProject(config, dir, project.slug, revision);
+      const next = await publishProject(config, dir, project.slug, revision,
+        () => prepare(dir), () => updateCatalog(config, staging, project));
       await writeFile(revisionFile(dir), next + '\n', { mode: 0o600 });
-      await publishCatalog(config, json, 'projects.json');
-      await publishCatalog(config, index);
     });
   } finally {
     await rm(staging, { recursive: true, force: true });
@@ -208,13 +270,16 @@ async function publish(dir) {
 }
 
 const commands = {
-  configure: { args: 'HOST USER /REMOTE/ROOT [PORT] [sftp|ftps]', min: 3, max: 5, run: configure },
+  list: { args: '[SLOŽKA]', min: 0, max: 1, run: async (folder = process.cwd()) =>
+    JSON.stringify(await discoverProjects(folder, publicUrl), null, 2) },
+  setup: { args: '', min: 0, max: 0, run: setup },
   password: { args: '', min: 0, max: 0, run: savePassword },
   init: { args: 'SLOŽKA SLUG "NÁZEV"', min: 3, max: 3, run: async (folder, slug, title) => {
     const dir = path.resolve(folder);
     await init(dir, validateProject({ slug, title }));
     return dir;
   } },
+  sync: { args: 'SLOŽKA', min: 1, max: 1, run: folder => sync(path.resolve(folder)) },
   prepare: { args: 'SLOŽKA', min: 1, max: 1, run: async folder => (await prepare(path.resolve(folder))).slug },
   pull: { args: 'SLUG NOVÁ-SLOŽKA', min: 2, max: 2, run: async (slug, folder) => {
     validateProject({ slug, title: slug });
@@ -225,6 +290,7 @@ const commands = {
     await writeFile(revisionFile(dir), revision + '\n', { mode: 0o600 });
     return dir;
   } },
+  recover: { args: 'SLUG', min: 1, max: 1, run: recover },
   publish: { args: 'SLOŽKA', min: 1, max: 1, run: folder => publish(path.resolve(folder)) },
 };
 

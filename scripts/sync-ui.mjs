@@ -1,20 +1,5 @@
 #!/usr/bin/env node
-/**
- * sync-ui — připraví browserové artefakty prototypovacího kitu z packages/ui.
- *
- * Výstupy do runtime/ (gitignorované):
- *   ui.mjs        — čitelný (neminifikovaný) ESM bundle celého `ui` exportu;
- *                   react* zůstává externí a řeší se import mapou prototypu
- *                   (jedna instance Reactu). Modul navíc vystavuje
- *                   `globalThis.CCUI` pro použití v Babel JSX bloku prototypu.
- *   kit.css       — čitelné zkompilované Tailwind CSS pro třídy uvnitř
- *                   packages/ui a šablony.
- *   theme.runtime.css — packages/ui/theme.css bez @import řádků; vkládá se do
- *                   <style type="text/tailwindcss">, aby Tailwind Play CDN
- *                   znal tokeny i pro nové utility v prototypu.
- *   prototyp.html — scripts/templates/prototyp.html s vloženými artefakty.
- *   manifest.json — verze zdrojů a vygenerovaných souborů.
- */
+// Build the shared browser ESM and CSS for online project pages.
 
 import { execFileSync } from 'node:child_process';
 import {
@@ -48,7 +33,7 @@ const tailwindPkg = readJson(
   path.join(pkgDir, 'node_modules/tailwindcss/package.json'),
 );
 
-const templatePath = path.join(pkgDir, 'scripts/templates/prototyp.html');
+const templatePath = path.join(pkgDir, 'skills/publikuj-web/assets/site/index.html');
 const template = readFileSync(templatePath, 'utf8');
 // Verze Reactu se řídí import mapou v šabloně — tam je připnutá.
 const reactVersion = template.match(/react@(\d+\.\d+\.\d+)/)?.[1] ?? '?';
@@ -58,7 +43,6 @@ const reactVersion = template.match(/react@(\d+\.\d+\.\d+)/)?.[1] ?? '?';
 const uiIndex = path.join(uiDir, 'src/index.ts');
 const entry = [
   `import * as kit from ${JSON.stringify(uiIndex)};`,
-  'globalThis.CCUI = kit;',
   `export * from ${JSON.stringify(uiIndex)};`,
   'export default kit;',
 ].join('\n');
@@ -104,11 +88,7 @@ const bundle = await build({
   logLevel: 'warning',
 });
 
-let uiModule = bundle.outputFiles[0].text;
-// Ochrana před předčasným ukončením <script> / komentářů v inline HTML.
-uiModule = uiModule
-  .replace(/<\/script/gi, '<\\/script')
-  .replace(/<!--/g, '<\\!--');
+const uiModule = bundle.outputFiles[0].text;
 writeFileSync(path.join(runtimeDir, 'ui.mjs'), uiModule);
 
 // --- 2. Zkompilované CSS kitu ----------------------------------------------
@@ -118,7 +98,7 @@ const kitEntryCss = [
   "@import 'tailwindcss' source(none);",
   `@import ${JSON.stringify(path.join(uiDir, 'theme.css'))};`,
   `@source ${JSON.stringify(path.join(uiDir, 'src'))};`,
-  `@source ${JSON.stringify(path.join(pkgDir, 'scripts/templates'))};`,
+  `@source ${JSON.stringify(path.join(pkgDir, 'skills/publikuj-web/assets/site'))};`,
   '',
 ].join('\n');
 const kitEntryPath = path.join(runtimeDir, 'kit-entry.css');
@@ -129,44 +109,9 @@ execFileSync(
   ['-i', kitEntryPath, '-o', path.join(runtimeDir, 'kit.css')],
   { cwd: pkgDir, stdio: 'inherit' },
 );
-let kitCss = readFileSync(path.join(runtimeDir, 'kit.css'), 'utf8');
-if (/<\/style/i.test(kitCss)) {
-  throw new Error('kit.css obsahuje </style> — nelze bezpečně vložit do HTML.');
-}
+const kitCss = readFileSync(path.join(runtimeDir, 'kit.css'), 'utf8');
 
-// --- 3. Runtime blok tématu pro Tailwind Play CDN ---------------------------
-// theme.css bez @import řádků a bez komentářů. @import řádky nelze řešit
-// v text/tailwindcss bloku (obsah je již zkompilovaný v kit.css) a komentáře
-// musí pryč, protože browser build skenuje '@import' textově — i uvnitř
-// komentářů — a jinak si rozbije registraci utility (ověřeno: 'p-4' apod.
-// potom hlásí "unknown utility class").
-const themeCss = readFileSync(path.join(uiDir, 'theme.css'), 'utf8')
-  .replace(/\/\*[\s\S]*?\*\//g, '')
-  .split('\n')
-  .filter((line) => !line.trimStart().startsWith('@import'))
-  // Po odstranění komentářů zůstávají jinak whitespace-only řádky
-  // s koncovými mezerami.
-  .map((line) => line.trimEnd())
-  .join('\n')
-  .replace(/^(?:\n)+/, '');
-writeFileSync(path.join(runtimeDir, 'theme.runtime.css'), themeCss);
-
-// --- 4. Vygenerovat prototyp.html ze šablony --------------------------------
-
-const inject = (html, marker, value) => {
-  if (!html.includes(marker)) {
-    throw new Error(`Šablona neobsahuje marker ${marker}`);
-  }
-  return html.replace(marker, () => value);
-};
-
-let html = template;
-html = inject(html, '/*SYNC:KIT_CSS*/', kitCss);
-html = inject(html, '/*SYNC:THEME*/', themeCss);
-html = inject(html, '/*SYNC:UI_MODULE*/', uiModule);
-writeFileSync(path.join(runtimeDir, 'prototyp.html'), html);
-
-// --- 5. Katalog exportů pro agenta -------------------------------------------
+// --- 3. Katalog exportů -----------------------------------------------------
 
 const exportNames = [];
 const exportBlock = [...uiModule.matchAll(/export\s*\{([\s\S]*?)\}/g)]
@@ -187,7 +132,7 @@ const manifest = {
   sources: {
     ui: { path: 'packages/ui', version: uiPkg.version },
     theme: 'packages/ui/theme.css',
-    template: 'scripts/templates/prototyp.html',
+    template: 'skills/publikuj-web/assets/site/index.html',
     guide: 'guide/carecloud/',
   },
   versions: {
@@ -196,11 +141,9 @@ const manifest = {
     esbuild: (await import('esbuild')).version,
   },
   outputs: {
-    'ui.mjs': { bytes: uiModule.length, exposes: 'globalThis.CCUI' },
+    'ui.mjs': { bytes: uiModule.length },
     'kit.css': { bytes: kitCss.length },
-    'theme.runtime.css': { bytes: themeCss.length },
     'exports.json': { count: exportNames.length, bytes: exportsJson.length },
-    'prototyp.html': { bytes: html.length },
   },
 };
 writeFileSync(
@@ -208,18 +151,11 @@ writeFileSync(
   JSON.stringify(manifest, null, 2) + '\n',
 );
 
-// --- 7. Podklady pro skill /prototypuj (balení pluginu) --------------------
-
-const assetsDir = path.join(pkgDir, 'skills/prototypuj/assets');
+const assetsDir = path.join(pkgDir, 'skills/publikuj-web/assets/carecloud-ui');
 mkdirSync(assetsDir, { recursive: true });
-copyFileSync(
-  path.join(runtimeDir, 'prototyp.html'),
-  path.join(assetsDir, 'prototyp.html'),
-);
-copyFileSync(
-  path.join(runtimeDir, 'exports.json'),
-  path.join(assetsDir, 'exports.json'),
-);
+copyFileSync(path.join(runtimeDir, 'ui.mjs'), path.join(assetsDir, 'carecloud.mjs'));
+copyFileSync(path.join(runtimeDir, 'kit.css'), path.join(assetsDir, 'carecloud.css'));
+copyFileSync(path.join(runtimeDir, 'exports.json'), path.join(assetsDir, 'exports.json'));
 // Guide do pluginu přenáší samostatný scripts/sync-guide.mjs.
 
 console.log('sync-ui: vygenerováno do runtime/');

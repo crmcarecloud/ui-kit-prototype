@@ -32,7 +32,7 @@ Každý formulářový prvek skládej přes `Field`:
 | Souhlas / výběr voleb (odesílat formulářem) | `Checkbox` |
 | Jedna volba z 2–5 viditelných možností | `RadioGroup` |
 | Hodnota z rozsahu | `Slider` |
-| Formátovací volby (tučné/kurzíva) | `Toggle` / `ToggleGroup` |
+| Formátovací volby (tučné/kurzíva) | `Toggle` / `ButtonGroup` |
 
 ## Výběr z možností
 
@@ -56,7 +56,7 @@ Každý formulářový prvek skládej přes `Field`:
 
 - Hledání/filtr nad seznamem: `InputGroup` s `SearchIcon` v `InputGroupAddon`.
 - Tlačítko přilepené na vstup (kopírovat, vygenerovat): `InputGroupButton`.
-- Skupina souvisejících tlačítek (např. zarovnání): `ButtonGroup`.
+- Výběr jedné z několika voleb (období, režim, jednotka): `ButtonGroup variant="segmented"` s `ButtonGroupItem`.
 
 ## Validace a odeslání
 

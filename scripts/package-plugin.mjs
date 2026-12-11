@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { cp, mkdir, mkdtemp, readdir, rename, rm, lstat } from 'node:fs/promises';
+import { realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { packageRoot, validatePlugin } from './validate-plugin.mjs';
@@ -38,7 +39,7 @@ export async function packagePlugin(output, root = packageRoot) {
     return { output, version: checkedOutput.version, skillCount: checkedOutput.skillCount };
   } finally { await rm(staging, { recursive: true, force: true }); }
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const args = process.argv.slice(2);
     if (args.length !== 2 || args[0] !== '--output') throw new Error('Usage: node scripts/package-plugin.mjs --output <directory>');

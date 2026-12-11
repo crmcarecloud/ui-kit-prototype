@@ -22,8 +22,17 @@ try {
   await write('skills/postav-ui-kit-docs/SKILL.md', '---\nname: postav-ui-kit-docs\ndescription: Docs fixture\n---\nUse `../prototypuj/SKILL.md`.\n');
   const readableCss = '.fixture {\n  color: red;\n}\n'.repeat(200);
   const readableJs = 'function Button() {}\n'.repeat(1000);
-  await write('skills/prototypuj/assets/prototyp.html', `<style>${readableCss}</style><script type="module">${readableJs}</script><script type="importmap">{"imports":{"react":"https://example.test/react","react-dom/client":"https://example.test/react-dom"}}</script><script type="text/babel">const x = <div />;</script>`);
-  await json('skills/prototypuj/assets/exports.json', ['Button']);
+  await write('skills/publikuj-web/SKILL.md', '---\nname: publikuj-web\ndescription: Web fixture\n---\n');
+  for (const name of ['project-web.mjs', 'transport.mjs', 'ftps.mjs', 'asset-version.mjs', 'discovery.mjs']) {
+    await write(`skills/publikuj-web/${name}`, '// fixture');
+  }
+  const webAssets = 'skills/publikuj-web/assets/';
+  for (const name of ['index.html', 'pages/ukazka.html', 'ui-kit-docs/index.html']) {
+    await write(webAssets + 'site/' + name, '<script type="importmap">{"imports":{"react":"https://example.test/react","react-dom/client":"https://example.test/react-dom"}}</script><script type="text/babel">const x = <div />;</script>');
+  }
+  await write(webAssets + 'carecloud-ui/carecloud.css', readableCss);
+  await write(webAssets + 'carecloud-ui/carecloud.mjs', readableJs);
+  await json(webAssets + 'carecloud-ui/exports.json', ['Button']);
   const docs = 'skills/postav-ui-kit-docs/assets/docs-template/';
   await json(docs + 'package.json', { scripts: { dev: 'vite', build: 'vite build' } });
   for (const name of ['index.html', 'vite.config.ts', 'src/main.tsx']) await write(docs + name, '// fixture');

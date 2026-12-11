@@ -1,12 +1,9 @@
 # ui-kit-prototype
 
-Plugin pro ChatGPT/Codex, Claude a Devin a nástroje pro generování
-**jediného HTML souboru** – proklikávacího prototypu nad CareCloud nebo
-vlastním projektovým UI kitem. Vedle prototypů umí postavit UI kit, design
-guide a jeho dokumentaci. Prototyp se otevře dvojklikem
-(`file://`), uvnitř běží React přes Babel standalone, skutečné komponenty
-UI kitu a Tailwind Play CDN pro styly. Vyžaduje internet (CDN: esm.sh,
-jsdelivr, unpkg); offline není cílem.
+Plugin pro ChatGPT/Codex, Claude a Devin tvoří proklikávací prototypy jako
+HTML podstránky online projektů. Stránky používají React JSX přes Babel
+Standalone, sdílený ESM kit a CSS z projektového `ui/`. Plugin také umí
+vytvořit UI kit, design guide a jeho dokumentaci.
 
 ## Hlavní průvodce: UI Design Lead
 
@@ -22,22 +19,12 @@ v projektu.“ Specializované skilly lze dál spouštět přímo. Orchestrátor
 vyžaduje nástroje subagentů; jejich nedostupnost oznámí, nesimuluje je.
 Vnitřní fáze řídí příslušný specialista, takže se práce nezadává dvakrát.
 
-## Dva způsoby použití
+## Prototypování v projektu
 
-- **CareCloud bez přípravy:** `/prototypuj` použije přibalenou HTML kostru,
-  exporty a `guide/carecloud/`. Není potřeba zdrojové monorepo
-  ani npm; příjemci stačí prohlížeč s internetem.
-- **Vlastní projekt:** nejprve načte nalezený brandbook, design guidelines,
-  tokeny a katalog skutečného UI kitu. Projektové guide mají přednost před
-  výchozími CareCloud pravidly. `/postav-ui-kit` může chybějící podklady,
-  komponenty a browserové artefakty vytvořit z materiálů. Docs se vytvářejí
-  samostatně na vyžádání, případně kdykoli později.
-  Příprava vlastního kitu vyžaduje jeho build nástroje; hotové HTML již ne.
-
-Výstup `/prototypuj` je například `prototyp-uvodni-stranky.html`; jméno se
-odvozuje od zadání, při úpravě se zachová jméno dodaného souboru. React JSX
-zůstává čitelné přímo v HTML a Babel ho kompiluje až v prohlížeči.
-`prototyp.html` je název distribuované kostry, nikoli povinný název výstupu.
+`/prototypuj` nejdřív najde cílový projekt a jeho pracovní kopii. Výstup
+přidá nebo upraví v projektovém `pages/` a po publikaci předá HTTPS adresu.
+Projektové guide a skutečné komponenty mají přednost. Nový CareCloud
+projekt může použít přibalený kit, jehož moduly a CSS přenese `init` do `ui/`.
 
 ## Komponenty a předání
 
@@ -97,7 +84,7 @@ nové skiny nevynucují vstupní animaci každého prvku stránky.
 
 Výchozí podklady patří do kořenového `guide/`, vedle `skills/`:
 `guide/carecloud/` obsahuje pravidla a `guide/templates/` kostru brandbooku
-s tokenovou šablonou. Všech šest skillů používá `guide/README.md`.
+s tokenovou šablonou. Všech sedm skillů používá `guide/README.md`.
 CareCloud guide je doslovná kopie guide UI kitu (zdroj pravdy je
 `ui-kit-docs/guide/` v monorepu) a commituje se, takže plugin funguje
 i samostatně. Odlišnosti pro HTML prototyp drží jediný soubor pluginu,
@@ -131,7 +118,6 @@ npm install        # jednorázově
 npm run sync-ui    # přegeneruje browserový kit po změnách packages/ui
 npm run sync-guide # převezme CareCloud guide ze zdroje pravdy
 npm run check-guide      # jen porovná guide se zdrojem, nic nemění
-npm run verify     # distribuovaná HTML kostra + runtime kopie, pokud existuje
 npm run validate-plugin  # manifesty, ikony, odkazy, runtime a docs kostra
 npm run test:package     # testy vadného balíčku a bezpečného balení
 npm run test:project-web # distribuovaný projektový web, bez prohlížeče
@@ -141,7 +127,7 @@ npm run verify:docs -- http://localhost:5173  # test spuštěné docs kostry
 Příkazy výše jsou pro zdrojový repozitář správce, ne pro čistou
 distribuci pluginu. Docs kostra má vlastní package.json a README.
 
-`verify` používá puppeteer-core + lokální Google Chrome
+`verify:docs` používá puppeteer-core + lokální Google Chrome
 (přepis přes `CHROME_PATH`).
 
 `sync-ui` čte zdrojový kit z `../packages/ui` (layout monorepa) nebo
@@ -161,8 +147,9 @@ plugin.json                  – kořenový manifest (Agent Plugins schema, Chat
 .devin-plugin/plugin.json    – manifest pro Devin
 assets/icon.png              – ikona pluginu
 skills/ui-design-lead/SKILL.md  – stručný průvodce a hlavní orchestrátor
-skills/prototypuj/SKILL.md   – tvorba HTML prototypu
-skills/prototypuj/assets/    – generovaná HTML kostra a exporty
+skills/prototypuj/SKILL.md   – tvorba HTML podstránek projektu
+skills/publikuj-web/assets/site/ – šablony online projektu
+skills/publikuj-web/assets/carecloud-ui/ – přibalený ESM kit, CSS a exporty
 skills/postav-ui-kit/SKILL.md – orchestrátor: guide + tokeny + komponenty
                                 + browserové podklady
 skills/priprav-guidelines-styly/SKILL.md – tvorba detailního guide (brandbook, design
@@ -176,10 +163,8 @@ skills/postav-komponentu/SKILL.md – jedna doména React komponent pro kit
 skills/postav-ui-kit-docs/assets/docs-template/ – spustitelná kostra docs
 
 Jen ve zdrojovém repozitáři (nedistribuuje se):
-scripts/templates/prototyp.html – šablona výstupního HTML
 scripts/sync-ui.mjs          – generátor browserových artefaktů
 scripts/sync-guide.mjs       – přenos guide ze zdroje pravdy
-scripts/verify.mjs           – ověření HTML kostry (file:// + interakce)
 scripts/verify-docs.mjs      – ověření spuštěné docs kostry
 scripts/validate-plugin.mjs  – kontrola manifestů, odkazů a podkladů
 scripts/package-plugin.mjs   – sestavení distribuční složky
@@ -190,53 +175,25 @@ runtime/                     – vygenerované artefakty (gitignorované)
 
 ## Jak to funguje
 
-`sync-ui` z `packages/ui` vyrobí:
-
-- `runtime/ui.mjs` — čitelný, neminifikovaný ESM bundle všech exportů kitu.
-  `react`, `react-dom` a `react/jsx-runtime` zůstávají externí a řeší je
-  import mapa prototypu → jediná instance Reactu. Modul vystavuje
-  `globalThis.CCUI`; esbuild běží s `keepNames`, takže runtime názvy
-  komponent (`Button`, `Card`, …) zůstávají čitelné i po bundlování.
-- `runtime/kit.css` — čitelné, neminifikované zkompilované Tailwind CSS tříd
-  uvnitř kitu a šablony.
-- `runtime/theme.runtime.css` — téma bez `@import` řádků **a bez
-  komentářů**. Komentáře musí pryč: browser build Play CDN skenuje
-  `@import` i uvnitř `/* */` a jinak si rozbije registraci utility.
-- `runtime/exports.json` — katalog exportů `window.CCUI` pro agenta.
-- `runtime/prototyp.html` — šablona s vloženými artefakty; v této podobě
-  jde i do `skills/prototypuj/assets/` jako kostra pro ChatGPT. Vložené CSS
-  i JS zůstávají záměrně členěné do řádků, aby šel výstup číst a ladit.
-- `runtime/manifest.json` — verze a zdroje generování.
-
-V běžném prototypování se připravený runtime nepřepisuje. Pro vlastní kit
-se nejprve připraví odpovídající browserový modul, CSS, téma a katalog;
-CareCloud bundle se nepoužije jako náhrada jiného brandu.
-Výsledné HTML upravuje jen označené bloky: `MOCK DATA`, JSX aplikace
-v `text/babel` a `== NOVÉ STYLY PROTOTYPU ==` v `text/tailwindcss`.
+`sync-ui` z `packages/ui` sestaví čitelný browserový ESM, Tailwind CSS a
+katalog exportů do `runtime/`. Zkopíruje je do
+`skills/publikuj-web/assets/carecloud-ui/` pro distribuci. Nový projekt je
+při `init` dostane do svého `ui/`. React a React DOM dodává import mapa
+projektových HTML stránek. Vlastní kit lze připojit stejným způsobem přes
+jeho browserový ESM a CSS.
 
 ## Aktualizace po změně `packages/ui`
 
 ```bash
-npm run sync-ui && npm run verify
+npm run sync-ui
+npm run test:project-web
 ```
 
-Nové exporty, tokeny i styly se dostanou do `runtime/` a do assets
-skillu automaticky. Externí URL v šabloně (verze Reactu, Babelu,
-Tailwind Play CDN, fontu) se mění v `scripts/templates/prototyp.html`.
+Změněné soubory v `skills/publikuj-web/assets/carecloud-ui/` patří do
+distribuce pluginu. Obsah `runtime/` je ignorovaný Gitem. Aktualizaci
+kitu v existujícím webu řeš v jeho pracovní kopii projektu.
 
 ## Plugin
-
-Kořen obsahuje `plugin.json` (Agent Plugins schema) a šest skillů ve
-`skills/`. Podklady skillu `prototypuj` (kostra HTML, katalog
-exportů) generuje `sync-ui` do
-`skills/prototypuj/assets/` a **commitují se** — distribuce jde přes
-GitHub repozitář, takže plugin musí fungovat rovnou po checkoutu bez
-spuštění `sync-ui`. Po změně `packages/ui` tedy:
-
-```bash
-npm run sync-ui && npm run verify
-git add skills/prototypuj/assets/  # runtime je gitignorovaný
-```
 
 Po změně guide UI kitu spusť `npm run sync-guide` a commitni
 `guide/carecloud/`. Liší-li se použití v HTML prototypu, uprav
@@ -332,11 +289,12 @@ Při vydání změň verzi na všech čtyřech místech: `plugin.json`,
 `.claude-plugin/plugin.json`, `.devin-plugin/plugin.json` a `package.json`.
 `validate-plugin` neshodu odmítne.
 
+Pro vydání opakuj validaci a balení v čistém checkoutu vydávané revize.
 Ve zdrojovém repozitáři po kontrolách vytvoř kompletní distribuční složku:
 
 ```bash
 npm run sync-guide && npm run sync-ui
-npm run verify
+npm run test:project-web
 npm run validate-plugin
 npm run test:package
 npm run package-plugin -- --output /cesta/mimo-repozitar/ui-kit-prototype-0.2.0
@@ -352,15 +310,13 @@ vynechat: právě on nese OpenAI logo a composerIcon. Samotný obrázek nestač�
 Publikuj obsah této složky do kořene distribučního repozitáře podle
 zvoleného procesu. Pro ZIP instalaci zabal obsah včetně skrytých manifestů.
 Verze musí odpovídat ve všech klientských manifestech. Následně obnov
-instalaci ze správného zdroje a v novém chatu ověř všech šest skillů,
+instalaci ze správného zdroje a v novém chatu ověř všech sedm skillů,
 společný guide a ikonu. Nainstalovaná kopie musí obsahovat kořenový manifest,
 logo a `priprav-guidelines-styly`; cache ručně neupravuj. Zvýšení verze
 samo nenahrazuje publikování a obnovení instalace.
 
-`verify` je funkční test zákaznického dema v HTML kostře, nikoli univerzální
-test libovolného prototypu. U jiného výstupu se ověřují jeho vlastní scénáře.
-`verify:docs` kontroluje distribuci docs kostry; při přizpůsobení kitu doplň
-kontroly jeho komponent. Selhání spuštění prohlížeče není úspěšný test UI.
+`test:project-web` ověřuje připravenou distribuci a projektové workflow.
+`verify:docs` kontroluje spuštěnou docs kostru.
 
 ## Projektový web se sdílenými komponentami
 
@@ -381,37 +337,58 @@ Pro lokální náhled servíruj nadřazený adresář přes HTTP, například
 pomocí `python3 -m http.server 8000`. Stránky projektu otevírej pod jeho
 URL, například `/main-ui/index.html`.
 
-Nové stránky založ podle `pages/ukazka.html`. Podstránky se zařadí do
+Nové stránky založ podle `pages/ukazka.html`. Příkazy `prepare` a `publish` automaticky přepočítají společný
+`?v=` podle obsahu místních CSS a JS souborů a aktualizují HTML, import mapy,
+importy modulů a CSS odkazy. Opakování bez změny obsahu zachová stejný token.
+Podstránky se zařadí do
 projektového seznamu při `prepare` nebo `publish`. Prohlížeč načítá React
-ze stejného CDN jako samostatný prototyp. Hosting musí servírovat `.mjs`
+a Babel Standalone z CDN. Hosting musí servírovat `.mjs`
 jako JavaScript. Pro editované HTML, CSS a moduly nastav `Cache-Control: no-cache`,
 aby prohlížeč při obnovení načetl aktuální verzi.
 
+### Vyhledání projektů
+
+`node skills/publikuj-web/project-web.mjs list /cesta/k/pracovni-slozce`
+načte veřejný katalog a připojí místní cesty podle shody slugu v
+`project.json`. Kontroluje uvedenou složku a její přímé podsložky.
+Vyhledání je dostupné bez FTPS hesla a nemění žádné soubory.
+
+### Synchronizace před úpravou
+
+`node skills/publikuj-web/project-web.mjs sync ./main-ui` stáhne projekt
+z FTPS a ověří všechny soubory proti kontrolním součtům publikované revize.
+Výstup uvádí rozdíly v projektu i v `ui/`, včetně katalogu exportů.
+Aktuální pracovní kopii ponechá. Jestliže se publikovaná revize posunula,
+uloží ověřený stav vedle původní složky. Při rozpracovaných změnách je
+potřeba je přenést do ověřené kopie. Příkaz `publish` ověří vzdálenou
+revizi a skutečný obsah souborů znovu pod publikačním zámkem.
+
 ### Publikování na ui-kits.jakubpexa.cz
 
-Plugin má přednastavený explicitní FTPS přes TLS na
-`tla01.vas-server.cz:21` s účtem `uikits`. Kořen účtu `/` má odpovídat
-složce subdomény `ui-kits.jakubpexa.cz`. Při publikaci nástroj ověří mapování
-krátkým dočasným souborem přes HTTPS, než zapíše projekt a katalog.
+Veřejným katalogem je `https://ui-kits.jakubpexa.cz/`. Při první práci,
+která vyžaduje FTPS, spusť v terminálu na macOS:
 
 ```bash
-node skills/publikuj-web/project-web.mjs password
-node skills/publikuj-web/project-web.mjs publish ./main-ui
-node skills/publikuj-web/project-web.mjs pull main-ui ./main-ui-upravy
+node skills/publikuj-web/project-web.mjs setup
 ```
 
-Příkaz `password` stačí spustit jednou v terminálu na macOS. Systémová
-klíčenka se skrytě zeptá na heslo a uloží ho pro další publikace a stahování.
-Stejným příkazem heslo později přepíšeš. Publikované stránky jsou dostupné
-přes HTTPS bez přihlašování k FTPS.
+Průvodce se zeptá na FTPS host, uživatele, port a kořen subdomény.
+Profil ukládá do `~/.config/carecloud-project-web/config.json` s právy
+pro vlastníka. Heslo zadáš do skryté výzvy klíčenky macOS. Katalog můžeš
+číst i bez profilu. Pro změnu hesla použij `password`, pro změnu nastavení
+znovu `setup`. Při publikaci nástroj ověří spojení FTPS kořene s veřejným webem.
 
-Pro jiný hosting můžeš vytvořit vlastní profil příkazem
-`configure HOST USER /REMOTE/ROOT PORT ftps` nebo
-`configure HOST USER /REMOTE/ROOT PORT sftp`. Vlastní profil má přednost
-před přednastaveným a ukládá se do
-`~/.config/carecloud-project-web/config.json`, případně podle
-`CARECLOUD_WEB_CONFIG`. U SFTP nastav ověřený klíč hostitele v known_hosts.
-SFTP podporuje SSH klíč i heslo zadané příkazem `password`.
+```bash
+node skills/publikuj-web/project-web.mjs publish ./main-ui
+node skills/publikuj-web/project-web.mjs pull main-ui ./main-ui-upravy
+node skills/publikuj-web/project-web.mjs recover main-ui
+```
+
+Příkaz `recover` naváže na připravenou publikaci složenou ze souborů
+v dočasném adresáři serveru. Dokončí zbývající soubory a znovu ověří jejich
+kontrolní součty. Potom aktualizuje veřejný katalog. Před další prací
+spusť `sync`. Zůstane-li po pádu procesu publikační zámek, správce ho
+odstraní až po ověření, že žádná publikace neběží.
 
 Hosting musí blokovat přes HTTPS soubory a složky začínající tečkou.
 Aktualizace nejprve nahraje celý obsah do dočasného adresáře a pak vymění

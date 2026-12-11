@@ -12,6 +12,10 @@ uživatele, výchozí čeština.
 
 ## Začátek
 
+Dotaz na existující projekty, weby nebo UI kity je zadání k vyhledání.
+Použij `../publikuj-web/SKILL.md` a jeho příkaz `list` s pracovní složkou.
+Nejdřív načti veřejný katalog i místní shody, pak vrať odkazy a cesty.
+
 Pokud uživatel ještě nezadal, co chce vytvořit, představ možnosti nejvýše
 ve dvou větách a polož jednu otázku. Například:
 
@@ -27,14 +31,14 @@ vybírat názvy skillů ani potvrzovat každý krok.
 
 ## Volba specialisty
 
-Pro nový nebo existující více-stránkový projekt na sdíleném hostingu použij
+Pro nový nebo existující projekt na sdíleném hostingu použij
 `../publikuj-web/SKILL.md`. Při úpravě nejdřív načti existující projekt,
 potom postupuj podle jeho UI modulů, dokumentace a navigace. Tento režim má
 samostatná pravidla ověření, předání a nasazení.
 
 | Požadavek | Skill předaný subagentovi | Očekávaný výstup |
 | --- | --- | --- |
-| Nový nebo upravený prototyp | `../prototypuj/SKILL.md` | Pojmenované HTML s živým React JSX, mock daty a funkčními interakcemi |
+| Nový nebo upravený prototyp | `../prototypuj/SKILL.md` | HTML podstránka projektového webu s živým React JSX a funkčními interakcemi |
 | Nový nebo rozšířený UI kit | `../postav-ui-kit/SKILL.md` | Guide, tokeny, komponenty a browserové podklady; docs pouze na požádání |
 | Vytvořit či aktualizovat guide | `../priprav-guidelines-styly/SKILL.md` | Brandbook, design zásady a tematické soubory guide |
 | Vytvořit či aktualizovat docs | `../postav-ui-kit-docs/SKILL.md` | Spustitelná dokumentace ve stacku projektu, živá dema, API, katalog a tokeny |
@@ -103,5 +107,6 @@ Běžná průběžná zpráva má jednu až dvě věty: co je hotové a co se pr
 uživatel neptá. U otázky během práce krátce odpověz a zachovej cíl.
 
 Nakonec předej výsledek a jeho cestu/odkaz, jak jej otevřít či spustit,
-stručně co funguje a jak byl ověřen. Uveď zbývající omezení. Commit,
-publikování ani nasazení nejsou automatickou součástí tohoto workflow.
+stručně co funguje a jak byl ověřen. Uveď zbývající omezení. Pokud zadání zahrnuje publikaci do zvoleného projektu, proveď ji po
+kontrole a vrať HTTPS adresu. Jinak předej připravenou pracovní kopii.
+Commit prováděj podle zadání.

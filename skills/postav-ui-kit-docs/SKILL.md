@@ -194,8 +194,8 @@ README.md                    # instalace, spuštění, kontroly, přidání komp
 Dodej funkční skripty `dev`, `build`, `typecheck`, `preview` a zavedený
 lint; při integraci do kořenového balíčku použij například `dev:docs` a
 `build:docs`. README uvádí přesné příkazy a pracovní adresář. Dokumentace
-se spouští vývojovým serverem nebo jako sestavená aplikace; požadavek na
-jediný HTML soubor otevřený přes `file://` platí pro prototypy, ne docs.
+se spouští přes HTTP nebo HTTPS, například vývojovým serverem nebo
+jako sestavená aplikace.
 
 Kit připoj přes skutečný workspace/package import nebo zdrojový alias,
 nikoli přes absolutní cestu autora pluginu. Vite nakonfiguruj podle

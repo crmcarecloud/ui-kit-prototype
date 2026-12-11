@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFile, readdir, stat, lstat } from 'node:fs/promises';
+import { realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { diffGuide } from './sync-guide.mjs';
@@ -79,23 +80,26 @@ export async function validatePlugin(root = packageRoot) {
       try { await stat(target); } catch { fail(`${relative}: broken reference ${ref}`); }
     }
   }
-  const html = (await file('skills/prototypuj/assets/prototyp.html'))?.toString();
-  if (html) {
-    if (/\/\*SYNC:[^*]*\*\//.test(html)) fail('prototyp.html: unresolved SYNC placeholder');
-    const map = html.match(/<script\b[^>]*type=["']importmap["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
-    try { const parsed = JSON.parse(map ?? ''); if (!parsed.imports?.react || !parsed.imports?.['react-dom/client']) throw new Error('missing React imports'); }
-    catch (error) { fail(`prototyp.html: invalid importmap (${error.message})`); }
-    if (!/<script\b[^>]*type=["']text\/babel["']/i.test(html)) fail('prototyp.html: missing live JSX script');
-    const kitCss = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1] ?? '';
-    const uiModule = html.match(/<script\b[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/i)?.[1] ?? '';
-    // Kostra má být čitelný výstup pro ruční úpravy, ne distribuční minifikát.
-    // Minifikované artefakty typicky spadnou na jednotky řádků; neminifikovaný
-    // Tailwind i esbuild bundle mají stovky až tisíce řádků.
-    if (kitCss.split('\n').length < 500) fail('prototyp.html: kit CSS must remain readable/unminified');
-    if (uiModule.split('\n').length < 1000) fail('prototyp.html: UI module must remain readable/unminified');
-    if (!/function\s+Button|__name\([^,]+,\s*["']Button["']\)/.test(uiModule)) fail('prototyp.html: UI module must preserve component names');
+  const projectAssets = 'skills/publikuj-web/assets';
+  for (const name of ['project-web.mjs', 'transport.mjs', 'ftps.mjs', 'asset-version.mjs', 'discovery.mjs']) {
+    await file(`skills/publikuj-web/${name}`);
   }
-  const exports = await json('skills/prototypuj/assets/exports.json');
+  for (const name of ['index.html', 'pages/ukazka.html', 'ui-kit-docs/index.html']) {
+    const html = (await file(`${projectAssets}/site/${name}`))?.toString();
+    if (!html) continue;
+    const map = html.match(/<script\b[^>]*type=["']importmap["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
+    try {
+      const imports = JSON.parse(map ?? '').imports;
+      if (!imports?.react || !imports?.['react-dom/client']) throw new Error('missing React imports');
+    } catch (error) { fail(`${name}: invalid importmap (${error.message})`); }
+    if (!/<script\b[^>]*type=["']text\/babel["']/i.test(html)) fail(`${name}: missing live JSX script`);
+  }
+  const kitCss = (await file(`${projectAssets}/carecloud-ui/carecloud.css`))?.toString() ?? '';
+  const uiModule = (await file(`${projectAssets}/carecloud-ui/carecloud.mjs`))?.toString() ?? '';
+  if (kitCss.split('\n').length < 500) fail('carecloud.css: kit CSS must remain readable/unminified');
+  if (uiModule.split('\n').length < 1000) fail('carecloud.mjs: UI module must remain readable/unminified');
+  if (!/function\s+Button|__name\([^,]+,\s*["']Button["']\)/.test(uiModule)) fail('carecloud.mjs: UI module must preserve component names');
+  const exports = await json(`${projectAssets}/carecloud-ui/exports.json`);
   if (!Array.isArray(exports) || !exports.length || exports.some(x => typeof x !== 'string' || !x)) fail('exports.json: expected nonempty array of export names');
   const docs = 'skills/postav-ui-kit-docs/assets/docs-template';
   for (const name of ['index.html', 'vite.config.ts', 'src/main.tsx']) await file(`${docs}/${name}`);
@@ -115,7 +119,7 @@ export async function validatePlugin(root = packageRoot) {
   return { valid: errors.length === 0, errors, skillCount: skills.length, version: primary?.version };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = await validatePlugin(process.argv[2]);
   if (!result.valid) { console.error(result.errors.join('\n')); process.exitCode = 1; }
   else console.log(`Plugin ${result.version}: ${result.skillCount} skills validated.`);

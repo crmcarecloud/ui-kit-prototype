@@ -20,8 +20,7 @@ vůči pracovnímu adresáři zákaznického projektu.
   systém a tokeny, layout, formuláře, data, překryvky, pravidla
   s checklistem a design zásady. Jde o doslovnou kopii guide UI kitu;
   příklady popisují použití kitu v aplikaci.
-- `carecloud/html-prototyp.md` — čím se guide liší v samostatném HTML
-  prototypu nad `window.CCUI`. Při HTML prototypování ho čti vždy
+- `carecloud/html-prototyp.md` — čím se guide liší v HTML stránce online projektu. Při HTML prototypování ho čti vždy
   a při rozporu mu dej přednost.
 - `templates/brandbook.md` — prázdná kostra k vyplnění, ne hotový brandbook.
 - `templates/skin-template.css` — CareCloud tokenová struktura včetně
@@ -31,7 +30,7 @@ vůči pracovnímu adresáři zákaznického projektu.
 Čti jen soubory relevantní pro konkrétní práci. Projektové guide vznikají
 v projektu; tato složka je výchozí součást pluginu a při zákaznickém zadání
 se nepřepisuje. Runtime a exporty CareCloud zůstávají v
-`../skills/prototypuj/assets/`.
+`../skills/publikuj-web/assets/carecloud-ui/`.
 
 Při distribuci přibal celé `guide/` vedle `skills/`. Samotné zkopírování
 jednoho skillu bez společných podkladů a potřebných sesterských skillů

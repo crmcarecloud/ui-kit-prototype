@@ -27,7 +27,7 @@ Potřebuješ režim (`kit` nebo `inline-prototype`), cílové soubory,
 guide/brandbook, tokeny, stack a konvence, skutečné API a vzorové
 komponenty, požadovaný účel/chování/varianty/stavy a způsob předání.
 Zjistitelné mezery doplň z projektu, skutečný rozpor vrať orchestrátorovi.
-Nepředpokládej `window.CCUI` ani CareCloud tokeny u vlastního kitu.
+Ověř exporty z projektového `ui/index.mjs` a skutečné tokeny vlastního kitu.
 
 ## Společný postup
 

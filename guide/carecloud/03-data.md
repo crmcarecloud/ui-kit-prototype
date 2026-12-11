@@ -40,7 +40,7 @@ Jak zobrazovat data, kolekce entit a průběh operací.
 
 ## Organizace delšího obsahu
 
-- `Pagination` pod tabulkami a seznamy.
+- Stránkování pod tabulkami a seznamy → vždy `PagePagination` (stránky od 0, `pageSize`, `total`, `onChange`): zobrazí rozsah záznamů („1 až 10 z 120 záznamů“), šipky na první, předchozí, další a poslední stránku a tlačítka 32 px; do 7 stránek ukáže všechna čísla, jinak první, poslední a sousedy aktuální stránky s „…“. Při jedné stránce ho nezobrazuj. Části `Pagination` jsou jeho základ, vlastní stránkování z nich neskládej.
 - `ScrollArea` pro panely s vlastním scrollem (seznam v dialogu, sidebar) — ne pro hlavní stránku.
 - `Carousel` pro horizontální procházení náhledů (varianty šablon).
 - `Resizable` (`ResizablePanelGroup`) pro panely, kde uživatel ladí poměr (editor ↔ náhled).

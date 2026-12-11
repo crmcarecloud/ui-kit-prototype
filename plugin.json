@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-kit-prototype",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "UI Design Lead stručně provede tvorbou HTML prototypů, UI kitu, design guide a živé dokumentace. Sekvenčně řídí specialisty a kontroluje výsledky; používá projektový nebo společný CareCloud guide.",
   "author": {
     "name": "CareCloud"

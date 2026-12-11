@@ -8,7 +8,6 @@
     "sync-guide": "node scripts/sync-guide.mjs",
     "check-guide": "node scripts/sync-guide.mjs --check",
     "sync-ui": "node scripts/sync-ui.mjs",
-    "verify": "node scripts/verify.mjs",
     "validate-plugin": "node scripts/validate-plugin.mjs",
     "package-plugin": "node scripts/package-plugin.mjs",
     "test:package": "node scripts/test-package.mjs",

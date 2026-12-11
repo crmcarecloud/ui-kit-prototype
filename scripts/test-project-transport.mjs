@@ -117,13 +117,8 @@ exit 1
   }
 });
 
-test('přednastavený FTPS profil a převod publikačních operací', async () => {
-  const { ftpsOperation, hosting } = await import('../skills/publikuj-web/ftps.mjs');
-  assert.doesNotThrow(() => validateSftpConfig(hosting));
-  assert.deepEqual(hosting, {
-    protocol: 'ftps', host: 'tla01.vas-server.cz', user: 'uikits', port: 21,
-    remoteRoot: '/', auth: 'password', publicUrl: 'https://ui-kits.jakubpexa.cz/',
-  });
+test('převod publikačních operací na FTPS', async () => {
+  const { ftpsOperation } = await import('../skills/publikuj-web/ftps.mjs');
   assert.deepEqual(ftpsOperation('put index.html /main-ui/index.html'), {
     options: ['--upload-file', 'index.html'], remote: '/main-ui/index.html',
   });

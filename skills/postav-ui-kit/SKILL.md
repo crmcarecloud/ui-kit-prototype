@@ -39,8 +39,8 @@ Bez vlastních podkladů použij CareCloud režim:
 - `../../guide/templates/skin-template.css` — tokenová struktura CareCloud.
 - `../../guide/templates/brandbook.md` — kostra brandbooku; značky `<<` vyplň ověřenými
   hodnotami, chybějící údaje přiznej, nevymýšlej logo nebo pravidla značky.
-- `../../guide/carecloud/`, `../prototypuj/assets/exports.json` a
-  `../prototypuj/assets/prototyp.html` — distribuovaný kit a jeho runtime.
+- `../../guide/carecloud/` a `../publikuj-web/assets/carecloud-ui/exports.json`
+  pro pravidla a exporty výchozího browserového kitu.
 
 U vlastního brandu ber z těchto podkladů nanejvýš formát. Nemíchej do něj
 CareCloud barvy, typografii ani komponentové API. Neúplný vlastní guide
@@ -62,7 +62,8 @@ ui-kit/
   src/index.ts
   component-catalog.json  # exporty, props/API, varianty, stavy, příklady
   scripts/build-browser.mjs
-  browser/prototyp.html   # čitelný runtime + CSS vložené, aplikační JSX živé
+  browser/ui.mjs          # čitelný ESM pro projektový web
+  browser/kit.css         # sdílené kompilované styly
   browser/exports.json
   browser/manifest.json  # verze, zdroje, příkazy pro regenerování
   package.json
@@ -167,24 +168,18 @@ vestavěných animací a `prefers-reduced-motion`; React/React DOM ponech
 externí na jedné kompatibilní verzi v import mapě. Browserový JS ani CSS
 neminifikuj — jsou součástí čitelného prototypovacího výstupu. Bundler
 nakonfiguruj pro zachování názvů komponent (např. `keepNames`) a modulových
-komentářů, aby šlo implementaci v HTML dohledat. Vlož artefakty do HTML kostry,
-aby další lokální soubory nebyly potřeba. Veřejné browser API zaznamenej
-v `browser/exports.json` a mapuj je na komponentový katalog. Nemusí se
-jmenovat `CCUI`; rozhodující je doložené API a jediná instance Reactu.
-
-Kostra zachovává `#root`, import mapu před moduly, Babel standalone,
-`text/babel` JSX a označené bloky `MOCK DATA`, `NOVÉ KOMPONENTY`,
-`NOVÉ STYLY PROTOTYPU`. Bundle patří jen sdílenému kitu; aplikační JSX
-se kompiluje až v prohlížeči. `browser/prototyp.html` je název interní
-kostry, výstup `/prototypuj` se pojmenuje podle účelu.
+komentářů. ESM a CSS předávej jako soubory pro `ui/` projektového webu.
+Veřejné API zaznamenej v `browser/exports.json` a mapuj ho na katalog.
+Stránky odkazují na tyto soubory a kompilují aplikační JSX v prohlížeči.
+Použij `../publikuj-web/SKILL.md` pro online šablonu a nasazení.
 
 Přibalený CareCloud `sync-ui` má specifické předpoklady; není univerzální
 builder libovolného kitu. Pro vlastní projekt vytvoř/přizpůsob jeho
 build a závislosti, nepouštěj slepě CareCloud generátor. Přibalené assets
 pluginu neměň při stavbě zákaznického kitu.
 
-Spusť typecheck a browser build. Otevři browser HTML přes `file://`
-a ověř render, interakce, konzoli a mobilní šířku. Chybějící nástroj
+Spusť typecheck a browser build. Ověř import ESM a CSS v projektové stránce.
+Pokud zadání dovoluje prohlížeč, ověř render, interakce a mobilní šířku přes HTTP. Chybějící nástroj
 nebo selhání spuštění popiš jako neprovedené ověření, nikoli úspěch.
 
 ## Předání
@@ -207,5 +202,5 @@ skládá `../prototypuj/SKILL.md`.
 - [ ] Katalog má ověřené exporty, props, varianty, stavy a příklady.
 - [ ] Browser kostra používá skutečný kit, jednu instanci Reactu a živé JSX.
 - [ ] Browserový JS/CSS není minifikovaný a zachovává čitelné názvy komponent.
-- [ ] HTML se otevírá přes `file://` bez dalších lokálních souborů.
+- [ ] Projektové HTML importuje sdílený ESM a CSS přes relativní URL.
 - [ ] README rozlišuje provedené kontroly od omezení prostředí.

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T13:03:22.599Z",
+  "generatedAt": "2026-12-10T08:55:40.586Z",
   "sources": {
     "ui": {
       "path": "packages/ui",
       "version": "0.1.0"
     },
     "theme": "packages/ui/theme.css",
-    "template": "scripts/templates/prototyp.html",
+    "template": "skills/publikuj-web/assets/site/index.html",
     "guide": "guide/carecloud/"
   },
   "versions": {
@@ -16,21 +16,14 @@
   },
   "outputs": {
     "ui.mjs": {
-      "bytes": 2072403,
-      "exposes": "globalThis.CCUI"
+      "bytes": 2111258
     },
     "kit.css": {
-      "bytes": 206466
-    },
-    "theme.runtime.css": {
-      "bytes": 6950
+      "bytes": 206479
     },
     "exports.json": {
-      "count": 321,
-      "bytes": 6182
-    },
-    "prototyp.html": {
-      "bytes": 2295258
+      "count": 324,
+      "bytes": 6229
     }
   }
 }

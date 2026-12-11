@@ -3,16 +3,6 @@ import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
 
-export const hosting = Object.freeze({
-  protocol: 'ftps',
-  host: 'tla01.vas-server.cz',
-  user: 'uikits',
-  port: 21,
-  remoteRoot: '/',
-  auth: 'password',
-  publicUrl: 'https://ui-kits.jakubpexa.cz/',
-});
-
 export function ftpsKeychainService({ host, port }) {
   return `CareCloud Project Web FTPS ${host}:${port}`;
 }

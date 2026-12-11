@@ -1,5 +1,9 @@
 # Roadmap: plugin pro HTML prototypy nad CareCloud UI kitem
 
+> Historie původního režimu. Aktuální implementace tvoří podstránky
+> online projektových webů. Viz kořenový `ROADMAP-PROJEKTOVY-WEB.md`.
+
+
 Interní dokument správce pluginu; nedistribuuje se. Původně šlo o plugin
 jen pro ChatGPT, dnes stejný balíček slouží i Claude a Devinu.
 

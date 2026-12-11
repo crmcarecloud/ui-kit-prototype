@@ -224,78 +224,165 @@ async function cleanupStage(config, staging, files, directories) {
   });
 }
 
-// Call under withPublishLock. Supply null for a new project or the last pulled/published revision.
-export async function publishProject(config, directory, slug, expectedRevision) {
+const pendingName = 'pending.json';
+
+async function readPending(config, local, stage) {
+  if (!await remoteGet(config, local, `${stage}/${pendingName}`, 'pending.json', true)) return null;
+  const { base, manifest } = JSON.parse(await readFile(path.join(local, 'pending.json')));
+  if ((base !== null && (typeof base !== 'string' || !digest.test(base))) || typeof manifest !== 'string') {
+    throw new Error('Neplatný záznam přerušeného nasazení.');
+  }
+  return { base, manifest, files: readManifest(manifest) };
+}
+
+async function remoteRevision(config, local, remote) {
+  const found = await remoteGet(config, local, `${remote}/${manifestName}`, 'current.json', true);
+  return found ? readFile(path.join(local, 'current.json')) : null;
+}
+
+function installationOrder(files) {
+  return [...files].sort((a, b) => Number(a.endsWith('.html')) - Number(b.endsWith('.html')));
+}
+
+// Both entry points must run under the same publishing lock.
+export async function publishProject(config, directory, slug, expectedRevision, prepare = async () => {}, finish = async () => {}) {
   const remote = projectPath(config, slug);
+  const stage = remotePath(config, `.carecloud-pending-${slug}`);
   if (expectedRevision !== null && (typeof expectedRevision !== 'string' || !digest.test(expectedRevision))) {
     throw new Error('Neplatná očekávaná revize projektu.');
   }
-  return withTemporaryDirectory(async staging => {
-    const found = await remoteGet(config, staging, `${remote}/${manifestName}`, 'current.json', true);
-    const currentRevision = found ? sha256(await readFile(path.join(staging, 'current.json'))) : null;
-    if (currentRevision !== expectedRevision) {
-      throw new Error('Vzdálená revize projektu se změnila. Stáhni aktuální projekt a sluč změny před publikováním.');
+  return withTemporaryDirectory(async local => {
+    if (await readPending(config, local, stage)) {
+      throw new Error(`Projekt má přerušené nasazení. Spusť recover ${slug}.`);
     }
-
-    const { files, directories, revision } = await prepareSnapshot(directory, staging);
-    const remoteStage = remotePath(config, `.carecloud-stage-${randomUUID()}`);
-    const changedFiles = files.filter(file => !rootFiles.has(file));
-    changedFiles.push('project.json', 'index.html', manifestName);
-    // Transfer the entire snapshot before replacing any live files.
-    await transfer(config, staging, [`mkdir ${remoteStage}`]);
+    const current = await remoteRevision(config, local, remote);
+    if ((current ? sha256(current) : null) !== expectedRevision) {
+      throw new Error('Vzdálená revize projektu se změnila. Spusť sync na pracovní složce a přenes změny do ověřené kopie.');
+    }
+    if (current) await downloadVerifiedProject(config, local, remote, current);
+    await prepare();
+    const { files, directories: allDirectories, revision } = await prepareSnapshot(directory, local);
+    const directories = allDirectories.filter(dir => files.some(file => file.startsWith(dir + '/')));
+    const manifest = await readFile(path.join(local, manifestName), 'utf8');
+    const order = [...installationOrder(files), manifestName];
+    await writeFile(path.join(local, pendingName), JSON.stringify({ base: expectedRevision, manifest }));
+    await transfer(config, local, [`mkdir ${stage}`]);
+    let reserved = false;
+    let journalStarted = false;
     try {
-      await transfer(config, staging, [
-        ...directories.map(subdir => `mkdir ${remoteStage}/${subdir}`),
-        ...changedFiles.map(file => `put ${file} ${remoteStage}/${file}`),
+      await transfer(config, local, [
+        ...directories.map(dir => `mkdir ${stage}/${dir}`),
+        ...order.map(file => `put ${file} ${stage}/${file}`),
       ]);
-      // Reserve the name even if an unmanaged directory already exists.
-      if (expectedRevision === null) await transfer(config, staging, [`mkdir ${remote}`]);
-      if (expectedRevision === null && config.protocol !== 'ftps') {
-        try {
-          await transfer(config, staging, [`rename ${remoteStage} ${remote}`]);
-        } catch (error) {
-          // Remove only an empty reservation created by this publish.
-          await transfer(config, staging, [`-rmdir ${remote}`]).catch(() => {});
-          throw error;
-        }
-      } else {
-        await transfer(config, staging, [
-          ...directories.map(subdir => `-mkdir ${remote}/${subdir}`),
-          ...changedFiles.map(file => `rename ${remoteStage}/${file} ${remote}/${file}`),
-        ]);
+      if (!current) {
+        await transfer(config, local, [`mkdir ${remote}`]);
+        reserved = true;
       }
+      // Preserve the staged snapshot from this point, even when the connection drops.
+      journalStarted = true;
+      await transfer(config, local, [`put ${pendingName} ${stage}/.pending-upload`]);
+      await transfer(config, local, [`rename ${stage}/.pending-upload ${stage}/${pendingName}`]);
+      await transfer(config, local, [
+        ...directories.map(dir => `-mkdir ${remote}/${dir}`),
+        ...order.map(file => `rename ${stage}/${file} ${remote}/${file}`),
+      ]);
+      await finish();
+      await cleanupStage(config, stage, [pendingName], directories);
       return revision;
-    } finally {
-      await cleanupStage(config, remoteStage, changedFiles, directories);
+    } catch (error) {
+      if (journalStarted) {
+        throw new Error(`Nasazení může být přerušené. Spusť recover ${slug}. ${error.message}`, { cause: error });
+      }
+      await cleanupStage(config, stage, [...order, '.pending-upload'], directories);
+      if (reserved) await transfer(config, local, [`-rmdir ${remote}`]).catch(() => {});
+      throw error;
     }
   });
 }
 
-export async function pullProject(config, directory, slug) {
+export async function recoverProject(config, slug, finish = async () => {}) {
+  const remote = projectPath(config, slug);
+  const stage = remotePath(config, `.carecloud-pending-${slug}`);
+  return withTemporaryDirectory(async local => {
+    // The final journal rename may have lost its response before or after executing.
+    let pending = await readPending(config, local, stage);
+    if (!pending) {
+      await transfer(config, local, [`rename ${stage}/.pending-upload ${stage}/${pendingName}`]).catch(() => {});
+      pending = await readPending(config, local, stage);
+    }
+    if (!pending) throw new Error('Pro tento projekt není připravené obnovitelné nasazení.');
+    const current = await remoteRevision(config, local, remote);
+    const targetRevision = sha256(pending.manifest);
+    const revision = current ? sha256(current) : null;
+    if (revision !== pending.base && revision !== targetRevision) {
+      throw new Error('Publikovaná revize se od přerušení změnila. Obnova byla zastavena.');
+    }
+    const directories = new Set();
+    for (const { path: file } of pending.files) {
+      for (let dir = path.posix.dirname(file); dir !== '.'; dir = path.posix.dirname(dir)) directories.add(dir);
+    }
+    const orderedDirectories = [...directories].sort();
+    if (orderedDirectories.length) await transfer(config, local, orderedDirectories.map(dir => `-mkdir ${remote}/${dir}`));
+    const hashes = new Map(pending.files.map(file => [file.path, file.sha256]));
+    for (const file of installationOrder([...hashes.keys()])) {
+      const found = await remoteGet(config, local, `${remote}/${file}`, 'verify-file', true);
+      if (found && sha256(await readFile(path.join(local, 'verify-file'))) === hashes.get(file)) continue;
+      await transfer(config, local, [`rename ${stage}/${file} ${remote}/${file}`]);
+    }
+    if (revision !== targetRevision) {
+      await transfer(config, local, [`rename ${stage}/${manifestName} ${remote}/${manifestName}`]);
+    }
+    const { payload } = await downloadVerifiedProject(config, local, remote, pending.manifest);
+    const project = JSON.parse(await readFile(path.join(payload, 'project.json')));
+    await finish(project);
+    await cleanupStage(config, stage, [...hashes.keys(), manifestName, pendingName, '.pending-upload'], orderedDirectories);
+    return project;
+  });
+}
+
+async function downloadVerifiedProject(config, staging, remote, manifest) {
+  const files = readManifest(manifest);
+  const payload = await mkdtemp(path.join(staging, '.verified-'));
+  for (const file of files) {
+    await mkdir(path.dirname(path.join(payload, file.path)), { recursive: true });
+  }
+  await transfer(config, payload, files.map(file => `get ${remote}/${file.path} ${file.path}`));
+  for (const file of files) {
+    if (sha256(await readFile(path.join(payload, file.path))) !== file.sha256) {
+      throw new Error(`Stažený soubor ${file.path} neodpovídá manifestu. Ověř stav souboru na hostingu.`);
+    }
+  }
+  await remoteGet(config, staging, `${remote}/${manifestName}`, 'latest.json');
+  const revision = sha256(manifest);
+  if (sha256(await readFile(path.join(staging, 'latest.json'))) !== revision) {
+    throw new Error('Projekt se během stahování změnil. Zopakuj stažení.');
+  }
+
+  return { payload, revision };
+}
+
+export async function compareProjectFiles(directory, downloaded) {
+  return withTemporaryDirectory(async staging => {
+    const { revision } = await prepareSnapshot(directory, staging);
+    const remoteFiles = readManifest(await readFile(path.join(downloaded, manifestName)));
+    const localFiles = readManifest(await readFile(path.join(staging, manifestName)));
+    const remoteHashes = new Map(remoteFiles.map(({ path, sha256 }) => [path, sha256]));
+    const localHashes = new Map(localFiles.map(({ path, sha256 }) => [path, sha256]));
+    const differences = [...new Set([...remoteHashes.keys(), ...localHashes.keys()])]
+      .filter(file => remoteHashes.get(file) !== localHashes.get(file)).sort();
+    return { revision, differences };
+  });
+}
+
+export async function pullProject(config, directory, slug, { keepManifest = false } = {}) {
   const remote = projectPath(config, slug);
   const target = path.resolve(directory);
   return withTemporaryDirectory(async staging => {
     const current = path.join(staging, 'current.json');
     await remoteGet(config, staging, `${remote}/${manifestName}`, 'current.json');
     const manifest = await readFile(current);
-    const files = readManifest(manifest);
-    const payload = path.join(staging, 'project');
-    await mkdir(payload);
-    for (const file of files) {
-      await mkdir(path.dirname(path.join(payload, file.path)), { recursive: true });
-    }
-    await transfer(config, payload, files.map(file => `get ${remote}/${file.path} ${file.path}`));
-    for (const file of files) {
-      if (sha256(await readFile(path.join(payload, file.path))) !== file.sha256) {
-        throw new Error('Stažené soubory neodpovídají manifestu. Zopakuj stažení po dokončení publikace.');
-      }
-    }
-    await remoteGet(config, staging, `${remote}/${manifestName}`, 'latest.json');
-    const revision = sha256(manifest);
-    if (sha256(await readFile(path.join(staging, 'latest.json'))) !== revision) {
-      throw new Error('Projekt se během stahování změnil. Zopakuj stažení.');
-    }
-
+    const { payload, revision } = await downloadVerifiedProject(config, staging, remote, manifest);
+    if (keepManifest) await writeFile(path.join(payload, manifestName), manifest);
     await mkdir(target);
     try {
       await rename(payload, target);

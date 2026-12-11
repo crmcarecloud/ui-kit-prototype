@@ -47,7 +47,7 @@ __export(src_exports, {
   ButtonGroup: () => ButtonGroup,
   ButtonGroupSeparator: () => ButtonGroupSeparator,
   ButtonGroupText: () => ButtonGroupText,
-  Calendar: () => Calendar,
+  Calendar: () => Calendar2,
   CalendarDayButton: () => CalendarDayButton,
   Card: () => Card,
   CardAction: () => CardAction,
@@ -87,6 +87,7 @@ __export(src_exports, {
   CommandInput: () => CommandInput,
   CommandItem: () => CommandItem,
   CommandList: () => CommandList,
+  CommandPrimitive: () => _e,
   CommandSeparator: () => CommandSeparator,
   CommandShortcut: () => CommandShortcut,
   ConfirmDialog: () => ConfirmDialog,
@@ -161,6 +162,7 @@ __export(src_exports, {
   HoverCard: () => HoverCard,
   HoverCardContent: () => HoverCardContent,
   HoverCardTrigger: () => HoverCardTrigger,
+  Icon: () => Icon2,
   Input: () => Input3,
   InputGroup: () => InputGroup,
   InputGroupAddon: () => InputGroupAddon,
@@ -318,6 +320,7 @@ __export(src_exports, {
   buttonVariants: () => buttonVariants,
   cn: () => cn,
   createToastManager: () => createToastManager2,
+  iconNames: () => iconNames,
   navigationMenuTriggerStyle: () => navigationMenuTriggerStyle,
   tabsListVariants: () => tabsListVariants,
   toast: () => toast,
@@ -4595,22 +4598,22 @@ function warnIfRenderPropLooksLikeComponent(renderFn) {
   warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
 }
 __name(warnIfRenderPropLooksLikeComponent, "warnIfRenderPropLooksLikeComponent");
-function renderTag(Tag, props) {
-  if (Tag === "button") {
+function renderTag(Tag2, props) {
+  if (Tag2 === "button") {
     return /* @__PURE__ */ _createElement("button", {
       type: "button",
       ...props,
       key: props.key
     });
   }
-  if (Tag === "img") {
+  if (Tag2 === "img") {
     return /* @__PURE__ */ _createElement("img", {
       alt: "",
       ...props,
       key: props.key
     });
   }
-  return /* @__PURE__ */ React9.createElement(Tag, props);
+  return /* @__PURE__ */ React9.createElement(Tag2, props);
 }
 __name(renderTag, "renderTag");
 
@@ -14293,53 +14296,241 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
 }
 __name(createLucideIcon, "createLucideIcon");
 
-// ../packages/ui/node_modules/lucide-react/dist/esm/icons/check.mjs
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/archive.mjs
 var __iconData = {
+  name: "archive",
+  size: 24,
+  node: [
+    ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
+    ["path", { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8", key: "1s80jp" }],
+    ["path", { d: "M10 12h4", key: "a56b0p" }]
+  ]
+};
+__iconData.node;
+var Archive = createLucideIcon(__iconData);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
+var __iconData2 = {
+  name: "arrow-down",
+  size: 24,
+  node: [
+    ["path", { d: "M12 5v14", key: "s699le" }],
+    ["path", { d: "m19 12-7 7-7-7", key: "1idqje" }]
+  ]
+};
+__iconData2.node;
+var ArrowDown = createLucideIcon(__iconData2);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+var __iconData3 = {
+  name: "arrow-left",
+  size: 24,
+  node: [
+    ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+    ["path", { d: "M19 12H5", key: "x3x0zl" }]
+  ]
+};
+__iconData3.node;
+var ArrowLeft = createLucideIcon(__iconData3);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
+var __iconData4 = {
+  name: "arrow-right",
+  size: 24,
+  node: [
+    ["path", { d: "M5 12h14", key: "1ays0h" }],
+    ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
+  ]
+};
+__iconData4.node;
+var ArrowRight = createLucideIcon(__iconData4);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
+var __iconData5 = {
+  name: "arrow-up",
+  size: 24,
+  node: [
+    ["path", { d: "m5 12 7-7 7 7", key: "hav0vg" }],
+    ["path", { d: "M12 19V5", key: "x0mq9r" }]
+  ]
+};
+__iconData5.node;
+var ArrowUp = createLucideIcon(__iconData5);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/bell.mjs
+var __iconData6 = {
+  name: "bell",
+  size: 24,
+  node: [
+    ["path", { d: "M10.268 21a2 2 0 0 0 3.464 0", key: "vwvbt9" }],
+    [
+      "path",
+      {
+        d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+        key: "11g9vi"
+      }
+    ]
+  ]
+};
+__iconData6.node;
+var Bell = createLucideIcon(__iconData6);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/bold.mjs
+var __iconData7 = {
+  name: "bold",
+  size: 24,
+  node: [
+    [
+      "path",
+      { d: "M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8", key: "mg9rjx" }
+    ]
+  ]
+};
+__iconData7.node;
+var Bold = createLucideIcon(__iconData7);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
+var __iconData8 = {
+  name: "calendar-clock",
+  size: 24,
+  node: [
+    ["path", { d: "M16 14v2.2l1.6 1", key: "fo4ql5" }],
+    ["path", { d: "M16 2v3", key: "otl347" }],
+    ["path", { d: "M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338", key: "7hb8p4" }],
+    ["path", { d: "M3 9h5.859", key: "numkqi" }],
+    ["path", { d: "M8 2v3", key: "1ioesn" }],
+    ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
+  ]
+};
+__iconData8.node;
+var CalendarClock = createLucideIcon(__iconData8);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/calendar.mjs
+var __iconData9 = {
+  name: "calendar",
+  size: 24,
+  node: [
+    ["path", { d: "M8 2v3", key: "1ioesn" }],
+    ["path", { d: "M16 2v3", key: "otl347" }],
+    ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", key: "h1oib" }],
+    ["path", { d: "M3 9h18", key: "1pudct" }]
+  ]
+};
+__iconData9.node;
+var Calendar = createLucideIcon(__iconData9);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/chart-column.mjs
+var __iconData10 = {
+  name: "chart-column",
+  size: 24,
+  node: [
+    ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16", key: "c24i48" }],
+    ["path", { d: "M18 17V9", key: "2bz60n" }],
+    ["path", { d: "M13 17V5", key: "1frdt8" }],
+    ["path", { d: "M8 17v-3", key: "17ska0" }]
+  ],
+  aliases: ["bar-chart-3"]
+};
+__iconData10.node;
+var ChartColumn = createLucideIcon(__iconData10);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/check.mjs
+var __iconData11 = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData.node;
-var Check = createLucideIcon(__iconData);
+__iconData11.node;
+var Check = createLucideIcon(__iconData11);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
-var __iconData2 = {
+var __iconData12 = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData2.node;
-var ChevronDown = createLucideIcon(__iconData2);
+__iconData12.node;
+var ChevronDown = createLucideIcon(__iconData12);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
-var __iconData3 = {
+var __iconData13 = {
   name: "chevron-left",
   size: 24,
   node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
 };
-__iconData3.node;
-var ChevronLeft = createLucideIcon(__iconData3);
+__iconData13.node;
+var ChevronLeft = createLucideIcon(__iconData13);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-var __iconData4 = {
+var __iconData14 = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData4.node;
-var ChevronRight = createLucideIcon(__iconData4);
+__iconData14.node;
+var ChevronRight = createLucideIcon(__iconData14);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
-var __iconData5 = {
+var __iconData15 = {
   name: "chevron-up",
   size: 24,
   node: [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]
 };
-__iconData5.node;
-var ChevronUp = createLucideIcon(__iconData5);
+__iconData15.node;
+var ChevronUp = createLucideIcon(__iconData15);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/chevrons-left.mjs
+var __iconData16 = {
+  name: "chevrons-left",
+  size: 24,
+  node: [
+    ["path", { d: "m11 17-5-5 5-5", key: "13zhaf" }],
+    ["path", { d: "m18 17-5-5 5-5", key: "h8a8et" }]
+  ]
+};
+__iconData16.node;
+var ChevronsLeft = createLucideIcon(__iconData16);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/chevrons-right.mjs
+var __iconData17 = {
+  name: "chevrons-right",
+  size: 24,
+  node: [
+    ["path", { d: "m6 17 5-5-5-5", key: "xnjwq" }],
+    ["path", { d: "m13 17 5-5-5-5", key: "17xmmf" }]
+  ]
+};
+__iconData17.node;
+var ChevronsRight = createLucideIcon(__iconData17);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/chevrons-up-down.mjs
+var __iconData18 = {
+  name: "chevrons-up-down",
+  size: 24,
+  node: [
+    ["path", { d: "m7 15 5 5 5-5", key: "1hf1tw" }],
+    ["path", { d: "m7 9 5-5 5 5", key: "sgt6xg" }]
+  ]
+};
+__iconData18.node;
+var ChevronsUpDown = createLucideIcon(__iconData18);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
+var __iconData19 = {
+  name: "circle-alert",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
+    ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
+  ],
+  aliases: ["alert-circle"]
+};
+__iconData19.node;
+var CircleAlert = createLucideIcon(__iconData19);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/circle-check.mjs
-var __iconData6 = {
+var __iconData20 = {
   name: "circle-check",
   size: 24,
   node: [
@@ -14348,11 +14539,105 @@ var __iconData6 = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData6.node;
-var CircleCheck = createLucideIcon(__iconData6);
+__iconData20.node;
+var CircleCheck = createLucideIcon(__iconData20);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
+var __iconData21 = {
+  name: "circle-question-mark",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
+    ["path", { d: "M12 17h.01", key: "p32p05" }]
+  ],
+  aliases: ["help-circle", "circle-help"]
+};
+__iconData21.node;
+var CircleQuestionMark = createLucideIcon(__iconData21);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
+var __iconData22 = {
+  name: "circle-x",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
+    ["path", { d: "m9 9 6 6", key: "z0biqf" }]
+  ],
+  aliases: ["x-circle"]
+};
+__iconData22.node;
+var CircleX = createLucideIcon(__iconData22);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/clipboard-clock.mjs
+var __iconData23 = {
+  name: "clipboard-clock",
+  size: 24,
+  node: [
+    ["path", { d: "M16 14v2.2l1.6 1", key: "fo4ql5" }],
+    ["path", { d: "M16 4h2a2 2 0 0 1 2 2v.832", key: "1ujtp2" }],
+    ["path", { d: "M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2", key: "qvpao1" }],
+    ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }],
+    ["rect", { x: "8", y: "2", width: "8", height: "4", rx: "1", key: "ublpy" }]
+  ]
+};
+__iconData23.node;
+var ClipboardClock = createLucideIcon(__iconData23);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/clock.mjs
+var __iconData24 = {
+  name: "clock",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
+  ]
+};
+__iconData24.node;
+var Clock = createLucideIcon(__iconData24);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/copy.mjs
+var __iconData25 = {
+  name: "copy",
+  size: 24,
+  node: [
+    ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
+    ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
+  ]
+};
+__iconData25.node;
+var Copy = createLucideIcon(__iconData25);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/download.mjs
+var __iconData26 = {
+  name: "download",
+  size: 24,
+  node: [
+    ["path", { d: "M12 15V3", key: "m9g1x1" }],
+    ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+    ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
+  ]
+};
+__iconData26.node;
+var Download = createLucideIcon(__iconData26);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/ellipsis-vertical.mjs
+var __iconData27 = {
+  name: "ellipsis-vertical",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+    ["circle", { cx: "12", cy: "5", r: "1", key: "gxeob9" }],
+    ["circle", { cx: "12", cy: "19", r: "1", key: "lyex9k" }]
+  ],
+  aliases: ["more-vertical"]
+};
+__iconData27.node;
+var EllipsisVertical = createLucideIcon(__iconData27);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
-var __iconData7 = {
+var __iconData28 = {
   name: "ellipsis",
   size: 24,
   node: [
@@ -14362,11 +14647,213 @@ var __iconData7 = {
   ],
   aliases: ["more-horizontal"]
 };
-__iconData7.node;
-var Ellipsis = createLucideIcon(__iconData7);
+__iconData28.node;
+var Ellipsis = createLucideIcon(__iconData28);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/external-link.mjs
+var __iconData29 = {
+  name: "external-link",
+  size: 24,
+  node: [
+    ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+    ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+    ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+  ]
+};
+__iconData29.node;
+var ExternalLink = createLucideIcon(__iconData29);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/eye.mjs
+var __iconData30 = {
+  name: "eye",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+        key: "1nclc0"
+      }
+    ],
+    ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+  ]
+};
+__iconData30.node;
+var Eye = createLucideIcon(__iconData30);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/file-stack.mjs
+var __iconData31 = {
+  name: "file-stack",
+  size: 24,
+  node: [
+    ["path", { d: "M11 21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1", key: "likhh7" }],
+    ["path", { d: "M16 16a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1", key: "17ky3x" }],
+    [
+      "path",
+      {
+        d: "M21 6a2 2 0 0 0-.586-1.414l-2-2A2 2 0 0 0 17 2h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1z",
+        key: "1hyeo0"
+      }
+    ]
+  ]
+};
+__iconData31.node;
+var FileStack = createLucideIcon(__iconData31);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/file-text.mjs
+var __iconData32 = {
+  name: "file-text",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+        key: "1oefj6"
+      }
+    ],
+    ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }],
+    ["path", { d: "M10 9H8", key: "b1mrlr" }],
+    ["path", { d: "M16 13H8", key: "t4e002" }],
+    ["path", { d: "M16 17H8", key: "z1uh3a" }]
+  ]
+};
+__iconData32.node;
+var FileText = createLucideIcon(__iconData32);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/folder-open.mjs
+var __iconData33 = {
+  name: "folder-open",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
+        key: "usdka0"
+      }
+    ]
+  ]
+};
+__iconData33.node;
+var FolderOpen = createLucideIcon(__iconData33);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/folder.mjs
+var __iconData34 = {
+  name: "folder",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+        key: "1kt360"
+      }
+    ]
+  ]
+};
+__iconData34.node;
+var Folder = createLucideIcon(__iconData34);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/funnel.mjs
+var __iconData35 = {
+  name: "funnel",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
+        key: "sc7q7i"
+      }
+    ]
+  ],
+  aliases: ["filter"]
+};
+__iconData35.node;
+var Funnel = createLucideIcon(__iconData35);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/globe.mjs
+var __iconData36 = {
+  name: "globe",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
+    ["path", { d: "M2 12h20", key: "9i4pu4" }]
+  ]
+};
+__iconData36.node;
+var Globe = createLucideIcon(__iconData36);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
+var __iconData37 = {
+  name: "grip-vertical",
+  size: 24,
+  node: [
+    ["circle", { cx: "9", cy: "12", r: "1", key: "1vctgf" }],
+    ["circle", { cx: "9", cy: "5", r: "1", key: "hp0tcf" }],
+    ["circle", { cx: "9", cy: "19", r: "1", key: "fkjjf6" }],
+    ["circle", { cx: "15", cy: "12", r: "1", key: "1tmaij" }],
+    ["circle", { cx: "15", cy: "5", r: "1", key: "19l28e" }],
+    ["circle", { cx: "15", cy: "19", r: "1", key: "f4zoj3" }]
+  ]
+};
+__iconData37.node;
+var GripVertical = createLucideIcon(__iconData37);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/house.mjs
+var __iconData38 = {
+  name: "house",
+  size: 24,
+  node: [
+    ["path", { d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", key: "5wwlr5" }],
+    [
+      "path",
+      {
+        d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+        key: "r6nss1"
+      }
+    ]
+  ],
+  aliases: ["home"]
+};
+__iconData38.node;
+var House = createLucideIcon(__iconData38);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/image.mjs
+var __iconData39 = {
+  name: "image",
+  size: 24,
+  node: [
+    ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
+    ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
+    ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
+  ]
+};
+__iconData39.node;
+var Image = createLucideIcon(__iconData39);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/inbox.mjs
+var __iconData40 = {
+  name: "inbox",
+  size: 24,
+  node: [
+    ["polyline", { points: "22 12 16 12 14 15 10 15 8 12 2 12", key: "o97t9d" }],
+    [
+      "path",
+      {
+        d: "M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+        key: "oot6mr"
+      }
+    ]
+  ]
+};
+__iconData40.node;
+var Inbox = createLucideIcon(__iconData40);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/info.mjs
-var __iconData8 = {
+var __iconData41 = {
   name: "info",
   size: 24,
   node: [
@@ -14375,30 +14862,299 @@ var __iconData8 = {
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ]
 };
-__iconData8.node;
-var Info = createLucideIcon(__iconData8);
+__iconData41.node;
+var Info = createLucideIcon(__iconData41);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/italic.mjs
+var __iconData42 = {
+  name: "italic",
+  size: 24,
+  node: [
+    ["line", { x1: "19", x2: "10", y1: "4", y2: "4", key: "15jd3p" }],
+    ["line", { x1: "14", x2: "5", y1: "20", y2: "20", key: "bu0au3" }],
+    ["line", { x1: "15", x2: "9", y1: "4", y2: "20", key: "uljnxc" }]
+  ]
+};
+__iconData42.node;
+var Italic = createLucideIcon(__iconData42);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/link-2.mjs
+var __iconData43 = {
+  name: "link-2",
+  size: 24,
+  node: [
+    ["path", { d: "M9 17H7A5 5 0 0 1 7 7h2", key: "8i5ue5" }],
+    ["path", { d: "M15 7h2a5 5 0 1 1 0 10h-2", key: "1b9ql8" }],
+    ["line", { x1: "8", x2: "16", y1: "12", y2: "12", key: "1jonct" }]
+  ]
+};
+__iconData43.node;
+var Link2 = createLucideIcon(__iconData43);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/link.mjs
+var __iconData44 = {
+  name: "link",
+  size: 24,
+  node: [
+    ["path", { d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71", key: "1cjeqo" }],
+    ["path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", key: "19qd67" }]
+  ]
+};
+__iconData44.node;
+var Link = createLucideIcon(__iconData44);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/list-check.mjs
+var __iconData45 = {
+  name: "list-check",
+  size: 24,
+  node: [
+    ["path", { d: "M16 5H3", key: "m91uny" }],
+    ["path", { d: "M16 12H3", key: "1a2rj7" }],
+    ["path", { d: "M11 19H3", key: "zflm78" }],
+    ["path", { d: "m15 18 2 2 4-4", key: "1szwhi" }]
+  ]
+};
+__iconData45.node;
+var ListCheck = createLucideIcon(__iconData45);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/list-checks.mjs
+var __iconData46 = {
+  name: "list-checks",
+  size: 24,
+  node: [
+    ["path", { d: "M13 5h8", key: "a7qcls" }],
+    ["path", { d: "M13 12h8", key: "h98zly" }],
+    ["path", { d: "M13 19h8", key: "c3s6r1" }],
+    ["path", { d: "m3 17 2 2 4-4", key: "1jhpwq" }],
+    ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
+  ]
+};
+__iconData46.node;
+var ListChecks = createLucideIcon(__iconData46);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/list-filter.mjs
+var __iconData47 = {
+  name: "list-filter",
+  size: 24,
+  node: [
+    ["path", { d: "M2 5h20", key: "1fs1ex" }],
+    ["path", { d: "M6 12h12", key: "8npq4p" }],
+    ["path", { d: "M9 19h6", key: "456am0" }]
+  ]
+};
+__iconData47.node;
+var ListFilter = createLucideIcon(__iconData47);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/loader-circle.mjs
-var __iconData9 = {
+var __iconData48 = {
   name: "loader-circle",
   size: 24,
   node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
   aliases: ["loader-2"]
 };
-__iconData9.node;
-var LoaderCircle = createLucideIcon(__iconData9);
+__iconData48.node;
+var LoaderCircle = createLucideIcon(__iconData48);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/lock-open.mjs
+var __iconData49 = {
+  name: "lock-open",
+  size: 24,
+  node: [
+    ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+    ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1", key: "1mm8w8" }]
+  ],
+  aliases: ["unlock"]
+};
+__iconData49.node;
+var LockOpen = createLucideIcon(__iconData49);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/lock.mjs
+var __iconData50 = {
+  name: "lock",
+  size: 24,
+  node: [
+    ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+    ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
+  ]
+};
+__iconData50.node;
+var Lock = createLucideIcon(__iconData50);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/log-out.mjs
+var __iconData51 = {
+  name: "log-out",
+  size: 24,
+  node: [
+    ["path", { d: "m16 17 5-5-5-5", key: "1bji2h" }],
+    ["path", { d: "M21 12H9", key: "dn1m92" }],
+    ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
+  ]
+};
+__iconData51.node;
+var LogOut = createLucideIcon(__iconData51);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/mail-check.mjs
+var __iconData52 = {
+  name: "mail-check",
+  size: 24,
+  node: [
+    ["path", { d: "M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8", key: "12jkf8" }],
+    ["path", { d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7", key: "1ocrg3" }],
+    ["path", { d: "m16 19 2 2 4-4", key: "1b14m6" }]
+  ]
+};
+__iconData52.node;
+var MailCheck = createLucideIcon(__iconData52);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/mail-plus.mjs
+var __iconData53 = {
+  name: "mail-plus",
+  size: 24,
+  node: [
+    ["path", { d: "M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8", key: "12jkf8" }],
+    ["path", { d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7", key: "1ocrg3" }],
+    ["path", { d: "M19 16v6", key: "tddt3s" }],
+    ["path", { d: "M16 19h6", key: "xwg31i" }]
+  ]
+};
+__iconData53.node;
+var MailPlus = createLucideIcon(__iconData53);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/mail-x.mjs
+var __iconData54 = {
+  name: "mail-x",
+  size: 24,
+  node: [
+    [
+      "path",
+      { d: "M22 12.532V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8.792", key: "8lpqwp" }
+    ],
+    ["path", { d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7", key: "132q7q" }],
+    ["path", { d: "m16.5 16.5 5 5", key: "zc9lw7" }],
+    ["path", { d: "m21.5 16.5-5 5", key: "1empo3" }]
+  ]
+};
+__iconData54.node;
+var MailX = createLucideIcon(__iconData54);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/mail.mjs
+var __iconData55 = {
+  name: "mail",
+  size: 24,
+  node: [
+    ["path", { d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7", key: "132q7q" }],
+    ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
+  ]
+};
+__iconData55.node;
+var Mail = createLucideIcon(__iconData55);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/maximize-2.mjs
+var __iconData56 = {
+  name: "maximize-2",
+  size: 24,
+  node: [
+    ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+    ["path", { d: "m21 3-7 7", key: "1l2asr" }],
+    ["path", { d: "m3 21 7-7", key: "tjx5ai" }],
+    ["path", { d: "M9 21H3v-6", key: "wtvkvv" }]
+  ]
+};
+__iconData56.node;
+var Maximize2 = createLucideIcon(__iconData56);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/menu.mjs
+var __iconData57 = {
+  name: "menu",
+  size: 24,
+  node: [
+    ["path", { d: "M4 5h16", key: "1tepv9" }],
+    ["path", { d: "M4 12h16", key: "1lakjw" }],
+    ["path", { d: "M4 19h16", key: "1djgab" }]
+  ]
+};
+__iconData57.node;
+var Menu = createLucideIcon(__iconData57);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/message-square.mjs
+var __iconData58 = {
+  name: "message-square",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+        key: "18887p"
+      }
+    ]
+  ]
+};
+__iconData58.node;
+var MessageSquare = createLucideIcon(__iconData58);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/minus.mjs
-var __iconData10 = {
+var __iconData59 = {
   name: "minus",
   size: 24,
   node: [["path", { d: "M5 12h14", key: "1ays0h" }]]
 };
-__iconData10.node;
-var Minus = createLucideIcon(__iconData10);
+__iconData59.node;
+var Minus = createLucideIcon(__iconData59);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/monitor.mjs
+var __iconData60 = {
+  name: "monitor",
+  size: 24,
+  node: [
+    ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2", key: "48i651" }],
+    ["line", { x1: "8", x2: "16", y1: "21", y2: "21", key: "1svkeh" }],
+    ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
+  ]
+};
+__iconData60.node;
+var Monitor = createLucideIcon(__iconData60);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/moon.mjs
+var __iconData61 = {
+  name: "moon",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
+        key: "kfwtm"
+      }
+    ]
+  ]
+};
+__iconData61.node;
+var Moon = createLucideIcon(__iconData61);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/mouse-pointer-click.mjs
+var __iconData62 = {
+  name: "mouse-pointer-click",
+  size: 24,
+  node: [
+    ["path", { d: "M14 4.1 12 6", key: "ita8i4" }],
+    ["path", { d: "m5.1 8-2.9-.8", key: "1go3kf" }],
+    ["path", { d: "m6 12-1.9 2", key: "mnht97" }],
+    ["path", { d: "M7.2 2.2 8 5.1", key: "1cfko1" }],
+    [
+      "path",
+      {
+        d: "M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z",
+        key: "s0h3yz"
+      }
+    ]
+  ]
+};
+__iconData62.node;
+var MousePointerClick = createLucideIcon(__iconData62);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/octagon-x.mjs
-var __iconData11 = {
+var __iconData63 = {
   name: "octagon-x",
   size: 24,
   node: [
@@ -14414,11 +15170,11 @@ var __iconData11 = {
   ],
   aliases: ["x-octagon"]
 };
-__iconData11.node;
-var OctagonX = createLucideIcon(__iconData11);
+__iconData63.node;
+var OctagonX = createLucideIcon(__iconData63);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/panel-left.mjs
-var __iconData12 = {
+var __iconData64 = {
   name: "panel-left",
   size: 24,
   node: [
@@ -14427,11 +15183,122 @@ var __iconData12 = {
   ],
   aliases: ["sidebar"]
 };
-__iconData12.node;
-var PanelLeft = createLucideIcon(__iconData12);
+__iconData64.node;
+var PanelLeft = createLucideIcon(__iconData64);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/paperclip.mjs
+var __iconData65 = {
+  name: "paperclip",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551",
+        key: "1miecu"
+      }
+    ]
+  ]
+};
+__iconData65.node;
+var Paperclip = createLucideIcon(__iconData65);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/pencil.mjs
+var __iconData66 = {
+  name: "pencil",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+        key: "1a8usu"
+      }
+    ],
+    ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
+  ]
+};
+__iconData66.node;
+var Pencil = createLucideIcon(__iconData66);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/play.mjs
+var __iconData67 = {
+  name: "play",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+        key: "10ikf1"
+      }
+    ]
+  ]
+};
+__iconData67.node;
+var Play = createLucideIcon(__iconData67);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/plus.mjs
+var __iconData68 = {
+  name: "plus",
+  size: 24,
+  node: [
+    ["path", { d: "M5 12h14", key: "1ays0h" }],
+    ["path", { d: "M12 5v14", key: "s699le" }]
+  ]
+};
+__iconData68.node;
+var Plus = createLucideIcon(__iconData68);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
+var __iconData69 = {
+  name: "refresh-cw",
+  size: 24,
+  node: [
+    ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
+    ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
+    ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
+    ["path", { d: "M8 16H3v5", key: "1cv678" }]
+  ]
+};
+__iconData69.node;
+var RefreshCw = createLucideIcon(__iconData69);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
+var __iconData70 = {
+  name: "rotate-ccw-clock",
+  size: 24,
+  node: [
+    ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+    ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
+    ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
+  ],
+  aliases: ["history"]
+};
+__iconData70.node;
+var RotateCcwClock = createLucideIcon(__iconData70);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/save.mjs
+var __iconData71 = {
+  name: "save",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+        key: "1c8476"
+      }
+    ],
+    ["path", { d: "M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7", key: "1ydtos" }],
+    ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
+  ]
+};
+__iconData71.node;
+var Save = createLucideIcon(__iconData71);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/search.mjs
-var __iconData13 = {
+var __iconData72 = {
   name: "search",
   size: 24,
   node: [
@@ -14439,11 +15306,180 @@ var __iconData13 = {
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ]
 };
-__iconData13.node;
-var Search = createLucideIcon(__iconData13);
+__iconData72.node;
+var Search = createLucideIcon(__iconData72);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/send.mjs
+var __iconData73 = {
+  name: "send",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+        key: "1ffxy3"
+      }
+    ],
+    ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
+  ]
+};
+__iconData73.node;
+var Send = createLucideIcon(__iconData73);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/settings.mjs
+var __iconData74 = {
+  name: "settings",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915",
+        key: "1i5ecw"
+      }
+    ],
+    ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+  ]
+};
+__iconData74.node;
+var Settings = createLucideIcon(__iconData74);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/settings-2.mjs
+var __iconData75 = {
+  name: "settings-2",
+  size: 24,
+  node: [
+    ["path", { d: "M14 17H5", key: "gfn3mx" }],
+    ["path", { d: "M19 7h-9", key: "6i9tg" }],
+    ["circle", { cx: "17", cy: "17", r: "3", key: "18b49y" }],
+    ["circle", { cx: "7", cy: "7", r: "3", key: "dfmy0x" }]
+  ]
+};
+__iconData75.node;
+var Settings2 = createLucideIcon(__iconData75);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
+var __iconData76 = {
+  name: "shield-check",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+        key: "oel41y"
+      }
+    ],
+    ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+  ]
+};
+__iconData76.node;
+var ShieldCheck = createLucideIcon(__iconData76);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/smartphone.mjs
+var __iconData77 = {
+  name: "smartphone",
+  size: 24,
+  node: [
+    ["rect", { width: "14", height: "20", x: "5", y: "2", rx: "2", ry: "2", key: "1yt0o3" }],
+    ["path", { d: "M12 18h.01", key: "mhygvu" }]
+  ]
+};
+__iconData77.node;
+var Smartphone = createLucideIcon(__iconData77);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/square-pen.mjs
+var __iconData78 = {
+  name: "square-pen",
+  size: 24,
+  node: [
+    ["path", { d: "M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7", key: "1m0v6g" }],
+    [
+      "path",
+      {
+        d: "M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z",
+        key: "ohrbg2"
+      }
+    ]
+  ],
+  aliases: ["pen-box", "edit", "pen-square"]
+};
+__iconData78.node;
+var SquarePen = createLucideIcon(__iconData78);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/star.mjs
+var __iconData79 = {
+  name: "star",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
+        key: "r04s7s"
+      }
+    ]
+  ]
+};
+__iconData79.node;
+var Star = createLucideIcon(__iconData79);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/sun.mjs
+var __iconData80 = {
+  name: "sun",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "4", key: "4exip2" }],
+    ["path", { d: "M12 2v2", key: "tus03m" }],
+    ["path", { d: "M12 20v2", key: "1lh1kg" }],
+    ["path", { d: "m4.93 4.93 1.41 1.41", key: "149t6j" }],
+    ["path", { d: "m17.66 17.66 1.41 1.41", key: "ptbguv" }],
+    ["path", { d: "M2 12h2", key: "1t8f8n" }],
+    ["path", { d: "M20 12h2", key: "1q8mjw" }],
+    ["path", { d: "m6.34 17.66-1.41 1.41", key: "1m8zz5" }],
+    ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
+  ]
+};
+__iconData80.node;
+var Sun = createLucideIcon(__iconData80);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/tag.mjs
+var __iconData81 = {
+  name: "tag",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z",
+        key: "vktsd0"
+      }
+    ],
+    ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor", key: "kqv944" }]
+  ]
+};
+__iconData81.node;
+var Tag = createLucideIcon(__iconData81);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/trash.mjs
+var __iconData82 = {
+  name: "trash",
+  size: 24,
+  node: [
+    ["path", { d: "M10 11v6", key: "nco0om" }],
+    ["path", { d: "M14 11v6", key: "outv1u" }],
+    ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
+    ["path", { d: "M3 6h18", key: "d0wm0j" }],
+    ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
+  ],
+  aliases: ["trash-2"]
+};
+__iconData82.node;
+var Trash = createLucideIcon(__iconData82);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-var __iconData14 = {
+var __iconData83 = {
   name: "triangle-alert",
   size: 24,
   node: [
@@ -14459,11 +15495,78 @@ var __iconData14 = {
   ],
   aliases: ["alert-triangle"]
 };
-__iconData14.node;
-var TriangleAlert = createLucideIcon(__iconData14);
+__iconData83.node;
+var TriangleAlert = createLucideIcon(__iconData83);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/underline.mjs
+var __iconData84 = {
+  name: "underline",
+  size: 24,
+  node: [
+    ["path", { d: "M6 4v6a6 6 0 0 0 12 0V4", key: "9kb039" }],
+    ["line", { x1: "4", x2: "20", y1: "20", y2: "20", key: "nun2al" }]
+  ]
+};
+__iconData84.node;
+var Underline = createLucideIcon(__iconData84);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/upload.mjs
+var __iconData85 = {
+  name: "upload",
+  size: 24,
+  node: [
+    ["path", { d: "M12 3v12", key: "1x0j5s" }],
+    ["path", { d: "m17 8-5-5-5 5", key: "7q97r8" }],
+    ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
+  ]
+};
+__iconData85.node;
+var Upload = createLucideIcon(__iconData85);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/user-round-plus.mjs
+var __iconData86 = {
+  name: "user-round-plus",
+  size: 24,
+  node: [
+    ["path", { d: "M2 21a8 8 0 0 1 13.292-6", key: "bjp14o" }],
+    ["circle", { cx: "10", cy: "8", r: "5", key: "o932ke" }],
+    ["path", { d: "M19 16v6", key: "tddt3s" }],
+    ["path", { d: "M22 19h-6", key: "vcuq98" }]
+  ],
+  aliases: ["user-plus-2"]
+};
+__iconData86.node;
+var UserRoundPlus = createLucideIcon(__iconData86);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/user-round.mjs
+var __iconData87 = {
+  name: "user-round",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "8", r: "5", key: "1hypcn" }],
+    ["path", { d: "M20 21a8 8 0 0 0-16 0", key: "rfgkzh" }]
+  ],
+  aliases: ["user-2"]
+};
+__iconData87.node;
+var UserRound = createLucideIcon(__iconData87);
+
+// ../packages/ui/node_modules/lucide-react/dist/esm/icons/users.mjs
+var __iconData88 = {
+  name: "users",
+  size: 24,
+  node: [
+    ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
+    ["path", { d: "M16 3.128a4 4 0 0 1 0 7.744", key: "16gr8j" }],
+    ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87", key: "kshegd" }],
+    ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
+  ]
+};
+__iconData88.node;
+var Users = createLucideIcon(__iconData88);
 
 // ../packages/ui/node_modules/lucide-react/dist/esm/icons/x.mjs
-var __iconData15 = {
+var __iconData89 = {
   name: "x",
   size: 24,
   node: [
@@ -14471,8 +15574,8 @@ var __iconData15 = {
     ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
   ]
 };
-__iconData15.node;
-var X = createLucideIcon(__iconData15);
+__iconData89.node;
+var X = createLucideIcon(__iconData89);
 
 // ../packages/ui/src/dialog.tsx
 import { jsx as jsx2, jsxs } from "react/jsx-runtime";
@@ -25592,7 +26695,7 @@ __name(DayPicker, "DayPicker");
 
 // ../packages/ui/src/calendar.tsx
 import { jsx as jsx18 } from "react/jsx-runtime";
-function Calendar({
+function Calendar2({
   className,
   classNames,
   showOutsideDays = true,
@@ -25749,7 +26852,7 @@ function Calendar({
     }
   );
 }
-__name(Calendar, "Calendar");
+__name(Calendar2, "Calendar");
 function CalendarDayButton({
   className,
   day,
@@ -39840,7 +40943,7 @@ var NavigationMenuRoot = /* @__PURE__ */ React267.forwardRef(/* @__PURE__ */ __n
     viewportInert,
     setViewportInert
   }), [open, value, setValue, mounted, transitionStatus, positionerElement, popupElement, viewportElement, viewportTargetElement, contextActivationDirection, floatingRootContext, nested, delay, closeDelay, orientation, viewportInert]);
-  const jsx60 = /* @__PURE__ */ _jsx68(NavigationMenuRootContext.Provider, {
+  const jsx61 = /* @__PURE__ */ _jsx68(NavigationMenuRootContext.Provider, {
     value: contextValue,
     children: /* @__PURE__ */ _jsx68(TreeContext, {
       componentProps,
@@ -39850,10 +40953,10 @@ var NavigationMenuRoot = /* @__PURE__ */ React267.forwardRef(/* @__PURE__ */ __n
   });
   if (!nested) {
     return /* @__PURE__ */ _jsx68(FloatingTree, {
-      children: jsx60
+      children: jsx61
     });
   }
-  return jsx60;
+  return jsx61;
 }, "NavigationMenuRoot"));
 if (true) NavigationMenuRoot.displayName = "NavigationMenuRoot";
 function TreeContext(props) {
@@ -53819,6 +54922,134 @@ function HoverCardContent({
 }
 __name(HoverCardContent, "HoverCardContent");
 
+// ../packages/ui/src/icon.tsx
+import { jsx as jsx40 } from "react/jsx-runtime";
+var iconMap = {
+  archive: Archive,
+  "arrow-down": ArrowDown,
+  "arrow-left": ArrowLeft,
+  "arrow-right": ArrowRight,
+  "arrow-up": ArrowUp,
+  bell: Bell,
+  bold: Bold,
+  calendar: Calendar,
+  "calendar-clock": CalendarClock,
+  "chart-column": ChartColumn,
+  check: Check,
+  "check-circle-2": CircleCheck,
+  "chevron-down": ChevronDown,
+  "chevron-left": ChevronLeft,
+  "chevron-right": ChevronRight,
+  "chevron-up": ChevronUp,
+  "chevrons-left": ChevronsLeft,
+  "chevrons-right": ChevronsRight,
+  "chevrons-up-down": ChevronsUpDown,
+  "circle-alert": CircleAlert,
+  "circle-check": CircleCheck,
+  "circle-help": CircleQuestionMark,
+  "circle-x": CircleX,
+  "clipboard-clock": ClipboardClock,
+  clock: Clock,
+  copy: Copy,
+  download: Download,
+  ellipsis: Ellipsis,
+  "ellipsis-vertical": EllipsisVertical,
+  "external-link": ExternalLink,
+  eye: Eye,
+  "file-stack": FileStack,
+  "file-text": FileText,
+  filter: Funnel,
+  folder: Folder,
+  "folder-open": FolderOpen,
+  funnel: Funnel,
+  globe: Globe,
+  "grip-vertical": GripVertical,
+  "help-circle": CircleQuestionMark,
+  history: RotateCcwClock,
+  home: House,
+  house: House,
+  image: Image,
+  inbox: Inbox,
+  info: Info,
+  italic: Italic,
+  link: Link,
+  "link-2": Link2,
+  "list-check": ListCheck,
+  "list-checks": ListChecks,
+  "list-filter": ListFilter,
+  "loader-circle": LoaderCircle,
+  lock: Lock,
+  "log-out": LogOut,
+  mail: Mail,
+  "mail-check": MailCheck,
+  "mail-plus": MailPlus,
+  "mail-x": MailX,
+  "maximize-2": Maximize2,
+  menu: Menu,
+  "message-square": MessageSquare,
+  minus: Minus,
+  monitor: Monitor,
+  moon: Moon,
+  "more-horizontal": Ellipsis,
+  "more-vertical": EllipsisVertical,
+  "mouse-pointer-click": MousePointerClick,
+  paperclip: Paperclip,
+  pencil: Pencil,
+  play: Play,
+  plus: Plus,
+  "refresh-cw": RefreshCw,
+  save: Save,
+  search: Search,
+  send: Send,
+  settings: Settings,
+  "settings-2": Settings2,
+  "shield-check": ShieldCheck,
+  smartphone: Smartphone,
+  "square-pen": SquarePen,
+  star: Star,
+  sun: Sun,
+  tag: Tag,
+  "trash-2": Trash,
+  "triangle-alert": TriangleAlert,
+  underline: Underline,
+  unlock: LockOpen,
+  upload: Upload,
+  "user-round": UserRound,
+  "user-round-plus": UserRoundPlus,
+  users: Users,
+  x: X
+};
+var iconNames = Object.keys(iconMap);
+function Icon2({
+  name,
+  size: size4,
+  strokeWidth = 1.8,
+  className,
+  ...props
+}) {
+  const LucideComponent = iconMap[name];
+  if (!LucideComponent) {
+    console.warn(
+      `[ui] Icon: nezn\xE1m\xFD n\xE1zev ikony "${name}". Podporovan\xE9 n\xE1zvy exportuje iconNames.`
+    );
+    return null;
+  }
+  const hasAccessibleName = props["aria-label"] != null || props["aria-labelledby"] != null;
+  return /* @__PURE__ */ jsx40(
+    LucideComponent,
+    {
+      "data-slot": "icon",
+      "data-icon-name": name,
+      size: size4,
+      strokeWidth,
+      "aria-hidden": hasAccessibleName ? void 0 : true,
+      className: cn(size4 == null && "size-4", className),
+      ...props
+    }
+  );
+}
+__name(Icon2, "Icon");
+
 // ../packages/ui/src/input-otp.tsx
 import * as React418 from "react";
 
@@ -54037,13 +55268,13 @@ var Nt = `
 }`;
 
 // ../packages/ui/src/input-otp.tsx
-import { jsx as jsx40, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx41, jsxs as jsxs17 } from "react/jsx-runtime";
 function InputOTP({
   className,
   containerClassName,
   ...props
 }) {
-  return /* @__PURE__ */ jsx40(
+  return /* @__PURE__ */ jsx41(
     Lt,
     {
       "data-slot": "input-otp",
@@ -54059,7 +55290,7 @@ function InputOTP({
 }
 __name(InputOTP, "InputOTP");
 function InputOTPGroup({ className, ...props }) {
-  return /* @__PURE__ */ jsx40(
+  return /* @__PURE__ */ jsx41(
     "div",
     {
       "data-slot": "input-otp-group",
@@ -54091,21 +55322,21 @@ function InputOTPSlot({
       ...props,
       children: [
         char,
-        hasFakeCaret && /* @__PURE__ */ jsx40("div", { className: "pointer-events-none absolute inset-0 flex items-center justify-center", children: /* @__PURE__ */ jsx40("div", { className: "animate-caret-blink bg-foreground h-4 w-px duration-1000" }) })
+        hasFakeCaret && /* @__PURE__ */ jsx41("div", { className: "pointer-events-none absolute inset-0 flex items-center justify-center", children: /* @__PURE__ */ jsx41("div", { className: "animate-caret-blink bg-foreground h-4 w-px duration-1000" }) })
       ]
     }
   );
 }
 __name(InputOTPSlot, "InputOTPSlot");
 function InputOTPSeparator({ ...props }) {
-  return /* @__PURE__ */ jsx40(
+  return /* @__PURE__ */ jsx41(
     "div",
     {
       "data-slot": "input-otp-separator",
       className: "[&_svg:not([class*='size-'])]:size-4 flex items-center",
       role: "separator",
       ...props,
-      children: /* @__PURE__ */ jsx40(Minus, {})
+      children: /* @__PURE__ */ jsx41(Minus, {})
     }
   );
 }
@@ -54113,9 +55344,9 @@ __name(InputOTPSeparator, "InputOTPSeparator");
 
 // ../packages/ui/src/item.tsx
 import "react";
-import { jsx as jsx41 } from "react/jsx-runtime";
+import { jsx as jsx42 } from "react/jsx-runtime";
 function ItemGroup({ className, ...props }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "div",
     {
       role: "list",
@@ -54133,7 +55364,7 @@ function ItemSeparator({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     Separator2,
     {
       "data-slot": "item-separator",
@@ -54209,7 +55440,7 @@ function ItemMedia({
   variant = "default",
   ...props
 }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "div",
     {
       "data-slot": "item-media",
@@ -54221,7 +55452,7 @@ function ItemMedia({
 }
 __name(ItemMedia, "ItemMedia");
 function ItemContent({ className, ...props }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "div",
     {
       "data-slot": "item-content",
@@ -54235,7 +55466,7 @@ function ItemContent({ className, ...props }) {
 }
 __name(ItemContent, "ItemContent");
 function ItemTitle({ className, ...props }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "div",
     {
       "data-slot": "item-title",
@@ -54249,7 +55480,7 @@ function ItemTitle({ className, ...props }) {
 }
 __name(ItemTitle, "ItemTitle");
 function ItemDescription({ className, ...props }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "p",
     {
       "data-slot": "item-description",
@@ -54263,7 +55494,7 @@ function ItemDescription({ className, ...props }) {
 }
 __name(ItemDescription, "ItemDescription");
 function ItemActions({ className, ...props }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "div",
     {
       "data-slot": "item-actions",
@@ -54274,7 +55505,7 @@ function ItemActions({ className, ...props }) {
 }
 __name(ItemActions, "ItemActions");
 function ItemHeader({ className, ...props }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "div",
     {
       "data-slot": "item-header",
@@ -54288,7 +55519,7 @@ function ItemHeader({ className, ...props }) {
 }
 __name(ItemHeader, "ItemHeader");
 function ItemFooter({ className, ...props }) {
-  return /* @__PURE__ */ jsx41(
+  return /* @__PURE__ */ jsx42(
     "div",
     {
       "data-slot": "item-footer",
@@ -54303,9 +55534,9 @@ function ItemFooter({ className, ...props }) {
 __name(ItemFooter, "ItemFooter");
 
 // ../packages/ui/src/kbd.tsx
-import { jsx as jsx42 } from "react/jsx-runtime";
+import { jsx as jsx43 } from "react/jsx-runtime";
 function Kbd({ className, ...props }) {
-  return /* @__PURE__ */ jsx42(
+  return /* @__PURE__ */ jsx43(
     "kbd",
     {
       "data-slot": "kbd",
@@ -54319,7 +55550,7 @@ function Kbd({ className, ...props }) {
 }
 __name(Kbd, "Kbd");
 function KbdGroup({ className, ...props }) {
-  return /* @__PURE__ */ jsx42(
+  return /* @__PURE__ */ jsx43(
     "kbd",
     {
       "data-slot": "kbd-group",
@@ -54332,9 +55563,9 @@ __name(KbdGroup, "KbdGroup");
 
 // ../packages/ui/src/menubar.tsx
 import "react";
-import { jsx as jsx43, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx44, jsxs as jsxs18 } from "react/jsx-runtime";
 function Menubar3({ className, ...props }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     Menubar,
     {
       "data-slot": "menubar",
@@ -54348,26 +55579,26 @@ function Menubar3({ className, ...props }) {
 }
 __name(Menubar3, "Menubar");
 function MenubarMenu({ ...props }) {
-  return /* @__PURE__ */ jsx43(DropdownMenu, { "data-slot": "menubar-menu", ...props });
+  return /* @__PURE__ */ jsx44(DropdownMenu, { "data-slot": "menubar-menu", ...props });
 }
 __name(MenubarMenu, "MenubarMenu");
 function MenubarGroup({
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(DropdownMenuGroup, { "data-slot": "menubar-group", ...props });
+  return /* @__PURE__ */ jsx44(DropdownMenuGroup, { "data-slot": "menubar-group", ...props });
 }
 __name(MenubarGroup, "MenubarGroup");
 function MenubarPortal({
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(DropdownMenuPortal, { "data-slot": "menubar-portal", ...props });
+  return /* @__PURE__ */ jsx44(DropdownMenuPortal, { "data-slot": "menubar-portal", ...props });
 }
 __name(MenubarPortal, "MenubarPortal");
 function MenubarTrigger({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuTrigger,
     {
       "data-slot": "menubar-trigger",
@@ -54387,7 +55618,7 @@ function MenubarContent2({
   sideOffset = 8,
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuContent,
     {
       "data-slot": "menubar-content",
@@ -54409,7 +55640,7 @@ function MenubarItem({
   variant = "default",
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuItem,
     {
       "data-slot": "menubar-item",
@@ -54443,7 +55674,7 @@ function MenubarCheckboxItem({
       checked,
       ...props,
       children: [
-        /* @__PURE__ */ jsx43("span", { className: "left-1.5 size-4 [&_svg:not([class*='size-'])]:size-4 pointer-events-none absolute flex items-center justify-center", children: /* @__PURE__ */ jsx43(index_parts_exports11.CheckboxItemIndicator, { children: /* @__PURE__ */ jsx43(Check, {}) }) }),
+        /* @__PURE__ */ jsx44("span", { className: "left-1.5 size-4 [&_svg:not([class*='size-'])]:size-4 pointer-events-none absolute flex items-center justify-center", children: /* @__PURE__ */ jsx44(index_parts_exports11.CheckboxItemIndicator, { children: /* @__PURE__ */ jsx44(Check, {}) }) }),
         children
       ]
     }
@@ -54453,7 +55684,7 @@ __name(MenubarCheckboxItem, "MenubarCheckboxItem");
 function MenubarRadioGroup({
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(DropdownMenuRadioGroup, { "data-slot": "menubar-radio-group", ...props });
+  return /* @__PURE__ */ jsx44(DropdownMenuRadioGroup, { "data-slot": "menubar-radio-group", ...props });
 }
 __name(MenubarRadioGroup, "MenubarRadioGroup");
 function MenubarRadioItem({
@@ -54473,7 +55704,7 @@ function MenubarRadioItem({
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsx43("span", { className: "left-1.5 size-4 [&_svg:not([class*='size-'])]:size-4 pointer-events-none absolute flex items-center justify-center", children: /* @__PURE__ */ jsx43(index_parts_exports11.RadioItemIndicator, { children: /* @__PURE__ */ jsx43(Check, {}) }) }),
+        /* @__PURE__ */ jsx44("span", { className: "left-1.5 size-4 [&_svg:not([class*='size-'])]:size-4 pointer-events-none absolute flex items-center justify-center", children: /* @__PURE__ */ jsx44(index_parts_exports11.RadioItemIndicator, { children: /* @__PURE__ */ jsx44(Check, {}) }) }),
         children
       ]
     }
@@ -54485,7 +55716,7 @@ function MenubarLabel({
   inset,
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuLabel,
     {
       "data-slot": "menubar-label",
@@ -54503,7 +55734,7 @@ function MenubarSeparator({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuSeparator,
     {
       "data-slot": "menubar-separator",
@@ -54517,7 +55748,7 @@ function MenubarShortcut({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuShortcut,
     {
       "data-slot": "menubar-shortcut",
@@ -54533,7 +55764,7 @@ __name(MenubarShortcut, "MenubarShortcut");
 function MenubarSub({
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(DropdownMenuSub, { "data-slot": "menubar-sub", ...props });
+  return /* @__PURE__ */ jsx44(DropdownMenuSub, { "data-slot": "menubar-sub", ...props });
 }
 __name(MenubarSub, "MenubarSub");
 function MenubarSubTrigger({
@@ -54541,7 +55772,7 @@ function MenubarSubTrigger({
   inset,
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuSubTrigger,
     {
       "data-slot": "menubar-sub-trigger",
@@ -54559,7 +55790,7 @@ function MenubarSubContent({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsx44(
     DropdownMenuSubContent,
     {
       "data-slot": "menubar-sub-content",
@@ -54574,7 +55805,7 @@ function MenubarSubContent({
 __name(MenubarSubContent, "MenubarSubContent");
 
 // ../packages/ui/src/navigation-menu.tsx
-import { jsx as jsx44, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx45, jsxs as jsxs19 } from "react/jsx-runtime";
 function NavigationMenu({
   align = "start",
   className,
@@ -54592,7 +55823,7 @@ function NavigationMenu({
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsx44(NavigationMenuPositioner3, { align })
+        /* @__PURE__ */ jsx45(NavigationMenuPositioner3, { align })
       ]
     }
   );
@@ -54602,7 +55833,7 @@ function NavigationMenuList3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx44(
+  return /* @__PURE__ */ jsx45(
     index_parts_exports14.List,
     {
       "data-slot": "navigation-menu-list",
@@ -54619,7 +55850,7 @@ function NavigationMenuItem3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx44(
+  return /* @__PURE__ */ jsx45(
     index_parts_exports14.Item,
     {
       "data-slot": "navigation-menu-item",
@@ -54646,7 +55877,7 @@ function NavigationMenuTrigger3({
       children: [
         children,
         " ",
-        /* @__PURE__ */ jsx44(
+        /* @__PURE__ */ jsx45(
           ChevronDown,
           {
             className: "relative top-px ml-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180",
@@ -54662,7 +55893,7 @@ function NavigationMenuContent3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx44(
+  return /* @__PURE__ */ jsx45(
     index_parts_exports14.Content,
     {
       "data-slot": "navigation-menu-content",
@@ -54683,7 +55914,7 @@ function NavigationMenuPositioner3({
   alignOffset = 0,
   ...props
 }) {
-  return /* @__PURE__ */ jsx44(index_parts_exports14.Portal, { children: /* @__PURE__ */ jsx44(
+  return /* @__PURE__ */ jsx45(index_parts_exports14.Portal, { children: /* @__PURE__ */ jsx45(
     index_parts_exports14.Positioner,
     {
       side,
@@ -54695,7 +55926,7 @@ function NavigationMenuPositioner3({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx44(index_parts_exports14.Popup, { className: "bg-popover text-popover-foreground ring-foreground/10 rounded-lg shadow ring-1 outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0 data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)]", children: /* @__PURE__ */ jsx44(index_parts_exports14.Viewport, { className: "relative size-full overflow-hidden" }) })
+      children: /* @__PURE__ */ jsx45(index_parts_exports14.Popup, { className: "bg-popover text-popover-foreground ring-foreground/10 rounded-lg shadow ring-1 outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0 data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)]", children: /* @__PURE__ */ jsx45(index_parts_exports14.Viewport, { className: "relative size-full overflow-hidden" }) })
     }
   ) });
 }
@@ -54704,7 +55935,7 @@ function NavigationMenuLink3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx44(
+  return /* @__PURE__ */ jsx45(
     index_parts_exports14.Link,
     {
       "data-slot": "navigation-menu-link",
@@ -54721,7 +55952,7 @@ function NavigationMenuIndicator({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx44(
+  return /* @__PURE__ */ jsx45(
     index_parts_exports14.Icon,
     {
       "data-slot": "navigation-menu-indicator",
@@ -54730,7 +55961,7 @@ function NavigationMenuIndicator({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx44("div", { className: "bg-border rounded-tl-sm shadow-md relative top-[60%] h-2 w-2 rotate-45" })
+      children: /* @__PURE__ */ jsx45("div", { className: "bg-border rounded-tl-sm shadow-md relative top-[60%] h-2 w-2 rotate-45" })
     }
   );
 }
@@ -54738,9 +55969,9 @@ __name(NavigationMenuIndicator, "NavigationMenuIndicator");
 
 // ../packages/ui/src/pagination.tsx
 import "react";
-import { jsx as jsx45, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx46, jsxs as jsxs20 } from "react/jsx-runtime";
 function Pagination({ className, ...props }) {
-  return /* @__PURE__ */ jsx45(
+  return /* @__PURE__ */ jsx46(
     "nav",
     {
       role: "navigation",
@@ -54756,7 +55987,7 @@ function PaginationContent({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx45(
+  return /* @__PURE__ */ jsx46(
     "ul",
     {
       "data-slot": "pagination-content",
@@ -54767,7 +55998,7 @@ function PaginationContent({
 }
 __name(PaginationContent, "PaginationContent");
 function PaginationItem({ ...props }) {
-  return /* @__PURE__ */ jsx45("li", { "data-slot": "pagination-item", ...props });
+  return /* @__PURE__ */ jsx46("li", { "data-slot": "pagination-item", ...props });
 }
 __name(PaginationItem, "PaginationItem");
 function PaginationLink({
@@ -54776,14 +56007,14 @@ function PaginationLink({
   size: size4 = "icon",
   ...props
 }) {
-  return /* @__PURE__ */ jsx45(
+  return /* @__PURE__ */ jsx46(
     Button3,
     {
       variant: isActive ? "outline" : "ghost",
       size: size4,
       className: cn(className),
       nativeButton: false,
-      render: /* @__PURE__ */ jsx45(
+      render: /* @__PURE__ */ jsx46(
         "a",
         {
           "aria-current": isActive ? "page" : void 0,
@@ -54809,8 +56040,8 @@ function PaginationPrevious({
       className: cn("pl-1.5!", className),
       ...props,
       children: [
-        /* @__PURE__ */ jsx45(ChevronLeft, { "data-icon": "inline-start", className: "cn-rtl-flip" }),
-        /* @__PURE__ */ jsx45("span", { className: "hidden sm:block", children: text })
+        /* @__PURE__ */ jsx46(ChevronLeft, { "data-icon": "inline-start", className: "cn-rtl-flip" }),
+        /* @__PURE__ */ jsx46("span", { className: "hidden sm:block", children: text })
       ]
     }
   );
@@ -54829,8 +56060,8 @@ function PaginationNext({
       className: cn("pr-1.5!", className),
       ...props,
       children: [
-        /* @__PURE__ */ jsx45("span", { className: "hidden sm:block", children: text }),
-        /* @__PURE__ */ jsx45(ChevronRight, { "data-icon": "inline-end", className: "cn-rtl-flip" })
+        /* @__PURE__ */ jsx46("span", { className: "hidden sm:block", children: text }),
+        /* @__PURE__ */ jsx46(ChevronRight, { "data-icon": "inline-end", className: "cn-rtl-flip" })
       ]
     }
   );
@@ -54851,8 +56082,8 @@ function PaginationEllipsis({
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsx45(Ellipsis, {}),
-        /* @__PURE__ */ jsx45("span", { className: "sr-only", children: "More pages" })
+        /* @__PURE__ */ jsx46(Ellipsis, {}),
+        /* @__PURE__ */ jsx46("span", { className: "sr-only", children: "More pages" })
       ]
     }
   );
@@ -54861,13 +56092,13 @@ __name(PaginationEllipsis, "PaginationEllipsis");
 
 // ../packages/ui/src/popover.tsx
 import "react";
-import { jsx as jsx46 } from "react/jsx-runtime";
+import { jsx as jsx47 } from "react/jsx-runtime";
 function Popover({ ...props }) {
-  return /* @__PURE__ */ jsx46(index_parts_exports15.Root, { "data-slot": "popover", ...props });
+  return /* @__PURE__ */ jsx47(index_parts_exports15.Root, { "data-slot": "popover", ...props });
 }
 __name(Popover, "Popover");
 function PopoverTrigger3({ ...props }) {
-  return /* @__PURE__ */ jsx46(index_parts_exports15.Trigger, { "data-slot": "popover-trigger", ...props });
+  return /* @__PURE__ */ jsx47(index_parts_exports15.Trigger, { "data-slot": "popover-trigger", ...props });
 }
 __name(PopoverTrigger3, "PopoverTrigger");
 function PopoverContent({
@@ -54878,7 +56109,7 @@ function PopoverContent({
   sideOffset = 4,
   ...props
 }) {
-  return /* @__PURE__ */ jsx46(index_parts_exports15.Portal, { children: /* @__PURE__ */ jsx46(
+  return /* @__PURE__ */ jsx47(index_parts_exports15.Portal, { children: /* @__PURE__ */ jsx47(
     index_parts_exports15.Positioner,
     {
       align,
@@ -54886,7 +56117,7 @@ function PopoverContent({
       side,
       sideOffset,
       className: "isolate z-50",
-      children: /* @__PURE__ */ jsx46(
+      children: /* @__PURE__ */ jsx47(
         index_parts_exports15.Popup,
         {
           "data-slot": "popover-content",
@@ -54902,7 +56133,7 @@ function PopoverContent({
 }
 __name(PopoverContent, "PopoverContent");
 function PopoverHeader({ className, ...props }) {
-  return /* @__PURE__ */ jsx46(
+  return /* @__PURE__ */ jsx47(
     "div",
     {
       "data-slot": "popover-header",
@@ -54913,7 +56144,7 @@ function PopoverHeader({ className, ...props }) {
 }
 __name(PopoverHeader, "PopoverHeader");
 function PopoverTitle3({ className, ...props }) {
-  return /* @__PURE__ */ jsx46(
+  return /* @__PURE__ */ jsx47(
     index_parts_exports15.Title,
     {
       "data-slot": "popover-title",
@@ -54927,7 +56158,7 @@ function PopoverDescription3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx46(
+  return /* @__PURE__ */ jsx47(
     index_parts_exports15.Description,
     {
       "data-slot": "popover-description",
@@ -54939,7 +56170,7 @@ function PopoverDescription3({
 __name(PopoverDescription3, "PopoverDescription");
 
 // ../packages/ui/src/progress.tsx
-import { jsx as jsx47, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx48, jsxs as jsxs21 } from "react/jsx-runtime";
 function Progress({
   className,
   children,
@@ -54955,14 +56186,14 @@ function Progress({
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsx47(ProgressTrack3, { children: /* @__PURE__ */ jsx47(ProgressIndicator3, {}) })
+        /* @__PURE__ */ jsx48(ProgressTrack3, { children: /* @__PURE__ */ jsx48(ProgressIndicator3, {}) })
       ]
     }
   );
 }
 __name(Progress, "Progress");
 function ProgressTrack3({ className, ...props }) {
-  return /* @__PURE__ */ jsx47(
+  return /* @__PURE__ */ jsx48(
     index_parts_exports17.Track,
     {
       className: cn(
@@ -54979,7 +56210,7 @@ function ProgressIndicator3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx47(
+  return /* @__PURE__ */ jsx48(
     index_parts_exports17.Indicator,
     {
       "data-slot": "progress-indicator",
@@ -54990,7 +56221,7 @@ function ProgressIndicator3({
 }
 __name(ProgressIndicator3, "ProgressIndicator");
 function ProgressLabel3({ className, ...props }) {
-  return /* @__PURE__ */ jsx47(
+  return /* @__PURE__ */ jsx48(
     index_parts_exports17.Label,
     {
       className: cn("text-sm font-medium", className),
@@ -55001,7 +56232,7 @@ function ProgressLabel3({ className, ...props }) {
 }
 __name(ProgressLabel3, "ProgressLabel");
 function ProgressValue3({ className, ...props }) {
-  return /* @__PURE__ */ jsx47(
+  return /* @__PURE__ */ jsx48(
     index_parts_exports17.Value,
     {
       className: cn(
@@ -55016,9 +56247,9 @@ function ProgressValue3({ className, ...props }) {
 __name(ProgressValue3, "ProgressValue");
 
 // ../packages/ui/src/radio-group.tsx
-import { jsx as jsx48 } from "react/jsx-runtime";
+import { jsx as jsx49 } from "react/jsx-runtime";
 function RadioGroup3({ className, ...props }) {
-  return /* @__PURE__ */ jsx48(
+  return /* @__PURE__ */ jsx49(
     RadioGroup,
     {
       "data-slot": "radio-group",
@@ -55029,7 +56260,7 @@ function RadioGroup3({ className, ...props }) {
 }
 __name(RadioGroup3, "RadioGroup");
 function RadioGroupItem({ className, ...props }) {
-  return /* @__PURE__ */ jsx48(
+  return /* @__PURE__ */ jsx49(
     index_parts_exports18.Root,
     {
       "data-slot": "radio-group-item",
@@ -55038,12 +56269,12 @@ function RadioGroupItem({ className, ...props }) {
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx48(
+      children: /* @__PURE__ */ jsx49(
         index_parts_exports18.Indicator,
         {
           "data-slot": "radio-group-indicator",
           className: "flex size-4 items-center justify-center",
-          children: /* @__PURE__ */ jsx48("span", { className: "bg-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full" })
+          children: /* @__PURE__ */ jsx49("span", { className: "bg-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full" })
         }
       )
     }
@@ -56982,12 +58213,12 @@ __name($t, "$t");
 $t.displayName = "Separator";
 
 // ../packages/ui/src/resizable.tsx
-import { jsx as jsx49 } from "react/jsx-runtime";
+import { jsx as jsx50 } from "react/jsx-runtime";
 function ResizablePanelGroup({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx49(
+  return /* @__PURE__ */ jsx50(
     Tt2,
     {
       "data-slot": "resizable-panel-group",
@@ -57001,7 +58232,7 @@ function ResizablePanelGroup({
 }
 __name(ResizablePanelGroup, "ResizablePanelGroup");
 function ResizablePanel({ ...props }) {
-  return /* @__PURE__ */ jsx49(_t2, { "data-slot": "resizable-panel", ...props });
+  return /* @__PURE__ */ jsx50(_t2, { "data-slot": "resizable-panel", ...props });
 }
 __name(ResizablePanel, "ResizablePanel");
 function ResizableHandle({
@@ -57009,7 +58240,7 @@ function ResizableHandle({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx49(
+  return /* @__PURE__ */ jsx50(
     $t,
     {
       "data-slot": "resizable-handle",
@@ -57018,14 +58249,14 @@ function ResizableHandle({
         className
       ),
       ...props,
-      children: withHandle && /* @__PURE__ */ jsx49("div", { className: "bg-border h-6 w-1 rounded-lg z-10 flex shrink-0" })
+      children: withHandle && /* @__PURE__ */ jsx50("div", { className: "bg-border h-6 w-1 rounded-lg z-10 flex shrink-0" })
     }
   );
 }
 __name(ResizableHandle, "ResizableHandle");
 
 // ../packages/ui/src/scroll-area.tsx
-import { jsx as jsx50, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx51, jsxs as jsxs22 } from "react/jsx-runtime";
 function ScrollArea({
   className,
   children,
@@ -57038,7 +58269,7 @@ function ScrollArea({
       className: cn("relative", className),
       ...props,
       children: [
-        /* @__PURE__ */ jsx50(
+        /* @__PURE__ */ jsx51(
           index_parts_exports19.Viewport,
           {
             "data-slot": "scroll-area-viewport",
@@ -57046,8 +58277,8 @@ function ScrollArea({
             children
           }
         ),
-        /* @__PURE__ */ jsx50(ScrollBar, {}),
-        /* @__PURE__ */ jsx50(index_parts_exports19.Corner, {})
+        /* @__PURE__ */ jsx51(ScrollBar, {}),
+        /* @__PURE__ */ jsx51(index_parts_exports19.Corner, {})
       ]
     }
   );
@@ -57058,7 +58289,7 @@ function ScrollBar({
   orientation = "vertical",
   ...props
 }) {
-  return /* @__PURE__ */ jsx50(
+  return /* @__PURE__ */ jsx51(
     index_parts_exports19.Scrollbar,
     {
       "data-slot": "scroll-area-scrollbar",
@@ -57069,7 +58300,7 @@ function ScrollBar({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx50(
+      children: /* @__PURE__ */ jsx51(
         index_parts_exports19.Thumb,
         {
           "data-slot": "scroll-area-thumb",
@@ -57083,10 +58314,10 @@ __name(ScrollBar, "ScrollBar");
 
 // ../packages/ui/src/select.tsx
 import "react";
-import { jsx as jsx51, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx52, jsxs as jsxs23 } from "react/jsx-runtime";
 var Select2 = index_parts_exports20.Root;
 function SelectGroup3({ className, ...props }) {
-  return /* @__PURE__ */ jsx51(
+  return /* @__PURE__ */ jsx52(
     index_parts_exports20.Group,
     {
       "data-slot": "select-group",
@@ -57097,7 +58328,7 @@ function SelectGroup3({ className, ...props }) {
 }
 __name(SelectGroup3, "SelectGroup");
 function SelectValue3({ className, ...props }) {
-  return /* @__PURE__ */ jsx51(
+  return /* @__PURE__ */ jsx52(
     index_parts_exports20.Value,
     {
       "data-slot": "select-value",
@@ -57125,10 +58356,10 @@ function SelectTrigger3({
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsx51(
+        /* @__PURE__ */ jsx52(
           index_parts_exports20.Icon,
           {
-            render: /* @__PURE__ */ jsx51(ChevronDown, { className: "pointer-events-none size-4 text-muted-foreground" })
+            render: /* @__PURE__ */ jsx52(ChevronDown, { className: "pointer-events-none size-4 text-muted-foreground" })
           }
         )
       ]
@@ -57146,7 +58377,7 @@ function SelectContent({
   alignItemWithTrigger = true,
   ...props
 }) {
-  return /* @__PURE__ */ jsx51(index_parts_exports20.Portal, { children: /* @__PURE__ */ jsx51(
+  return /* @__PURE__ */ jsx52(index_parts_exports20.Portal, { children: /* @__PURE__ */ jsx52(
     index_parts_exports20.Positioner,
     {
       side,
@@ -57166,9 +58397,9 @@ function SelectContent({
           ),
           ...props,
           children: [
-            /* @__PURE__ */ jsx51(SelectScrollUpButton, {}),
-            /* @__PURE__ */ jsx51(index_parts_exports20.List, { children }),
-            /* @__PURE__ */ jsx51(SelectScrollDownButton, {})
+            /* @__PURE__ */ jsx52(SelectScrollUpButton, {}),
+            /* @__PURE__ */ jsx52(index_parts_exports20.List, { children }),
+            /* @__PURE__ */ jsx52(SelectScrollDownButton, {})
           ]
         }
       )
@@ -57180,7 +58411,7 @@ function SelectLabel3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx51(
+  return /* @__PURE__ */ jsx52(
     index_parts_exports20.GroupLabel,
     {
       "data-slot": "select-label",
@@ -57205,12 +58436,12 @@ function SelectItem3({
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsx51(index_parts_exports20.ItemText, { className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap", children }),
-        /* @__PURE__ */ jsx51(
+        /* @__PURE__ */ jsx52(index_parts_exports20.ItemText, { className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap", children }),
+        /* @__PURE__ */ jsx52(
           index_parts_exports20.ItemIndicator,
           {
-            render: /* @__PURE__ */ jsx51("span", { className: "pointer-events-none absolute right-2 flex size-4 items-center justify-center" }),
-            children: /* @__PURE__ */ jsx51(Check, { className: "pointer-events-none" })
+            render: /* @__PURE__ */ jsx52("span", { className: "pointer-events-none absolute right-2 flex size-4 items-center justify-center" }),
+            children: /* @__PURE__ */ jsx52(Check, { className: "pointer-events-none" })
           }
         )
       ]
@@ -57222,7 +58453,7 @@ function SelectSeparator2({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx51(
+  return /* @__PURE__ */ jsx52(
     index_parts_exports20.Separator,
     {
       "data-slot": "select-separator",
@@ -57236,7 +58467,7 @@ function SelectScrollUpButton({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx51(
+  return /* @__PURE__ */ jsx52(
     index_parts_exports20.ScrollUpArrow,
     {
       "data-slot": "select-scroll-up-button",
@@ -57245,7 +58476,7 @@ function SelectScrollUpButton({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx51(ChevronUp, {})
+      children: /* @__PURE__ */ jsx52(ChevronUp, {})
     }
   );
 }
@@ -57254,7 +58485,7 @@ function SelectScrollDownButton({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx51(
+  return /* @__PURE__ */ jsx52(
     index_parts_exports20.ScrollDownArrow,
     {
       "data-slot": "select-scroll-down-button",
@@ -57263,7 +58494,7 @@ function SelectScrollDownButton({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx51(ChevronDown, {})
+      children: /* @__PURE__ */ jsx52(ChevronDown, {})
     }
   );
 }
@@ -57271,25 +58502,25 @@ __name(SelectScrollDownButton, "SelectScrollDownButton");
 
 // ../packages/ui/src/sheet.tsx
 import "react";
-import { jsx as jsx52, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx53, jsxs as jsxs24 } from "react/jsx-runtime";
 function Sheet({ ...props }) {
-  return /* @__PURE__ */ jsx52(index_parts_exports.Root, { "data-slot": "sheet", ...props });
+  return /* @__PURE__ */ jsx53(index_parts_exports.Root, { "data-slot": "sheet", ...props });
 }
 __name(Sheet, "Sheet");
 function SheetTrigger({ ...props }) {
-  return /* @__PURE__ */ jsx52(index_parts_exports.Trigger, { "data-slot": "sheet-trigger", ...props });
+  return /* @__PURE__ */ jsx53(index_parts_exports.Trigger, { "data-slot": "sheet-trigger", ...props });
 }
 __name(SheetTrigger, "SheetTrigger");
 function SheetClose({ ...props }) {
-  return /* @__PURE__ */ jsx52(index_parts_exports.Close, { "data-slot": "sheet-close", ...props });
+  return /* @__PURE__ */ jsx53(index_parts_exports.Close, { "data-slot": "sheet-close", ...props });
 }
 __name(SheetClose, "SheetClose");
 function SheetPortal({ ...props }) {
-  return /* @__PURE__ */ jsx52(index_parts_exports.Portal, { "data-slot": "sheet-portal", ...props });
+  return /* @__PURE__ */ jsx53(index_parts_exports.Portal, { "data-slot": "sheet-portal", ...props });
 }
 __name(SheetPortal, "SheetPortal");
 function SheetOverlay({ className, ...props }) {
-  return /* @__PURE__ */ jsx52(
+  return /* @__PURE__ */ jsx53(
     index_parts_exports.Backdrop,
     {
       "data-slot": "sheet-overlay",
@@ -57310,7 +58541,7 @@ function SheetContent({
   ...props
 }) {
   return /* @__PURE__ */ jsxs24(SheetPortal, { children: [
-    /* @__PURE__ */ jsx52(SheetOverlay, {}),
+    /* @__PURE__ */ jsx53(SheetOverlay, {}),
     /* @__PURE__ */ jsxs24(
       index_parts_exports.Popup,
       {
@@ -57327,7 +58558,7 @@ function SheetContent({
             index_parts_exports.Close,
             {
               "data-slot": "sheet-close",
-              render: /* @__PURE__ */ jsx52(
+              render: /* @__PURE__ */ jsx53(
                 Button3,
                 {
                   variant: "ghost",
@@ -57336,8 +58567,8 @@ function SheetContent({
                 }
               ),
               children: [
-                /* @__PURE__ */ jsx52(X, {}),
-                /* @__PURE__ */ jsx52("span", { className: "sr-only", children: "Close" })
+                /* @__PURE__ */ jsx53(X, {}),
+                /* @__PURE__ */ jsx53("span", { className: "sr-only", children: "Close" })
               ]
             }
           )
@@ -57348,7 +58579,7 @@ function SheetContent({
 }
 __name(SheetContent, "SheetContent");
 function SheetHeader({ className, ...props }) {
-  return /* @__PURE__ */ jsx52(
+  return /* @__PURE__ */ jsx53(
     "div",
     {
       "data-slot": "sheet-header",
@@ -57359,7 +58590,7 @@ function SheetHeader({ className, ...props }) {
 }
 __name(SheetHeader, "SheetHeader");
 function SheetFooter({ className, ...props }) {
-  return /* @__PURE__ */ jsx52(
+  return /* @__PURE__ */ jsx53(
     "div",
     {
       "data-slot": "sheet-footer",
@@ -57370,7 +58601,7 @@ function SheetFooter({ className, ...props }) {
 }
 __name(SheetFooter, "SheetFooter");
 function SheetTitle({ className, ...props }) {
-  return /* @__PURE__ */ jsx52(
+  return /* @__PURE__ */ jsx53(
     index_parts_exports.Title,
     {
       "data-slot": "sheet-title",
@@ -57387,7 +58618,7 @@ function SheetDescription({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx52(
+  return /* @__PURE__ */ jsx53(
     index_parts_exports.Description,
     {
       "data-slot": "sheet-description",
@@ -57420,9 +58651,9 @@ function useIsMobile() {
 __name(useIsMobile, "useIsMobile");
 
 // ../packages/ui/src/skeleton.tsx
-import { jsx as jsx53 } from "react/jsx-runtime";
+import { jsx as jsx54 } from "react/jsx-runtime";
 function Skeleton({ className, ...props }) {
-  return /* @__PURE__ */ jsx53(
+  return /* @__PURE__ */ jsx54(
     "div",
     {
       "data-slot": "skeleton",
@@ -57435,12 +58666,12 @@ __name(Skeleton, "Skeleton");
 
 // ../packages/ui/src/tooltip.tsx
 import * as React426 from "react";
-import { jsx as jsx54, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx55, jsxs as jsxs25 } from "react/jsx-runtime";
 function TooltipProvider3({
   delay = 150,
   ...props
 }) {
-  return /* @__PURE__ */ jsx54(
+  return /* @__PURE__ */ jsx55(
     index_parts_exports23.Provider,
     {
       "data-slot": "tooltip-provider",
@@ -57461,17 +58692,17 @@ function Tooltip({
   ...props
 }) {
   if (title === void 0) {
-    return /* @__PURE__ */ jsx54(index_parts_exports23.Root, { "data-slot": "tooltip", ...props, children });
+    return /* @__PURE__ */ jsx55(index_parts_exports23.Root, { "data-slot": "tooltip", ...props, children });
   }
   return /* @__PURE__ */ jsxs25(index_parts_exports23.Root, { "data-slot": "tooltip", ...props, children: [
-    /* @__PURE__ */ jsx54(
+    /* @__PURE__ */ jsx55(
       TooltipTrigger3,
       {
         delay,
-        render: React426.isValidElement(children) ? children : /* @__PURE__ */ jsx54("span", { children })
+        render: React426.isValidElement(children) ? children : /* @__PURE__ */ jsx55("span", { children })
       }
     ),
-    /* @__PURE__ */ jsx54(
+    /* @__PURE__ */ jsx55(
       TooltipContent,
       {
         side,
@@ -57485,7 +58716,7 @@ function Tooltip({
 }
 __name(Tooltip, "Tooltip");
 function TooltipTrigger3({ delay = 150, ...props }) {
-  return /* @__PURE__ */ jsx54(
+  return /* @__PURE__ */ jsx55(
     index_parts_exports23.Trigger,
     {
       "data-slot": "tooltip-trigger",
@@ -57504,7 +58735,7 @@ function TooltipContent({
   children,
   ...props
 }) {
-  return /* @__PURE__ */ jsx54(index_parts_exports23.Portal, { children: /* @__PURE__ */ jsx54(
+  return /* @__PURE__ */ jsx55(index_parts_exports23.Portal, { children: /* @__PURE__ */ jsx55(
     index_parts_exports23.Positioner,
     {
       align,
@@ -57512,7 +58743,7 @@ function TooltipContent({
       side,
       sideOffset,
       className: "isolate z-50",
-      children: /* @__PURE__ */ jsx54(
+      children: /* @__PURE__ */ jsx55(
         index_parts_exports23.Popup,
         {
           "data-slot": "tooltip-content",
@@ -57530,7 +58761,7 @@ function TooltipContent({
 __name(TooltipContent, "TooltipContent");
 
 // ../packages/ui/src/sidebar.tsx
-import { jsx as jsx55, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx56, jsxs as jsxs26 } from "react/jsx-runtime";
 var SIDEBAR_COOKIE_NAME = "sidebar_state";
 var SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 var SIDEBAR_WIDTH = "16rem";
@@ -57597,7 +58828,7 @@ function SidebarProvider({
     }),
     [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
   );
-  return /* @__PURE__ */ jsx55(SidebarContext.Provider, { value: contextValue, children: /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(SidebarContext.Provider, { value: contextValue, children: /* @__PURE__ */ jsx56(
     "div",
     {
       "data-slot": "sidebar-wrapper",
@@ -57627,7 +58858,7 @@ function Sidebar({
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
   if (collapsible === "none") {
-    return /* @__PURE__ */ jsx55(
+    return /* @__PURE__ */ jsx56(
       "div",
       {
         "data-slot": "sidebar",
@@ -57641,7 +58872,7 @@ function Sidebar({
     );
   }
   if (isMobile) {
-    return /* @__PURE__ */ jsx55(Sheet, { open: openMobile, onOpenChange: setOpenMobile, ...props, children: /* @__PURE__ */ jsxs26(
+    return /* @__PURE__ */ jsx56(Sheet, { open: openMobile, onOpenChange: setOpenMobile, ...props, children: /* @__PURE__ */ jsxs26(
       SheetContent,
       {
         dir,
@@ -57655,10 +58886,10 @@ function Sidebar({
         side,
         children: [
           /* @__PURE__ */ jsxs26(SheetHeader, { className: "sr-only", children: [
-            /* @__PURE__ */ jsx55(SheetTitle, { children: "Sidebar" }),
-            /* @__PURE__ */ jsx55(SheetDescription, { children: "Displays the mobile sidebar." })
+            /* @__PURE__ */ jsx56(SheetTitle, { children: "Sidebar" }),
+            /* @__PURE__ */ jsx56(SheetDescription, { children: "Displays the mobile sidebar." })
           ] }),
-          /* @__PURE__ */ jsx55("div", { className: "flex h-full w-full flex-col", children })
+          /* @__PURE__ */ jsx56("div", { className: "flex h-full w-full flex-col", children })
         ]
       }
     ) });
@@ -57673,7 +58904,7 @@ function Sidebar({
       "data-side": side,
       "data-slot": "sidebar",
       children: [
-        /* @__PURE__ */ jsx55(
+        /* @__PURE__ */ jsx56(
           "div",
           {
             "data-slot": "sidebar-gap",
@@ -57685,7 +58916,7 @@ function Sidebar({
             )
           }
         ),
-        /* @__PURE__ */ jsx55(
+        /* @__PURE__ */ jsx56(
           "div",
           {
             "data-slot": "sidebar-container",
@@ -57697,7 +58928,7 @@ function Sidebar({
               className
             ),
             ...props,
-            children: /* @__PURE__ */ jsx55(
+            children: /* @__PURE__ */ jsx56(
               "div",
               {
                 "data-sidebar": "sidebar",
@@ -57733,8 +58964,8 @@ function SidebarTrigger({
       },
       ...props,
       children: [
-        /* @__PURE__ */ jsx55(PanelLeft, { className: "cn-rtl-flip" }),
-        /* @__PURE__ */ jsx55("span", { className: "sr-only", children: "Toggle Sidebar" })
+        /* @__PURE__ */ jsx56(PanelLeft, { className: "cn-rtl-flip" }),
+        /* @__PURE__ */ jsx56("span", { className: "sr-only", children: "Toggle Sidebar" })
       ]
     }
   );
@@ -57742,7 +58973,7 @@ function SidebarTrigger({
 __name(SidebarTrigger, "SidebarTrigger");
 function SidebarRail({ className, ...props }) {
   const { toggleSidebar } = useSidebar();
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "button",
     {
       "data-sidebar": "rail",
@@ -57766,7 +58997,7 @@ function SidebarRail({ className, ...props }) {
 }
 __name(SidebarRail, "SidebarRail");
 function SidebarInset({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "main",
     {
       "data-slot": "sidebar-inset",
@@ -57783,7 +59014,7 @@ function SidebarInput({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     Input3,
     {
       "data-slot": "sidebar-input",
@@ -57795,7 +59026,7 @@ function SidebarInput({
 }
 __name(SidebarInput, "SidebarInput");
 function SidebarHeader({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "div",
     {
       "data-slot": "sidebar-header",
@@ -57807,7 +59038,7 @@ function SidebarHeader({ className, ...props }) {
 }
 __name(SidebarHeader, "SidebarHeader");
 function SidebarFooter({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "div",
     {
       "data-slot": "sidebar-footer",
@@ -57822,7 +59053,7 @@ function SidebarSeparator({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     Separator2,
     {
       "data-slot": "sidebar-separator",
@@ -57834,7 +59065,7 @@ function SidebarSeparator({
 }
 __name(SidebarSeparator, "SidebarSeparator");
 function SidebarContent({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "div",
     {
       "data-slot": "sidebar-content",
@@ -57849,7 +59080,7 @@ function SidebarContent({ className, ...props }) {
 }
 __name(SidebarContent, "SidebarContent");
 function SidebarGroup({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "div",
     {
       "data-slot": "sidebar-group",
@@ -57912,7 +59143,7 @@ function SidebarGroupContent({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "div",
     {
       "data-slot": "sidebar-group-content",
@@ -57924,7 +59155,7 @@ function SidebarGroupContent({
 }
 __name(SidebarGroupContent, "SidebarGroupContent");
 function SidebarMenu({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "ul",
     {
       "data-slot": "sidebar-menu",
@@ -57936,7 +59167,7 @@ function SidebarMenu({ className, ...props }) {
 }
 __name(SidebarMenu, "SidebarMenu");
 function SidebarMenuItem({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "li",
     {
       "data-slot": "sidebar-menu-item",
@@ -57985,7 +59216,7 @@ function SidebarMenuButton({
       },
       props
     ),
-    render: !tooltip ? render : /* @__PURE__ */ jsx55(TooltipTrigger3, { render }),
+    render: !tooltip ? render : /* @__PURE__ */ jsx56(TooltipTrigger3, { render }),
     state: {
       slot: "sidebar-menu-button",
       sidebar: "menu-button",
@@ -58003,7 +59234,7 @@ function SidebarMenuButton({
   }
   return /* @__PURE__ */ jsxs26(Tooltip, { children: [
     comp,
-    /* @__PURE__ */ jsx55(
+    /* @__PURE__ */ jsx56(
       TooltipContent,
       {
         side: "right",
@@ -58045,7 +59276,7 @@ function SidebarMenuBadge({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "div",
     {
       "data-slot": "sidebar-menu-badge",
@@ -58075,14 +59306,14 @@ function SidebarMenuSkeleton({
       className: cn("h-8 gap-2 rounded-md px-2 flex items-center", className),
       ...props,
       children: [
-        showIcon && /* @__PURE__ */ jsx55(
+        showIcon && /* @__PURE__ */ jsx56(
           Skeleton,
           {
             className: "size-4 rounded-md",
             "data-sidebar": "menu-skeleton-icon"
           }
         ),
-        /* @__PURE__ */ jsx55(
+        /* @__PURE__ */ jsx56(
           Skeleton,
           {
             className: "h-4 max-w-(--skeleton-width) flex-1",
@@ -58098,7 +59329,7 @@ function SidebarMenuSkeleton({
 }
 __name(SidebarMenuSkeleton, "SidebarMenuSkeleton");
 function SidebarMenuSub({ className, ...props }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "ul",
     {
       "data-slot": "sidebar-menu-sub",
@@ -58116,7 +59347,7 @@ function SidebarMenuSubItem({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx55(
+  return /* @__PURE__ */ jsx56(
     "li",
     {
       "data-slot": "sidebar-menu-sub-item",
@@ -58157,9 +59388,9 @@ function SidebarMenuSubButton({
 __name(SidebarMenuSubButton, "SidebarMenuSubButton");
 
 // ../packages/ui/src/spinner.tsx
-import { jsx as jsx56 } from "react/jsx-runtime";
+import { jsx as jsx57 } from "react/jsx-runtime";
 function Spinner({ className, ...props }) {
-  return /* @__PURE__ */ jsx56(
+  return /* @__PURE__ */ jsx57(
     LoaderCircle,
     {
       "data-slot": "spinner",
@@ -58173,13 +59404,13 @@ function Spinner({ className, ...props }) {
 __name(Spinner, "Spinner");
 
 // ../packages/ui/src/switch.tsx
-import { jsx as jsx57 } from "react/jsx-runtime";
+import { jsx as jsx58 } from "react/jsx-runtime";
 function Switch({
   className,
   size: size4 = "default",
   ...props
 }) {
-  return /* @__PURE__ */ jsx57(
+  return /* @__PURE__ */ jsx58(
     index_parts_exports21.Root,
     {
       "data-slot": "switch",
@@ -58189,7 +59420,7 @@ function Switch({
         className
       ),
       ...props,
-      children: /* @__PURE__ */ jsx57(
+      children: /* @__PURE__ */ jsx58(
         index_parts_exports21.Thumb,
         {
           "data-slot": "switch-thumb",
@@ -58203,14 +59434,14 @@ __name(Switch, "Switch");
 
 // ../packages/ui/src/table.tsx
 import "react";
-import { jsx as jsx58 } from "react/jsx-runtime";
+import { jsx as jsx59 } from "react/jsx-runtime";
 function Table({ className, ...props }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "div",
     {
       "data-slot": "table-container",
       className: "relative w-full overflow-x-auto",
-      children: /* @__PURE__ */ jsx58(
+      children: /* @__PURE__ */ jsx59(
         "table",
         {
           "data-slot": "table",
@@ -58223,7 +59454,7 @@ function Table({ className, ...props }) {
 }
 __name(Table, "Table");
 function TableHeader({ className, ...props }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "thead",
     {
       "data-slot": "table-header",
@@ -58234,7 +59465,7 @@ function TableHeader({ className, ...props }) {
 }
 __name(TableHeader, "TableHeader");
 function TableBody({ className, ...props }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "tbody",
     {
       "data-slot": "table-body",
@@ -58245,7 +59476,7 @@ function TableBody({ className, ...props }) {
 }
 __name(TableBody, "TableBody");
 function TableFooter({ className, ...props }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "tfoot",
     {
       "data-slot": "table-footer",
@@ -58259,7 +59490,7 @@ function TableFooter({ className, ...props }) {
 }
 __name(TableFooter, "TableFooter");
 function TableRow({ className, ...props }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "tr",
     {
       "data-slot": "table-row",
@@ -58273,7 +59504,7 @@ function TableRow({ className, ...props }) {
 }
 __name(TableRow, "TableRow");
 function TableHead({ className, ...props }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "th",
     {
       "data-slot": "table-head",
@@ -58287,7 +59518,7 @@ function TableHead({ className, ...props }) {
 }
 __name(TableHead, "TableHead");
 function TableCell({ className, ...props }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "td",
     {
       "data-slot": "table-cell",
@@ -58304,7 +59535,7 @@ function TableCaption({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx59(
     "caption",
     {
       "data-slot": "table-caption",
@@ -58317,18 +59548,18 @@ __name(TableCaption, "TableCaption");
 
 // ../packages/ui/src/toast.tsx
 import "react";
-import { jsx as jsx59, jsxs as jsxs27 } from "react/jsx-runtime";
+import { jsx as jsx60, jsxs as jsxs27 } from "react/jsx-runtime";
 var toast = index_parts_exports22.createToastManager();
 function ToastProvider3({ ...props }) {
-  return /* @__PURE__ */ jsx59(index_parts_exports22.Provider, { ...props });
+  return /* @__PURE__ */ jsx60(index_parts_exports22.Provider, { ...props });
 }
 __name(ToastProvider3, "ToastProvider");
 function ToastPortal3({ ...props }) {
-  return /* @__PURE__ */ jsx59(index_parts_exports22.Portal, { "data-slot": "toast-portal", ...props });
+  return /* @__PURE__ */ jsx60(index_parts_exports22.Portal, { "data-slot": "toast-portal", ...props });
 }
 __name(ToastPortal3, "ToastPortal");
 function ToastViewport3({ className, ...props }) {
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     index_parts_exports22.Viewport,
     {
       "data-slot": "toast-viewport",
@@ -58342,7 +59573,7 @@ function ToastViewport3({ className, ...props }) {
 }
 __name(ToastViewport3, "ToastViewport");
 function Toast({ className, ...props }) {
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     index_parts_exports22.Root,
     {
       "data-slot": "toast",
@@ -58370,7 +59601,7 @@ function Toast({ className, ...props }) {
 }
 __name(Toast, "Toast");
 function ToastContent3({ className, ...props }) {
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     index_parts_exports22.Content,
     {
       "data-slot": "toast-content",
@@ -58384,7 +59615,7 @@ function ToastContent3({ className, ...props }) {
 }
 __name(ToastContent3, "ToastContent");
 function ToastTitle3({ className, ...props }) {
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     index_parts_exports22.Title,
     {
       "data-slot": "toast-title",
@@ -58398,7 +59629,7 @@ function ToastDescription3({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     index_parts_exports22.Description,
     {
       "data-slot": "toast-description",
@@ -58410,10 +59641,10 @@ function ToastDescription3({
 __name(ToastDescription3, "ToastDescription");
 function ToastAction3({
   className,
-  render = /* @__PURE__ */ jsx59(Button3, { variant: "outline", size: "sm" }),
+  render = /* @__PURE__ */ jsx60(Button3, { variant: "outline", size: "sm" }),
   ...props
 }) {
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     index_parts_exports22.Action,
     {
       "data-slot": "toast-action",
@@ -58427,10 +59658,10 @@ __name(ToastAction3, "ToastAction");
 function ToastClose3({
   className,
   children,
-  render = /* @__PURE__ */ jsx59(Button3, { variant: "ghost", size: "icon-sm" }),
+  render = /* @__PURE__ */ jsx60(Button3, { variant: "ghost", size: "icon-sm" }),
   ...props
 }) {
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     index_parts_exports22.Close,
     {
       "data-slot": "toast-close",
@@ -58441,7 +59672,7 @@ function ToastClose3({
         className
       ),
       ...props,
-      children: children ?? /* @__PURE__ */ jsx59(X, { "aria-hidden": "true" })
+      children: children ?? /* @__PURE__ */ jsx60(X, { "aria-hidden": "true" })
     }
   );
 }
@@ -58449,24 +59680,24 @@ __name(ToastClose3, "ToastClose");
 function ToastIcon({ type }) {
   let icon = null;
   if (type === "success") {
-    icon = /* @__PURE__ */ jsx59(CircleCheck, { "aria-hidden": "true" });
+    icon = /* @__PURE__ */ jsx60(CircleCheck, { "aria-hidden": "true" });
   }
   if (type === "info") {
-    icon = /* @__PURE__ */ jsx59(Info, { "aria-hidden": "true" });
+    icon = /* @__PURE__ */ jsx60(Info, { "aria-hidden": "true" });
   }
   if (type === "warning") {
-    icon = /* @__PURE__ */ jsx59(TriangleAlert, { "aria-hidden": "true" });
+    icon = /* @__PURE__ */ jsx60(TriangleAlert, { "aria-hidden": "true" });
   }
   if (type === "error") {
-    icon = /* @__PURE__ */ jsx59(OctagonX, { className: "text-destructive", "aria-hidden": "true" });
+    icon = /* @__PURE__ */ jsx60(OctagonX, { className: "text-destructive", "aria-hidden": "true" });
   }
   if (type === "loading") {
-    icon = /* @__PURE__ */ jsx59(LoaderCircle, { className: "animate-spin", "aria-hidden": "true" });
+    icon = /* @__PURE__ */ jsx60(LoaderCircle, { className: "animate-spin", "aria-hidden": "true" });
   }
   if (!icon) {
     return null;
   }
-  return /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsx60(
     "span",
     {
       "data-slot": "toast-icon",
@@ -58478,14 +59709,14 @@ function ToastIcon({ type }) {
 __name(ToastIcon, "ToastIcon");
 function ToastList() {
   const { toasts } = index_parts_exports22.useToastManager();
-  return toasts.map((toastItem) => /* @__PURE__ */ jsx59(Toast, { toast: toastItem, children: /* @__PURE__ */ jsxs27(ToastContent3, { children: [
-    /* @__PURE__ */ jsx59(ToastIcon, { type: toastItem.type }),
+  return toasts.map((toastItem) => /* @__PURE__ */ jsx60(Toast, { toast: toastItem, children: /* @__PURE__ */ jsxs27(ToastContent3, { children: [
+    /* @__PURE__ */ jsx60(ToastIcon, { type: toastItem.type }),
     /* @__PURE__ */ jsxs27("div", { className: "flex min-w-0 flex-1 flex-col gap-1", children: [
-      /* @__PURE__ */ jsx59(ToastTitle3, {}),
-      /* @__PURE__ */ jsx59(ToastDescription3, {})
+      /* @__PURE__ */ jsx60(ToastTitle3, {}),
+      /* @__PURE__ */ jsx60(ToastDescription3, {})
     ] }),
-    /* @__PURE__ */ jsx59(ToastAction3, {}),
-    /* @__PURE__ */ jsx59(ToastClose3, {})
+    /* @__PURE__ */ jsx60(ToastAction3, {}),
+    /* @__PURE__ */ jsx60(ToastClose3, {})
   ] }) }, toastItem.id));
 }
 __name(ToastList, "ToastList");
@@ -58496,7 +59727,7 @@ function Toaster({
 }) {
   return /* @__PURE__ */ jsxs27(ToastProvider3, { toastManager, ...props, children: [
     children,
-    /* @__PURE__ */ jsx59(ToastPortal3, { children: /* @__PURE__ */ jsx59(ToastViewport3, { children: /* @__PURE__ */ jsx59(ToastList, {}) }) })
+    /* @__PURE__ */ jsx60(ToastPortal3, { children: /* @__PURE__ */ jsx60(ToastViewport3, { children: /* @__PURE__ */ jsx60(ToastList, {}) }) })
   ] });
 }
 __name(Toaster, "Toaster");
@@ -58504,7 +59735,6 @@ var createToastManager2 = index_parts_exports22.createToastManager;
 var useToastManager2 = index_parts_exports22.useToastManager;
 
 // <stdin>
-globalThis.CCUI = src_exports;
 var stdin_default = src_exports;
 export {
   Accordion,
@@ -58546,7 +59776,7 @@ export {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
-  Calendar,
+  Calendar2 as Calendar,
   CalendarDayButton,
   Card,
   CardAction,
@@ -58586,6 +59816,7 @@ export {
   CommandInput,
   CommandItem,
   CommandList,
+  _e as CommandPrimitive,
   CommandSeparator,
   CommandShortcut,
   ConfirmDialog,
@@ -58660,6 +59891,7 @@ export {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
+  Icon2 as Icon,
   Input3 as Input,
   InputGroup,
   InputGroupAddon,
@@ -58818,6 +60050,7 @@ export {
   cn,
   createToastManager2 as createToastManager,
   stdin_default as default,
+  iconNames,
   navigationMenuTriggerStyle,
   tabsListVariants,
   toast,
@@ -58844,20 +60077,94 @@ lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
 lucide-react/dist/esm/context.mjs:
 lucide-react/dist/esm/Icon.mjs:
 lucide-react/dist/esm/createLucideIcon.mjs:
+lucide-react/dist/esm/icons/archive.mjs:
+lucide-react/dist/esm/icons/arrow-down.mjs:
+lucide-react/dist/esm/icons/arrow-left.mjs:
+lucide-react/dist/esm/icons/arrow-right.mjs:
+lucide-react/dist/esm/icons/arrow-up.mjs:
+lucide-react/dist/esm/icons/bell.mjs:
+lucide-react/dist/esm/icons/bold.mjs:
+lucide-react/dist/esm/icons/calendar-clock.mjs:
+lucide-react/dist/esm/icons/calendar.mjs:
+lucide-react/dist/esm/icons/chart-column.mjs:
 lucide-react/dist/esm/icons/check.mjs:
 lucide-react/dist/esm/icons/chevron-down.mjs:
 lucide-react/dist/esm/icons/chevron-left.mjs:
 lucide-react/dist/esm/icons/chevron-right.mjs:
 lucide-react/dist/esm/icons/chevron-up.mjs:
+lucide-react/dist/esm/icons/chevrons-left.mjs:
+lucide-react/dist/esm/icons/chevrons-right.mjs:
+lucide-react/dist/esm/icons/chevrons-up-down.mjs:
+lucide-react/dist/esm/icons/circle-alert.mjs:
 lucide-react/dist/esm/icons/circle-check.mjs:
+lucide-react/dist/esm/icons/circle-question-mark.mjs:
+lucide-react/dist/esm/icons/circle-x.mjs:
+lucide-react/dist/esm/icons/clipboard-clock.mjs:
+lucide-react/dist/esm/icons/clock.mjs:
+lucide-react/dist/esm/icons/copy.mjs:
+lucide-react/dist/esm/icons/download.mjs:
+lucide-react/dist/esm/icons/ellipsis-vertical.mjs:
 lucide-react/dist/esm/icons/ellipsis.mjs:
+lucide-react/dist/esm/icons/external-link.mjs:
+lucide-react/dist/esm/icons/eye.mjs:
+lucide-react/dist/esm/icons/file-stack.mjs:
+lucide-react/dist/esm/icons/file-text.mjs:
+lucide-react/dist/esm/icons/folder-open.mjs:
+lucide-react/dist/esm/icons/folder.mjs:
+lucide-react/dist/esm/icons/funnel.mjs:
+lucide-react/dist/esm/icons/globe.mjs:
+lucide-react/dist/esm/icons/grip-vertical.mjs:
+lucide-react/dist/esm/icons/house.mjs:
+lucide-react/dist/esm/icons/image.mjs:
+lucide-react/dist/esm/icons/inbox.mjs:
 lucide-react/dist/esm/icons/info.mjs:
+lucide-react/dist/esm/icons/italic.mjs:
+lucide-react/dist/esm/icons/link-2.mjs:
+lucide-react/dist/esm/icons/link.mjs:
+lucide-react/dist/esm/icons/list-check.mjs:
+lucide-react/dist/esm/icons/list-checks.mjs:
+lucide-react/dist/esm/icons/list-filter.mjs:
 lucide-react/dist/esm/icons/loader-circle.mjs:
+lucide-react/dist/esm/icons/lock-open.mjs:
+lucide-react/dist/esm/icons/lock.mjs:
+lucide-react/dist/esm/icons/log-out.mjs:
+lucide-react/dist/esm/icons/mail-check.mjs:
+lucide-react/dist/esm/icons/mail-plus.mjs:
+lucide-react/dist/esm/icons/mail-x.mjs:
+lucide-react/dist/esm/icons/mail.mjs:
+lucide-react/dist/esm/icons/maximize-2.mjs:
+lucide-react/dist/esm/icons/menu.mjs:
+lucide-react/dist/esm/icons/message-square.mjs:
 lucide-react/dist/esm/icons/minus.mjs:
+lucide-react/dist/esm/icons/monitor.mjs:
+lucide-react/dist/esm/icons/moon.mjs:
+lucide-react/dist/esm/icons/mouse-pointer-click.mjs:
 lucide-react/dist/esm/icons/octagon-x.mjs:
 lucide-react/dist/esm/icons/panel-left.mjs:
+lucide-react/dist/esm/icons/paperclip.mjs:
+lucide-react/dist/esm/icons/pencil.mjs:
+lucide-react/dist/esm/icons/play.mjs:
+lucide-react/dist/esm/icons/plus.mjs:
+lucide-react/dist/esm/icons/refresh-cw.mjs:
+lucide-react/dist/esm/icons/rotate-ccw-clock.mjs:
+lucide-react/dist/esm/icons/save.mjs:
 lucide-react/dist/esm/icons/search.mjs:
+lucide-react/dist/esm/icons/send.mjs:
+lucide-react/dist/esm/icons/settings.mjs:
+lucide-react/dist/esm/icons/settings-2.mjs:
+lucide-react/dist/esm/icons/shield-check.mjs:
+lucide-react/dist/esm/icons/smartphone.mjs:
+lucide-react/dist/esm/icons/square-pen.mjs:
+lucide-react/dist/esm/icons/star.mjs:
+lucide-react/dist/esm/icons/sun.mjs:
+lucide-react/dist/esm/icons/tag.mjs:
+lucide-react/dist/esm/icons/trash.mjs:
 lucide-react/dist/esm/icons/triangle-alert.mjs:
+lucide-react/dist/esm/icons/underline.mjs:
+lucide-react/dist/esm/icons/upload.mjs:
+lucide-react/dist/esm/icons/user-round-plus.mjs:
+lucide-react/dist/esm/icons/user-round.mjs:
+lucide-react/dist/esm/icons/users.mjs:
 lucide-react/dist/esm/icons/x.mjs:
 lucide-react/dist/esm/lucide-react.mjs:
   (**

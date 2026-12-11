@@ -17,6 +17,7 @@ test('distribuovaný projekt lze připravit bez SFTP a bez prohlížeče', async
   t.after(() => rm(temp, { recursive: true, force: true }));
   const plugin = path.join(temp, 'plugin');
   await packagePlugin(plugin, packageDir);
+  await assert.rejects(stat(path.join(plugin, 'skills/prototypuj/assets/prototyp.html')), { code: 'ENOENT' });
 
   const config = path.join(temp, 'config.json');
   const cli = path.join(plugin, 'skills/publikuj-web/project-web.mjs');
@@ -46,10 +47,10 @@ test('distribuovaný projekt lze připravit bez SFTP a bez prohlížeče', async
     await transform(jsx, { loader: 'jsx', format: 'esm', sourcefile: file });
     const imports = [...jsx.matchAll(/^\s*import .+ from\s+["']([^"']+)["']/gm)].map(match => match[1]);
     assert.ok(imports.some(specifier => specifier.startsWith('.') &&
-      path.resolve(dir, path.dirname(file), specifier) === commonModule), file);
-    const localRefs = [...imports, ...[...html.matchAll(/(?:href|src)="([^"]+\.(?:css|mjs))"/g)].map(match => match[1])];
+      path.resolve(dir, path.dirname(file), specifier.split(/[?#]/)[0]) === commonModule), file);
+    const localRefs = [...imports, ...[...html.matchAll(/(?:href|src)="([^"]+\.(?:css|mjs)(?:\?[^"]*)?)"/g)].map(match => match[1])];
     for (const ref of localRefs.filter(ref => ref.startsWith('.'))) {
-      assert.ok((await stat(path.resolve(dir, path.dirname(file), ref))).isFile(), `${file}: ${ref}`);
+      assert.ok((await stat(path.resolve(dir, path.dirname(file), ref.split(/[?#]/)[0]))).isFile(), `${file}: ${ref}`);
     }
   }
   assert.match(await read('index.html'), /Main UI &amp; &lt;Demo&gt; \$&amp;/);
@@ -61,15 +62,10 @@ test('distribuovaný projekt lze připravit bez SFTP a bez prohlížeče', async
   await copyFile(path.join(dir, 'pages/ukazka.html'), path.join(dir, 'pages/prehled.html'));
   await run('prepare', dir);
   assert.match(await read('pages/index.html'), /href="\.\/prehled\.html"/);
-  await assert.rejects(run('publish', dir), /nastav SFTP/);
-  await assert.rejects(run('pull', 'main-ui', path.join(temp, 'pull')), /nastav SFTP/);
+  await assert.rejects(run('publish', dir), /spusť setup/);
+  await assert.rejects(run('pull', 'main-ui', path.join(temp, 'pull')), /spusť setup/);
 
-  await run('configure', 'files.example.test', 'editor', '/www/projects', '2222');
-  assert.deepEqual(JSON.parse(await readFile(config, 'utf8')), {
-    host: 'files.example.test', user: 'editor', port: 2222, remoteRoot: '/www/projects',
-  });
-  assert.equal((await stat(config)).mode & 0o777, 0o600);
-  await assert.rejects(run('configure', 'files.example.test', 'different', '/www/projects'), /EEXIST/);
+  await assert.rejects(run('setup'), /terminálu na macOS/);
   await writeFile(path.join(dir, 'pages/index.html'), 'Vlastní rozcestník');
   await assert.rejects(run('prepare', dir), /není generovaný rozcestník/);
   assert.equal(await read('pages/index.html'), 'Vlastní rozcestník');
@@ -108,7 +104,7 @@ test('CLI publikuje web a zachytí konflikt přes lokální OpenSSH SFTP', async
   });
   const project = path.join(temp, 'project');
   const copy = path.join(temp, 'kopie projektu');
-  await run('configure', 'local.test', 'editor', remote);
+  await writeFile(path.join(temp, 'config.json'), JSON.stringify({ host: 'local.test', user: 'editor', remoteRoot: remote }));
   await run('init', project, 'main-ui', 'Main UI');
   await run('publish', project);
   assert.match(await readFile(path.join(remote, 'index.html'), 'utf8'), /main-ui\/index\.html/);
@@ -116,14 +112,112 @@ test('CLI publikuje web a zachytí konflikt přes lokální OpenSSH SFTP', async
 
   await run('pull', 'main-ui', copy);
   await assert.rejects(run('pull', 'main-ui', copy), /EEXIST/);
+  const current = JSON.parse((await run('sync', copy)).stdout);
+  assert.equal(current.status, 'current');
+  assert.deepEqual(current.kitDifferences, []);
+
   await copyFile(path.join(project, 'pages/ukazka.html'), path.join(project, 'pages/prehled.html'));
-  await run('publish', project);
+  await writeFile(path.join(project, 'ui/status-label.mjs'), 'export const recoveryTest = true;\n');
+  await writeFile(path.join(bin, 'sftp'), `#!/bin/sh
+batch=$(cat)
+if printf '%s\n' "$batch" | /usr/bin/grep -q 'rename .*carecloud-pending-main-ui/ui/.* /.*main-ui/ui/'; then
+  printf '%s\n' "$batch" | /usr/bin/awk '1; /^rename .*main-ui\/ui\// { exit }' | /usr/bin/sftp -D '${server}' "$@"
+  exit 1
+fi
+printf '%s\n' "$batch" | /usr/bin/sftp -D '${server}' "$@"
+`, { mode: 0o700 });
+  await assert.rejects(run('publish', project), /recover main-ui/);
+  await assert.rejects(run('publish', project), /přerušené nasazení/);
+  await writeFile(path.join(bin, 'sftp'), `#!/bin/sh\nexec /usr/bin/sftp -D '${server}' "$@"\n`, { mode: 0o700 });
+  await run('recover', 'main-ui');
+  assert.match(await readFile(path.join(remote, 'main-ui/ui/status-label.mjs'), 'utf8'), /recoveryTest/);
+  const deployed = JSON.parse((await run('sync', project)).stdout);
+  assert.equal(deployed.status, 'use-remote-copy');
   assert.match(await readFile(path.join(remote, 'main-ui/pages/index.html'), 'utf8'), /prehled\.html/);
   await assert.rejects(run('publish', copy), /revize projektu se změnila/);
+  const fresh = JSON.parse((await run('sync', copy)).stdout);
+  assert.equal(fresh.status, 'use-remote-copy');
+  assert.equal(path.dirname(fresh.directory), temp);
+  assert.match(await readFile(path.join(fresh.directory, 'pages/index.html'), 'utf8'), /prehled\.html/);
+
+  await writeFile(path.join(copy, 'ui/status-label.mjs'), 'export const localEdit = true;\n');
+  const conflict = JSON.parse((await run('sync', copy)).stdout);
+  assert.equal(conflict.status, 'merge-required');
+  assert.ok(conflict.kitDifferences.includes('ui/status-label.mjs'));
+  assert.match(await readFile(path.join(copy, 'ui/status-label.mjs'), 'utf8'), /localEdit/);
+
+  const servedModule = path.join(remote, 'main-ui/ui/status-label.mjs');
+  await writeFile(servedModule, 'direct remote edit');
+  await assert.rejects(run('publish', deployed.directory), /ui\/status-label\.mjs neodpovídá manifestu/);
+  assert.equal(await readFile(servedModule, 'utf8'), 'direct remote edit');
+
 
   const second = path.join(temp, 'second');
   await run('init', second, 'custom-eshop', 'Custom e-shop');
   await run('publish', second);
   const projects = JSON.parse(await readFile(path.join(remote, 'projects.json'), 'utf8'));
   assert.deepEqual(projects.map(entry => entry.slug), ['custom-eshop', 'main-ui']);
+});
+
+test('vyhledání používá veřejný katalog a páruje místní kopie podle slugu', async t => {
+  const { discoverProjects } = await import('../skills/publikuj-web/discovery.mjs');
+  const root = await mkdtemp(path.join(tmpdir(), 'carecloud-discovery-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, 'project.json'), '{"slug":"local","title":"Místní projekt"}');
+  const copy = path.join(root, 'jinak-pojmenovana-slozka');
+  await mkdir(copy);
+  await writeFile(path.join(copy, 'project.json'), '{"slug":"carecloud","title":"Místní CareCloud"}');
+
+  const base = 'https://ui-kits.example.test/';
+  const found = await discoverProjects(root, base, async url => {
+    assert.equal(url, base + 'projects.json');
+    return Response.json([
+      { slug: 'carecloud', title: 'CareCloud' },
+      { slug: 'remote', title: 'Jen online' },
+    ]);
+  });
+  assert.equal(found.catalog.error, null);
+  const projects = Object.fromEntries(found.projects.map(project => [project.slug, project]));
+  assert.equal(projects.carecloud.published.docs, base + 'carecloud/ui-kit-docs/index.html');
+  assert.deepEqual(projects.carecloud.local, [{ path: copy, title: 'Místní CareCloud' }]);
+  assert.deepEqual(projects.remote.local, []);
+  assert.equal(projects.local.published, null);
+
+  const offline = await discoverProjects(root, base, async () => new Response(null, { status: 503 }));
+  assert.equal(offline.catalog.error, 'HTTP 503');
+  assert.equal(offline.projects.length, 2);
+});
+
+test('prepare verzováním sjednotí HTML, import mapu, moduly a CSS po změně komponenty', async t => {
+  const { versionProjectAssets } = await import('../skills/publikuj-web/asset-version.mjs');
+  const root = await mkdtemp(path.join(tmpdir(), 'carecloud-version-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const files = {
+    'index.html': '<link rel="stylesheet" href="ui/theme.css?x=1&amp;v=old#style"><script type="text/babel">\nimport { Button } from "./ui/index.mjs";\n</script>',
+    'ui-kit-docs/index.html': '<script type="importmap">{"imports":{"ui":"../ui/index.mjs?v=old","react":"https://example.test/react.mjs?v=keep"}}</script><script type="module" src="./app.mjs"></script>',
+    'ui-kit-docs/app.mjs': 'import { Button } from "ui";\n',
+    'ui/index.mjs': 'export { Button } from "./button.mjs?v=old";\nexport const load = () => import("./button.mjs");\n',
+    'ui/button.mjs': 'export const Button = 1;\n',
+    'ui/theme.css': '@import url(./tokens.css?v=old);\n',
+    'ui/tokens.css': ':root { --color: red; }\n',
+  };
+  for (const [file, contents] of Object.entries(files)) {
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true });
+    await writeFile(path.join(root, file), contents);
+  }
+  const read = file => readFile(path.join(root, file), 'utf8');
+  const first = await versionProjectAssets(root, 'carecloud');
+  assert.match(first, /^[a-f0-9]{16}$/);
+  assert.equal(await versionProjectAssets(root, 'carecloud'), first);
+  await writeFile(path.join(root, 'ui/button.mjs'), 'export const Button = 2;\n');
+  const next = await versionProjectAssets(root, 'carecloud');
+  assert.notEqual(next, first);
+  assert.ok((await read('index.html')).includes(`ui/theme.css?x=1&amp;v=${next}#style`));
+  assert.ok((await read('index.html')).includes(`./ui/index.mjs?v=${next}`));
+  assert.ok((await read('ui-kit-docs/index.html')).includes(`"ui":"../ui/index.mjs?v=${next}"`));
+  assert.ok((await read('ui-kit-docs/index.html')).includes(`src="./app.mjs?v=${next}"`));
+  assert.ok((await read('ui-kit-docs/index.html')).includes('https://example.test/react.mjs?v=keep'));
+  assert.equal((await read('ui/index.mjs')).split(`./button.mjs?v=${next}`).length, 3);
+  assert.ok((await read('ui/theme.css')).includes(`url(./tokens.css?v=${next})`));
+  assert.equal(await versionProjectAssets(root, 'carecloud'), next);
 });
