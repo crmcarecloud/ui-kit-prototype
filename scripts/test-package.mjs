@@ -10,7 +10,7 @@ const temp = await mkdtemp(path.join(os.tmpdir(), 'plugin-package-test-'));
 const root = path.join(temp, 'source');
 const write = async (name, content) => { const target = path.join(root, name); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, content); };
 const json = (name, value) => write(name, JSON.stringify(value));
-const manifest = { name: 'example', version: '0.2.0', description: 'Example', icon: './assets/icon.png', logo: './assets/icon.png', extensions: { 'com.openai': { interface: { composerIcon: './assets/icon.png', logo: './assets/icon.png', logoDark: './assets/icon.png' } } } };
+const manifest = { name: 'example', version: '0.2.1', description: 'Example', icon: './assets/icon.png', logo: './assets/icon.png', extensions: { 'com.openai': { interface: { composerIcon: './assets/icon.png', logo: './assets/icon.png', logoDark: './assets/icon.png' } } } };
 try {
   for (const name of ['plugin.json', '.claude-plugin/plugin.json', '.devin-plugin/plugin.json']) await json(name, manifest);
   for (const name of ['.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json']) await json(name, { plugins: [{ name: 'example', source: './' }] });

@@ -54,7 +54,7 @@ Každý formulářový prvek skládej přes `Field`:
 
 ## Složené a sekundární prvky
 
-- Hledání/filtr nad seznamem: `InputGroup` s `SearchIcon` v `InputGroupAddon`.
+- Hledání: `Search`, ve výchozím stavu stále otevřené. V záhlaví nad tabulkou nebo seznamem `Search collapsible` (vpravo, jedno na stránku): sbalené je jako outline tlačítko jen s lupou, po kliknutí se rozbalí doleva. Pro hledání uvnitř formuláře nebo s vlastním rozložením použijte `InputGroup` s `SearchIcon` v `InputGroupAddon`.
 - Tlačítko přilepené na vstup (kopírovat, vygenerovat): `InputGroupButton`.
 - Výběr jedné z několika voleb (období, režim, jednotka): `ButtonGroup variant="segmented"` s `ButtonGroupItem`.
 

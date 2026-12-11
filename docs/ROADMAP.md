@@ -7,7 +7,7 @@
 Interní dokument správce pluginu; nedistribuuje se. Původně šlo o plugin
 jen pro ChatGPT, dnes stejný balíček slouží i Claude a Devinu.
 
-## Aktuální kontrakt 0.2.0
+## Aktuální kontrakt 0.2.1
 
 - Kit vzniká bez docs; dokumentaci lze vyžádat spolu s kitem jako další
   fázi UI Design Leada nebo kdykoli později.

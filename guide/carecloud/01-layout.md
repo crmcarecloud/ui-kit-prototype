@@ -30,6 +30,11 @@ Jak je poskládaná obrazovka aplikace — od shellu po obsah stránky a její s
 | Jen vizuální oddělení | `Separator` |
 | Dlouhý panel s vlastním scrollem | `ScrollArea` |
 
+### Varianty Collapsible
+
+- **Šedý blok se shrnutím** (`rounded-xl bg-muted`, nadpis „Název · stav“ a podtitul) — skupina polí nebo nastavení; zavřený stav ukazuje shrnutí hodnot. Pole uvnitř mají `bg-card`.
+- **Odkaz „Zobrazit více“** (`border-t pt-4`, `text-primary`) — doplňující detail jen ke čtení na konci karty; ne pro pole formuláře.
+
 ## Navigace — co kdy použít
 
 | Situace | Prvek |

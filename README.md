@@ -283,7 +283,7 @@ a nemusí se při změnách aktualizovat — editace se projeví v další relac
 Plugin musí fungovat rovnou po checkoutu (commitnuté `skills/`, `guide/`
 a generované podklady skillů), stejně jako u Claude instalace přes Git.
 
-## Vydání a kontrola instalace (0.2.0)
+## Vydání a kontrola instalace (0.2.1)
 
 Při vydání změň verzi na všech čtyřech místech: `plugin.json`,
 `.claude-plugin/plugin.json`, `.devin-plugin/plugin.json` a `package.json`.
@@ -297,7 +297,7 @@ npm run sync-guide && npm run sync-ui
 npm run test:project-web
 npm run validate-plugin
 npm run test:package
-npm run package-plugin -- --output /cesta/mimo-repozitar/ui-kit-prototype-0.2.0
+npm run package-plugin -- --output /cesta/mimo-repozitar/ui-kit-prototype-0.2.1
 ```
 
 Výstupní adresář nesmí existovat. Balík zahrnuje kořenový `plugin.json`,
