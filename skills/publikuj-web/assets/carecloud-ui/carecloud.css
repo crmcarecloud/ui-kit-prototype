@@ -773,6 +773,9 @@
   .max-w-2xl {
     max-width: 672px;
   }
+  .max-w-64 {
+    max-width: calc(4px * 64);
+  }
   .max-w-100 {
     max-width: calc(4px * 100);
   }
@@ -1297,12 +1300,6 @@
   .bg-background {
     background-color: var(--background);
   }
-  .bg-background\/70 {
-    background-color: var(--background);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--background) 70%, transparent);
-    }
-  }
   .bg-black\/10 {
     background-color: color-mix(in srgb, #000 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1591,9 +1588,6 @@
   .pb-4 {
     padding-bottom: calc(4px * 4);
   }
-  .pl-1\.5 {
-    padding-left: calc(4px * 1.5);
-  }
   .pl-1\.5\! {
     padding-left: calc(4px * 1.5) !important;
   }
@@ -1823,6 +1817,10 @@
   }
   .shadow-\[0_4px_10px_rgb\(89_75_228\/14\%\)\] {
     --tw-shadow: 0 4px 10px var(--tw-shadow-color, rgb(89 75 228/14%));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_4px_18px_rgb\(17_37_75\/3\%\)\] {
+    --tw-shadow: 0 4px 18px var(--tw-shadow-color, rgb(17 37 75/3%));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-lg {
@@ -2349,6 +2347,12 @@
       height: calc(4px * 8) !important;
     }
   }
+  .group-data-\[collapsible\=icon\]\:size-11\! {
+    &:is(:where(.group)[data-collapsible="icon"] *) {
+      width: calc(4px * 11) !important;
+      height: calc(4px * 11) !important;
+    }
+  }
   .group-data-\[collapsible\=icon\]\:w-\(--sidebar-width-icon\) {
     &:is(:where(.group)[data-collapsible="icon"] *) {
       width: var(--sidebar-width-icon);
@@ -2377,6 +2381,11 @@
   .group-data-\[collapsible\=icon\]\:p-2\! {
     &:is(:where(.group)[data-collapsible="icon"] *) {
       padding: calc(4px * 2) !important;
+    }
+  }
+  .group-data-\[collapsible\=icon\]\:p-3\! {
+    &:is(:where(.group)[data-collapsible="icon"] *) {
+      padding: calc(4px * 3) !important;
     }
   }
   .group-data-\[collapsible\=icon\]\:opacity-0 {
@@ -2748,9 +2757,9 @@
       opacity: 50%;
     }
   }
-  .peer-data-\[size\=default\]\/menu-button\:top-1\.5 {
+  .peer-data-\[size\=default\]\/menu-button\:top-3 {
     &:is(:where(.peer\/menu-button)[data-size="default"] ~ *) {
-      top: calc(4px * 1.5);
+      top: calc(4px * 3);
     }
   }
   .peer-data-\[size\=lg\]\/menu-button\:top-2\.5 {
@@ -6951,6 +6960,12 @@
       height: calc(4px * 4);
     }
   }
+  .\[\&_svg\]\:size-5 {
+    & svg {
+      width: calc(4px * 5);
+      height: calc(4px * 5);
+    }
+  }
   .\[\&_svg\]\:size-7 {
     & svg {
       width: calc(4px * 7);
@@ -7221,15 +7236,6 @@
       }
     }
   }
-  .focus\:\*\:\[svg\]\:text-accent-foreground {
-    &:focus {
-      :is(& > *) {
-        &:is(svg) {
-          color: var(--accent-foreground);
-        }
-      }
-    }
-  }
   .data-\[variant\=destructive\]\:\*\:\[svg\]\:text-destructive {
     &[data-variant="destructive"] {
       :is(& > *) {
@@ -7398,6 +7404,32 @@
       opacity: 70%;
     }
   }
+  .\[\&\>span\]\:transition-opacity {
+    &>span {
+      transition-property: opacity;
+      transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+      transition-duration: var(--tw-duration, var(--default-transition-duration));
+    }
+  }
+  .\[\&\>span\]\:duration-200 {
+    &>span {
+      --tw-duration: 200ms;
+      transition-duration: 200ms;
+    }
+  }
+  .\[\&\>span\]\:ease-linear {
+    &>span {
+      --tw-ease: linear;
+      transition-timing-function: linear;
+    }
+  }
+  .group-data-\[collapsible\=icon\]\:\[\&\>span\]\:opacity-0 {
+    &:is(:where(.group)[data-collapsible="icon"] *) {
+      &>span {
+        opacity: 0%;
+      }
+    }
+  }
   .\[\&\>span\:last-child\]\:truncate {
     &>span:last-child {
       overflow: hidden;
@@ -7493,6 +7525,26 @@
     &[data-popup-open] {
       &>svg {
         rotate: 180deg;
+      }
+    }
+  }
+  .\[\&\>svg\:not\(\:first-child\)\]\:transition-opacity {
+    &>svg:not(:first-child) {
+      transition-property: opacity;
+      transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+      transition-duration: var(--tw-duration, var(--default-transition-duration));
+    }
+  }
+  .\[\&\>svg\:not\(\:first-child\)\]\:duration-200 {
+    &>svg:not(:first-child) {
+      --tw-duration: 200ms;
+      transition-duration: 200ms;
+    }
+  }
+  .group-data-\[collapsible\=icon\]\:\[\&\>svg\:not\(\:first-child\)\]\:opacity-0 {
+    &:is(:where(.group)[data-collapsible="icon"] *) {
+      &>svg:not(:first-child) {
+        opacity: 0%;
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:12:44.922Z",
+  "generatedAt": "2026-12-16T22:37:56.143Z",
   "sources": {
     "ui": {
       "path": "packages/ui",
@@ -16,14 +16,18 @@
   },
   "outputs": {
     "ui.mjs": {
-      "bytes": 2531393
+      "bytes": 2542520
     },
     "kit.css": {
-      "bytes": 226206
+      "bytes": 229077
     },
     "exports.json": {
-      "count": 336,
-      "bytes": 6446
+      "count": 335,
+      "bytes": 6403
+    },
+    "icons.json": {
+      "count": 93,
+      "bytes": 1353
     }
   }
 }

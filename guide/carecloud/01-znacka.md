@@ -91,6 +91,8 @@ pro Retina displej variantu samo nemění:
   Kresbu pro malé velikosti (bez výřezu mráčku) volí komponenta sama
   podle šířky — `simplified` přepisuj jen výjimečně.
 - V sidebaru: v rozbaleném celé logo, ve sbaleném symbol, oboje
-  `tone="inverse"`.
+  `tone="inverse"`. Sbalitelný sidebar má jedno celé logo (`size={36}`):
+  při sbalení název (`[data-part=wordmark]`) plynule zmizí a symbol se
+  posune doprostřed úzkého pruhu — dvě loga, která se prolínají, problikávají.
 - Barvy loga (`--cc-logo-*`) nejsou UI barvy: akce, odkazy a stavy
   zůstávají na `primary` a sémantických tokenech.

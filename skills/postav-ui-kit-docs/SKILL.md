@@ -123,6 +123,12 @@ existujícího rozhraní místo vytváření paralelního systému.
    prázdná data, otevřený overlay). Interakce fungují s lokálními mock
    daty a bez produkčního API. Ukázka kódu odpovídá vykreslenému demu;
    zdroj sdílej například přes Vite `?raw` nebo jiný zavedený mechanismus.
+   Ukazuj jen reálné použití komponenty a její chování udělej viditelné
+   (scroll, přepínání, sbalení). Místo skutečných značek a osob použij
+   neutrální placeholdery. Ukázka, jejímž smyslem je konkrétní barva, tón
+   nebo pozadí, má pevné plochy a v tmavém režimu se nemění; chování
+   motivu ukaž dvěma pevnými ukázkami vedle sebe. Párové varianty mají
+   stejné ohraničení a mřížky ukázek zarovnávej nahoru (`items-start`).
 5. **Tokeny:** zobraz názvy, skutečné hodnoty a vzorky barev, typografie,
    spacingu, radiusů, stínů a pohybu podle tématu. Hodnoty čti ze stejného
    zdroje jako kit, při přepnutí skinu přepočítej náhled. Neudržuj ruční
@@ -211,7 +217,8 @@ Spusť dostupný typecheck, lint a build docs. Otevři aplikaci a ověř
 katalog → detail → náhled/kód/použití/props, hledání, přímý odkaz a historii,
 deep link ze záznamu `className` nebo jiné sdílené prop na stránku společných
 props, změnu props v playgroundu, formulář nebo overlay klávesnicí, dostupné
-skiny a mobilní navigaci. Zkontroluj, že props tabulka existuje u všech
+skiny a mobilní navigaci. Změněné ukázky zkontroluj na šířce 375 px
+a ve světlém i tmavém režimu. Zkontroluj, že props tabulka existuje u všech
 komponent v katalogu, povinnost a číselníky odpovídají implementaci a zobrazené
 API i kód souhlasí s reálnými exporty; konzole nesmí skrývat chybějící importy
 či duplicitní React.

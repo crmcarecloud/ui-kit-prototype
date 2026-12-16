@@ -1,7 +1,7 @@
 {
   "name": "ui-kit-prototype",
-  "version": "0.2.1",
-  "description": "Generuje proklikávací HTML prototypy nad CareCloud UI kitem a postaví podklad UI kitu (guide, tokeny, React komponenty, dokumentace) z dodaných materiálů.",
+  "version": "0.2.4",
+  "description": "UI Design Lead stručně provede tvorbou HTML prototypů, UI kitu, design guide a živé dokumentace. Sekvenčně řídí specialisty a kontroluje výsledky; používá projektový nebo společný CareCloud guide.",
   "author": {
     "name": "CareCloud"
   },

@@ -48,7 +48,7 @@ Jedna obrazovka = nejvýše **jedno primární** tlačítko (`default`, gradient
 
 - **Do**: sémantické tokeny (`bg-card`, `text-muted-foreground`), `cn()` pro skládání tříd, `data-icon` u ikon v tlačítkách.
 - **Don't**: hardcoded barvy a hex kódy mimo `--cc-*`/tokeny — rozbíjí skin a dark režim.
-- **Do**: pole formuláře (`Input`, `Textarea`, `Select`, `Combobox`, `InputGroup`, `Search`) mají vždy podklad povrchu `bg-card` (`--card` ← `--cc-surface`), ať leží kdekoli: na plátně stránky (`bg-background`), na šedé ploše (`bg-muted`, `RepeaterItem`, šedý blok se shrnutím) i v kartě. Kit to nastavuje sám, v tmavém režimu pole používají vlastní tmavý podklad. **Don't**: podklad pole nepřepisuj na `bg-transparent` ani na barvu plochy pod ním.
+- **Do**: pole formuláře (`Input`, `Textarea`, `Select`, `Combobox`, `InputGroup`, `Search`) na šedé nebo jiné nebílé ploše mají bílý podklad `bg-card` (`--card` ← `--cc-surface`), aby se od plochy odlišila: plátno stránky (`bg-background`), šedá plocha (`bg-muted`, `RepeaterItem`, šedý blok se shrnutím), barevná či poloprůhledná hlavička (např. hlavička kampaní v CRC). Kit to nastavuje sám, v tmavém režimu pole používají vlastní tmavý podklad. **Don't**: na takové ploše podklad pole nepřepisuj na `bg-transparent` ani na barvu plochy pod ním.
 - **Do**: `aria-label` u icon-only tlačítek, `FieldLabel` u každého pole, `DialogDescription` v dialogu.
 - **Don't**: placeholder jako label, tooltip pro povinnou informaci, toast pro chybu validace.
 - **Do**: české texty včetně `aria-label` a popisů; popisky tlačítek jako slovesa („Uložit koncept").

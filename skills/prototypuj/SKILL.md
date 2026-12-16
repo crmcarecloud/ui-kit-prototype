@@ -23,8 +23,10 @@ podle workflow. Nový projekt založ přes `init`, pokud ho zadání vyžaduje.
    komentářem `@prototype-component` bez ID, stavu a data. Každá použitá
    komponenta si nese vlastní pravidla z guide i uvnitř jiné komponenty
    nebo layoutu (např. `Logo` v `Sidebar`) — před vložením je ověř
-   v konkrétním kontextu.
-4. Připrav a ověř scénáře, relativní importy i návaznost na rozcestník.
+   v konkrétním kontextu. Hlavička stránky je vždy `AppHeader`, nikdy
+   vlastní `<header>`.
+4. Připrav a ověř scénáře, relativní importy i návaznost na rozcestník,
+   včetně zobrazení na šířce 375 px.
    Použij mock data pro chování, které vyžaduje API.
 5. Jakmile je pro zvolený projekt autorizované publikování, použij
    `publish` a předej HTTPS adresu stránky. Pokud je přístup blokovaný,

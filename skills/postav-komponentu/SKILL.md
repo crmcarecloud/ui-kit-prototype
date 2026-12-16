@@ -43,6 +43,15 @@ Ověř exporty z projektového `ui/index.mjs` a skutečné tokeny vlastního kit
    Když skládáš jiné komponenty kitu, platí i jejich vlastní pravidla
    z guide (pozadí a kontrast, velikost, varianty), např. `Logo`
    v tmavém `Sidebar` má `tone="inverse"`.
+   Klikatelné prvky (položky menu, triggery, karty s akcí) mají kurzor
+   `pointer`. Vnořené zaoblení je soustředné: vnitřní radius = vnější
+   radius − odsazení. Vstupní pole na šedé ploše nebo na jiném nebílém
+   podkladu (např. hlavička kampaní v CRC) mají bílý podklad (`bg-card`),
+   `ghost` trigger zůstává průhledný. Portálované části (menu, popover,
+   sheet) berou kontejner z `usePortalContainer`, aby fungovaly i
+   v shadow DOM. Přechod mezi stavy (např. sbalení) neřeš prolnutím dvou
+   prvků — problikává; ponech jeden prvek a plynule skryj jeho část
+   označenou `data-part`.
 4. Ověř všechny požadované varianty a stavy, včetně disabled/invalid,
    focus a otevření/zavření, pokud dávají smysl. Dark režim ověř jen
    pokud patří do rozsahu; respektuj jeho projektový kontrakt.

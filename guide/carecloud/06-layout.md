@@ -7,7 +7,7 @@ Jak je poskládaná obrazovka aplikace — od shellu po obsah stránky a její s
 - Struktura: fixní levý sidebar + sticky header + `<main>` obsah. Referenční implementace je `AppShell` ve `web/components/campaigns/app-shell.tsx` (sidebar `w-60`, header `h-20`, pod `lg` se sidebar skrývá).
 - Hlavní sidebar je brand plocha — tmavé `--cc-sidebar` pozadí, položky menu s ikonou a labelem, aktivní položka má `cc-gradient-action`. Menu je jednoúrovňové: moduly CRM (Kampaně, Publika, Zákazníci, Šablony) nahoře, Nastavení odděleně dole.
 - Sidebar lze přepnout do režimu `custom` (portal `#cc-sidebar-slot`) pro kontextové panely — používá ho composer přípravy kampaně (navigace jeho sekcí nahradí hlavní menu).
-- Header: vlevo malý popisek organizace/účtu a název modulu, vpravo globální akce (notifikace) a uživatel s rolí.
+- Header: vlevo malý popisek organizace/účtu a název modulu, vpravo globální akce (notifikace) a uživatel s rolí. Hlavička aplikace je vždy `AppHeader` (bílý poloprůhledný podklad `bg-card/70` s blur) — i vedle sidebaru a v `SidebarInset`; nikdy vlastní `<header>` s `bg-background`, který splývá s šedým plátnem.
 - Alternativa pro jednodušší aplikace: kit komponenta `Sidebar` + `SidebarProvider` + `SidebarInset` (sbalitelná, s `SidebarTrigger`).
 
 ## Anatomie stránky

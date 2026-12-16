@@ -14027,7 +14027,7 @@ var syncThemeClasses = /* @__PURE__ */ __name((source, targets) => {
     themes.forEach((name) => target.classList.add(name));
   });
 }, "syncThemeClasses");
-var ShadowScope = /* @__PURE__ */ __name(({ css, style, className, children }) => {
+var ShadowScope = /* @__PURE__ */ __name(({ css, style, className, onHost, children }) => {
   const hostRef = useRef22(null);
   const [nodes, setNodes] = useState12(null);
   useLayoutEffect3(() => {
@@ -14055,6 +14055,11 @@ var ShadowScope = /* @__PURE__ */ __name(({ css, style, className, children }) =
       portalHost.remove();
     };
   }, [css]);
+  useLayoutEffect3(() => {
+    if (!onHost) return;
+    onHost(hostRef.current);
+    return () => onHost(null);
+  }, [onHost]);
   useLayoutEffect3(() => {
     if (!nodes) return;
     const html = document.documentElement;
@@ -58235,7 +58240,7 @@ function Logo({
       ...props,
       children: isFull ? /* @__PURE__ */ jsxs10(Fragment26, { children: [
         /* @__PURE__ */ jsx32("g", { transform: "translate(7.72 5.62) scale(0.8876)", children: symbol }),
-        /* @__PURE__ */ jsx32("g", { transform: "translate(113.48 0)", fill: fills.text, children: WORDMARK_PATHS.map((d) => /* @__PURE__ */ jsx32("path", { d }, d.slice(0, 16))) })
+        /* @__PURE__ */ jsx32("g", { "data-part": "wordmark", transform: "translate(113.48 0)", fill: fills.text, children: WORDMARK_PATHS.map((d) => /* @__PURE__ */ jsx32("path", { d }, d.slice(0, 16))) })
       ] }) : symbol
     }
   );
@@ -60574,12 +60579,48 @@ function getInitials(name) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("");
 }
 __name(getInitials, "getInitials");
-function AccountItem({
+function AccountTrigger({
   account,
-  size: size4 = "default",
   className,
   ...props
 }) {
+  const subtitle = account.role || account.contact;
+  return /* @__PURE__ */ jsxs22(
+    "button",
+    {
+      type: "button",
+      "data-slot": "account-item",
+      "data-variant": "trigger",
+      className: cn(
+        buttonVariants({ variant: "ghost" }),
+        "h-auto max-w-64 min-w-0 cursor-pointer gap-3 rounded-xl px-2 py-1.5 text-left",
+        className
+      ),
+      ...props,
+      children: [
+        /* @__PURE__ */ jsxs22(Avatar, { children: [
+          account.image && /* @__PURE__ */ jsx49(AvatarImage3, { src: account.image, alt: "" }),
+          /* @__PURE__ */ jsx49(AvatarFallback3, { children: getInitials(account.name) })
+        ] }),
+        /* @__PURE__ */ jsxs22("span", { className: "hidden min-w-0 sm:block", children: [
+          /* @__PURE__ */ jsx49("span", { className: "block truncate text-sm font-medium text-foreground", children: account.name }),
+          subtitle && /* @__PURE__ */ jsx49("span", { className: "block truncate text-xs font-normal text-muted-foreground", children: subtitle })
+        ] }),
+        /* @__PURE__ */ jsx49(ChevronDown, { className: "hidden text-muted-foreground sm:block" })
+      ]
+    }
+  );
+}
+__name(AccountTrigger, "AccountTrigger");
+function AccountItem(props) {
+  if (props.variant === "trigger") {
+    const { variant: variant2, size: size5, ...rest2 } = props;
+    void variant2;
+    void size5;
+    return /* @__PURE__ */ jsx49(AccountTrigger, { ...rest2 });
+  }
+  const { account, size: size4 = "default", variant, className, ...rest } = props;
+  void variant;
   if (size4 === "sm") {
     return /* @__PURE__ */ jsxs22(
       "span",
@@ -60587,7 +60628,7 @@ function AccountItem({
         "data-slot": "account-item",
         "data-size": "sm",
         className: cn("flex min-w-0 items-center gap-3", className),
-        ...props,
+        ...rest,
         children: [
           /* @__PURE__ */ jsxs22(Avatar, { size: "sm", className: "data-[size=sm]:size-7", children: [
             account.image && /* @__PURE__ */ jsx49(AvatarImage3, { src: account.image, alt: "" }),
@@ -60606,7 +60647,7 @@ function AccountItem({
     {
       "data-slot": "account-item",
       className: cn("flex min-w-0 flex-1 items-center gap-3", className),
-      ...props,
+      ...rest,
       children: [
         /* @__PURE__ */ jsxs22(Avatar, { size: "lg", children: [
           account.image && /* @__PURE__ */ jsx49(AvatarImage3, { src: account.image, alt: "" }),
@@ -60651,7 +60692,7 @@ function AppHeader({
     {
       "data-slot": "app-header",
       className: cn(
-        "z-20 h-16 shrink-0 items-center gap-3 border-b bg-background/70 px-4 backdrop-blur sm:px-6",
+        "z-20 h-16 shrink-0 items-center gap-3 border-b bg-card/70 px-4 shadow-[0_4px_18px_rgb(17_37_75/3%)] backdrop-blur sm:px-6",
         center ? "grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]" : "flex justify-between",
         !isStatic && "sticky top-0",
         className
@@ -66599,7 +66640,7 @@ function ContextMenu({ ...props }) {
 }
 __name(ContextMenu, "ContextMenu");
 function ContextMenuPortal({ ...props }) {
-  return /* @__PURE__ */ jsx67(index_parts_exports8.Portal, { "data-slot": "context-menu-portal", ...props });
+  return /* @__PURE__ */ jsx67(index_parts_exports8.Portal, { container: usePortalContainer(), "data-slot": "context-menu-portal", ...props });
 }
 __name(ContextMenuPortal, "ContextMenuPortal");
 function ContextMenuTrigger3({
@@ -66624,7 +66665,7 @@ function ContextMenuContent({
   sideOffset = 0,
   ...props
 }) {
-  return /* @__PURE__ */ jsx67(index_parts_exports8.Portal, { children: /* @__PURE__ */ jsx67(
+  return /* @__PURE__ */ jsx67(index_parts_exports8.Portal, { container: usePortalContainer(), children: /* @__PURE__ */ jsx67(
     index_parts_exports8.Positioner,
     {
       className: "isolate z-50 outline-none",
@@ -66637,7 +66678,7 @@ function ContextMenuContent({
         {
           "data-slot": "context-menu-content",
           className: cn(
-            "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-36 rounded-lg p-1 shadow-md ring-1 duration-100 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 cn-menu-target cn-menu-translucent z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
+            "z-50 max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95",
             className
           ),
           ...props
@@ -66662,7 +66703,7 @@ function ContextMenuLabel({
       "data-slot": "context-menu-label",
       "data-inset": inset,
       className: cn(
-        "text-muted-foreground px-1.5 py-1 text-xs font-medium data-inset:pl-7",
+        "px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground data-inset:pl-9",
         className
       ),
       ...props
@@ -66683,7 +66724,7 @@ function ContextMenuItem({
       "data-inset": inset,
       "data-variant": variant,
       className: cn(
-        "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive focus:*:[svg]:text-accent-foreground gap-1.5 rounded-sm px-1.5 py-1 text-sm data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 group/context-menu-item relative flex cursor-pointer items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "group/context-menu-item relative flex min-h-9 cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-9 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive",
         className
       ),
       ...props
@@ -66707,27 +66748,30 @@ function ContextMenuSubTrigger({
       "data-slot": "context-menu-sub-trigger",
       "data-inset": inset,
       className: cn(
-        "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground gap-1.5 rounded-sm px-1.5 py-1 text-sm data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 flex cursor-pointer items-center outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "flex min-h-9 cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-9 data-popup-open:bg-accent data-popup-open:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       ),
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsx67(ChevronRight, { className: "cn-rtl-flip ml-auto" })
+        /* @__PURE__ */ jsx67(ChevronRight, { className: "ml-auto" })
       ]
     }
   );
 }
 __name(ContextMenuSubTrigger, "ContextMenuSubTrigger");
 function ContextMenuSubContent({
+  alignOffset = -3,
+  className,
   ...props
 }) {
   return /* @__PURE__ */ jsx67(
     ContextMenuContent,
     {
       "data-slot": "context-menu-sub-content",
-      className: "shadow-lg cn-menu-target cn-menu-translucent",
+      className: cn("w-auto min-w-[96px] shadow-lg", className),
       side: "right",
+      alignOffset,
       ...props
     }
   );
@@ -66746,13 +66790,13 @@ function ContextMenuCheckboxItem({
       "data-slot": "context-menu-checkbox-item",
       "data-inset": inset,
       className: cn(
-        "focus:bg-accent focus:text-accent-foreground gap-1.5 rounded-sm py-1 pr-8 pl-1.5 text-sm data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-pointer items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative flex min-h-9 cursor-pointer items-center gap-2 rounded-sm py-2 pr-9 pl-3 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       ),
       checked,
       ...props,
       children: [
-        /* @__PURE__ */ jsx67("span", { className: "absolute right-2 pointer-events-none", children: /* @__PURE__ */ jsx67(index_parts_exports8.CheckboxItemIndicator, { children: /* @__PURE__ */ jsx67(Check, {}) }) }),
+        /* @__PURE__ */ jsx67("span", { className: "pointer-events-none absolute right-3 flex items-center justify-center", children: /* @__PURE__ */ jsx67(index_parts_exports8.CheckboxItemIndicator, { children: /* @__PURE__ */ jsx67(Check, {}) }) }),
         children
       ]
     }
@@ -66783,12 +66827,12 @@ function ContextMenuRadioItem({
       "data-slot": "context-menu-radio-item",
       "data-inset": inset,
       className: cn(
-        "focus:bg-accent focus:text-accent-foreground gap-1.5 rounded-sm py-1 pr-8 pl-1.5 text-sm data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-pointer items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative flex min-h-9 cursor-pointer items-center gap-2 rounded-sm py-2 pr-9 pl-3 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsx67("span", { className: "absolute right-2 pointer-events-none", children: /* @__PURE__ */ jsx67(index_parts_exports8.RadioItemIndicator, { children: /* @__PURE__ */ jsx67(Check, {}) }) }),
+        /* @__PURE__ */ jsx67("span", { className: "pointer-events-none absolute right-3 flex items-center justify-center", children: /* @__PURE__ */ jsx67(index_parts_exports8.RadioItemIndicator, { children: /* @__PURE__ */ jsx67(Check, {}) }) }),
         children
       ]
     }
@@ -66803,7 +66847,7 @@ function ContextMenuSeparator({
     index_parts_exports8.Separator,
     {
       "data-slot": "context-menu-separator",
-      className: cn("bg-border -mx-1 my-1 h-px", className),
+      className: cn("mx-3 my-1 h-px bg-border", className),
       ...props
     }
   );
@@ -66818,7 +66862,7 @@ function ContextMenuShortcut({
     {
       "data-slot": "context-menu-shortcut",
       className: cn(
-        "text-muted-foreground group-focus/context-menu-item:text-accent-foreground ml-auto text-xs tracking-widest",
+        "ml-auto text-xs tracking-widest text-muted-foreground group-focus/context-menu-item:text-accent-foreground",
         className
       ),
       ...props
@@ -67116,7 +67160,7 @@ function DropdownMenu({
 }
 __name(DropdownMenu, "DropdownMenu");
 function DropdownMenuPortal({ ...props }) {
-  return /* @__PURE__ */ jsx69(index_parts_exports7.Portal, { "data-slot": "dropdown-menu-portal", ...props });
+  return /* @__PURE__ */ jsx69(index_parts_exports7.Portal, { container: usePortalContainer(), "data-slot": "dropdown-menu-portal", ...props });
 }
 __name(DropdownMenuPortal, "DropdownMenuPortal");
 function DropdownMenuTrigger({ ...props }) {
@@ -67131,7 +67175,7 @@ function DropdownMenuContent({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx69(index_parts_exports7.Portal, { children: /* @__PURE__ */ jsx69(
+  return /* @__PURE__ */ jsx69(index_parts_exports7.Portal, { container: usePortalContainer(), children: /* @__PURE__ */ jsx69(
     index_parts_exports7.Positioner,
     {
       className: "isolate z-50 outline-none",
@@ -70248,7 +70292,7 @@ function SheetClose({ ...props }) {
 }
 __name(SheetClose, "SheetClose");
 function SheetPortal({ ...props }) {
-  return /* @__PURE__ */ jsx78(index_parts_exports9.Portal, { "data-slot": "sheet-portal", ...props });
+  return /* @__PURE__ */ jsx78(index_parts_exports9.Portal, { container: usePortalContainer(), "data-slot": "sheet-portal", ...props });
 }
 __name(SheetPortal, "SheetPortal");
 function SheetOverlay({ className, ...props }) {
@@ -70368,7 +70412,7 @@ var SIDEBAR_COOKIE_NAME = "sidebar_state";
 var SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 var SIDEBAR_WIDTH = "16rem";
 var SIDEBAR_WIDTH_MOBILE = "18rem";
-var SIDEBAR_WIDTH_ICON = "3rem";
+var SIDEBAR_WIDTH_ICON = "3.75rem";
 var SIDEBAR_KEYBOARD_SHORTCUT = "b";
 var SidebarContext = React445.createContext(null);
 function useSidebar() {
@@ -70789,7 +70833,7 @@ function SidebarMenuItem({ className, ...props }) {
 }
 __name(SidebarMenuItem, "SidebarMenuItem");
 var sidebarMenuButtonVariants = cva(
-  "ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium peer/menu-button group/menu-button flex w-full items-center overflow-hidden outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium peer/menu-button group/menu-button flex w-full items-center overflow-hidden outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate [&>span]:transition-opacity [&>span]:duration-200 [&>span]:ease-linear group-data-[collapsible=icon]:[&>span]:opacity-0 [&>svg:not(:first-child)]:transition-opacity [&>svg:not(:first-child)]:duration-200 group-data-[collapsible=icon]:[&>svg:not(:first-child)]:opacity-0",
   {
     variants: {
       variant: {
@@ -70797,7 +70841,7 @@ var sidebarMenuButtonVariants = cva(
         outline: "bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)]"
       },
       size: {
-        default: "h-8 text-sm",
+        default: "h-11 px-3 text-sm [&_svg]:size-5 group-data-[collapsible=icon]:size-11! group-data-[collapsible=icon]:p-3!",
         sm: "h-7 text-xs",
         lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!"
       }
@@ -70867,7 +70911,7 @@ function SidebarMenuAction({
     props: mergeProps(
       {
         className: cn(
-          "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4 flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
+          "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-3 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4 flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
           showOnHover && "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
           className
         )
@@ -70892,7 +70936,7 @@ function SidebarMenuBadge({
       "data-slot": "sidebar-menu-badge",
       "data-sidebar": "menu-badge",
       className: cn(
-        "text-sidebar-foreground peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground pointer-events-none absolute right-1 h-5 min-w-5 rounded-md px-1 text-xs font-medium peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 flex items-center justify-center tabular-nums select-none group-data-[collapsible=icon]:hidden",
+        "text-sidebar-foreground peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground pointer-events-none absolute right-1 h-5 min-w-5 rounded-md px-1 text-xs font-medium peer-data-[size=default]/menu-button:top-3 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 flex items-center justify-center tabular-nums select-none group-data-[collapsible=icon]:hidden",
         className
       ),
       ...props
